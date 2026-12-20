@@ -1,0 +1,10 @@
+model_key,arm,metric,mean,std,min,max,n_runs,lower_is_better
+resnet18,original,macro_f1,0.936655,0.000000,0.936655,0.936655,1,false
+resnet18,original,accuracy,0.936667,0.000000,0.936667,0.936667,1,false
+resnet18,original,balanced_accuracy,0.936667,0.000000,0.936667,0.936667,1,false
+resnet18,original,mcc,0.927685,0.000000,0.927685,0.927685,1,false
+resnet18,original,macro_auc_ovr,0.988320,0.000000,0.988320,0.988320,1,false
+resnet18,original,macro_average_precision,0.960751,0.000000,0.960751,0.960751,1,false
+resnet18,original,log_loss,0.303269,0.000000,0.303269,0.303269,1,true
+resnet18,original,brier,0.116542,0.000000,0.116542,0.116542,1,true
+resnet18,original,ece,0.079753,0.000000,0.079753,0.079753,1,true

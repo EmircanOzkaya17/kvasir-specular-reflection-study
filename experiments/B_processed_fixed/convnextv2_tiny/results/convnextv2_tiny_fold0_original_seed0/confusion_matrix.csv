@@ -1,0 +1,9 @@
+true\pred,dyed-lifted-polyps,dyed-resection-margins,esophagitis,normal-cecum,normal-pylorus,normal-z-line,polyps,ulcerative-colitis
+dyed-lifted-polyps,147,2,0,0,0,0,1,0
+dyed-resection-margins,7,143,0,0,0,0,0,0
+esophagitis,0,0,132,0,0,18,0,0
+normal-cecum,0,0,0,147,0,0,2,1
+normal-pylorus,0,0,0,0,149,0,1,0
+normal-z-line,0,0,10,0,0,140,0,0
+polyps,0,0,0,2,1,1,143,3
+ulcerative-colitis,0,2,2,2,0,1,0,143
