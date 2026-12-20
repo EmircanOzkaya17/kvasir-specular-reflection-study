@@ -1,0 +1,13 @@
+kosul,kosul_adi,model,model_adi,best_epoch,val_macro_f1,test_macro_f1,f1_ga_alt,f1_ga_ust,test_accuracy,acc_ga_alt,acc_ga_ust,mcc,macro_auc,log_loss,brier,ece,hata_sayisi
+A,İşlenmemiş veri · sabit HP,resnet18,ResNet-18,53,0.9133,0.9124,0.8961,0.9277,0.9125,0.8958,0.9283,0.9001,0.9892,0.3309,0.1351,0.0621,105
+A,İşlenmemiş veri · sabit HP,convnextv2_tiny,ConvNeXt V2-Tiny,53,0.9524,0.95,0.9373,0.9615,0.95,0.9375,0.9617,0.9429,0.9907,0.2668,0.0915,0.0538,60
+A,İşlenmemiş veri · sabit HP,deit3_small,DeiT III-Small,14,0.94,0.9308,0.9158,0.9443,0.9308,0.9158,0.945,0.9212,0.9942,0.2954,0.1169,0.0556,83
+B,Parlaması giderilmiş · sabit HP,resnet18,ResNet-18,47,0.9158,0.9367,0.9224,0.9499,0.9367,0.9225,0.95,0.9277,0.9883,0.3033,0.1165,0.0798,76
+B,Parlaması giderilmiş · sabit HP,convnextv2_tiny,ConvNeXt V2-Tiny,52,0.9475,0.9534,0.9415,0.9649,0.9533,0.9417,0.965,0.9467,0.9925,0.2573,0.0861,0.0563,56
+B,Parlaması giderilmiş · sabit HP,deit3_small,DeiT III-Small,4,0.9382,0.9416,0.9279,0.9544,0.9417,0.9283,0.955,0.9334,0.9947,0.2366,0.0953,0.0625,70
+C,İşlenmemiş veri · Optuna,resnet18,ResNet-18,76,0.9416,0.9365,0.9223,0.9495,0.9367,0.9225,0.95,0.9278,0.9904,0.2472,0.102,0.0193,76
+C,İşlenmemiş veri · Optuna,convnextv2_tiny,ConvNeXt V2-Tiny,34,0.9549,0.9491,0.9366,0.9609,0.9492,0.9367,0.9608,0.942,0.9912,0.26,0.0961,0.0365,61
+C,İşlenmemiş veri · Optuna,deit3_small,DeiT III-Small,7,0.9409,0.9383,0.9241,0.951,0.9383,0.9242,0.9508,0.9296,0.993,0.3003,0.1109,0.0986,74
+D,Parlaması giderilmiş · Optuna,resnet18,ResNet-18,62,0.9383,0.9416,0.9281,0.9541,0.9417,0.9283,0.9542,0.9335,0.9949,0.2772,0.1022,0.0723,70
+D,Parlaması giderilmiş · Optuna,convnextv2_tiny,ConvNeXt V2-Tiny,90,0.9541,0.9459,0.9331,0.9579,0.9458,0.9333,0.9583,0.9381,0.9942,0.3023,0.103,0.0549,65
+D,Parlaması giderilmiş · Optuna,deit3_small,DeiT III-Small,81,0.9466,0.9449,0.9321,0.9572,0.945,0.9325,0.9575,0.9373,0.9885,0.2868,0.1015,0.0484,66

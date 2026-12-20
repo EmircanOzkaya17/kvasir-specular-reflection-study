@@ -1,0 +1,19 @@
+karsilastirma,model,model_adi,dilim,onarim_orani_aralik,n,acc_onceki,acc_sonraki,delta_acc,ga_alt,ga_ust,p_mcnemar
+B − A,resnet18,ResNet-18,düşük,0.00–2.03,400,0.9,0.945,0.045,0.022,0.069,0.0003
+B − A,resnet18,ResNet-18,orta,2.03–3.84,400,0.9425,0.945,0.0025,-0.0197,0.025,1.0
+B − A,resnet18,ResNet-18,yüksek,3.85–17.96,400,0.895,0.92,0.025,0.0,0.0508,0.0755
+B − A,convnextv2_tiny,ConvNeXt V2-Tiny,düşük,0.00–2.03,400,0.9525,0.9575,0.005,-0.0104,0.0207,0.7539
+B − A,convnextv2_tiny,ConvNeXt V2-Tiny,orta,2.03–3.84,400,0.9625,0.96,-0.0025,-0.019,0.0134,1.0
+B − A,convnextv2_tiny,ConvNeXt V2-Tiny,yüksek,3.85–17.96,400,0.935,0.9425,0.0075,-0.0133,0.0291,0.6476
+B − A,deit3_small,DeiT III-Small,düşük,0.00–2.03,400,0.94,0.9425,0.0025,-0.0204,0.0261,1.0
+B − A,deit3_small,DeiT III-Small,orta,2.03–3.84,400,0.9425,0.9475,0.005,-0.0179,0.028,0.8318
+B − A,deit3_small,DeiT III-Small,yüksek,3.85–17.96,400,0.91,0.935,0.025,0.005,0.0466,0.0309
+D − C,resnet18,ResNet-18,düşük,0.00–2.03,400,0.9525,0.955,0.0025,-0.014,0.0187,1.0
+D − C,resnet18,ResNet-18,orta,2.03–3.84,400,0.9375,0.9525,0.015,0.0,0.0314,0.1094
+D − C,resnet18,ResNet-18,yüksek,3.85–17.96,400,0.92,0.9175,-0.0025,-0.0227,0.0179,1.0
+D − C,convnextv2_tiny,ConvNeXt V2-Tiny,düşük,0.00–2.03,400,0.9525,0.955,0.0025,-0.0142,0.0192,1.0
+D − C,convnextv2_tiny,ConvNeXt V2-Tiny,orta,2.03–3.84,400,0.9575,0.9525,-0.005,-0.0206,0.0102,0.7539
+D − C,convnextv2_tiny,ConvNeXt V2-Tiny,yüksek,3.85–17.96,400,0.9375,0.93,-0.0075,-0.0287,0.0135,0.6476
+D − C,deit3_small,DeiT III-Small,düşük,0.00–2.03,400,0.9525,0.95,-0.0025,-0.0237,0.0185,1.0
+D − C,deit3_small,DeiT III-Small,orta,2.03–3.84,400,0.935,0.95,0.015,-0.0072,0.037,0.2632
+D − C,deit3_small,DeiT III-Small,yüksek,3.85–17.96,400,0.9275,0.935,0.0075,-0.0158,0.031,0.6776
