@@ -1,0 +1,76 @@
+{
+  "olusturulma": "2026-11-27T23:05:56+03:00",
+  "kaynak": "kvasir-dataset-v2",
+  "oranlar": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "tohum": 0,
+  "phash_esigi": 4,
+  "merkez_esigi": 12,
+  "merkez_kirpma": 0.2,
+  "yontem": "pHash yakın kopya grupları (tam görüntü adayı + merkez kırpımı doğrulaması) + çoğunluk sınıfına göre katmanlı grup bölmesi",
+  "siniflar": [
+    "dyed-lifted-polyps",
+    "dyed-resection-margins",
+    "esophagitis",
+    "normal-cecum",
+    "normal-pylorus",
+    "normal-z-line",
+    "polyps",
+    "ulcerative-colitis"
+  ],
+  "goruntu_sayisi": 8000,
+  "bolum_sinif_sayilari": {
+    "train": {
+      "dyed-lifted-polyps": 699,
+      "dyed-resection-margins": 700,
+      "esophagitis": 700,
+      "normal-cecum": 700,
+      "normal-pylorus": 700,
+      "normal-z-line": 700,
+      "polyps": 700,
+      "ulcerative-colitis": 700
+    },
+    "val": {
+      "dyed-lifted-polyps": 151,
+      "dyed-resection-margins": 150,
+      "esophagitis": 150,
+      "normal-cecum": 150,
+      "normal-pylorus": 150,
+      "normal-z-line": 150,
+      "polyps": 150,
+      "ulcerative-colitis": 150
+    },
+    "test": {
+      "dyed-lifted-polyps": 150,
+      "dyed-resection-margins": 150,
+      "esophagitis": 150,
+      "normal-cecum": 150,
+      "normal-pylorus": 150,
+      "normal-z-line": 150,
+      "polyps": 150,
+      "ulcerative-colitis": 150
+    }
+  },
+  "yakin_kopya_gruplari": {
+    "aday_cift": 155,
+    "dogrulanan_cift": 42,
+    "grup": 40,
+    "goruntu": 81,
+    "birden_cok_sinifli_grup": 1,
+    "birden_cok_sinifli": [
+      [
+        "dyed-lifted-polyps/2164dff2-d611-4570-8c60-ce88f8b2f7f3.jpg",
+        "dyed-resection-margins/2164dff2-d611-4570-8c60-ce88f8b2f7f3.jpg"
+      ]
+    ]
+  },
+  "manifest_sha256": "6d469ad049a6b326de128e0e9799bba4ac7c058e4da9d0dd3f70196e9f142c18",
+  "ortam": {
+    "python": "3.11.9",
+    "numpy": "2.4.3",
+    "imagehash": "4.3.2"
+  }
+}
