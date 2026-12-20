@@ -1,0 +1,10 @@
+model_key,arm,metric,mean,std,min,max,n_runs,lower_is_better
+convnextv2_tiny,original,macro_f1,0.953407,0.000000,0.953407,0.953407,1,false
+convnextv2_tiny,original,accuracy,0.953333,0.000000,0.953333,0.953333,1,false
+convnextv2_tiny,original,balanced_accuracy,0.953333,0.000000,0.953333,0.953333,1,false
+convnextv2_tiny,original,mcc,0.946734,0.000000,0.946734,0.946734,1,false
+convnextv2_tiny,original,macro_auc_ovr,0.992541,0.000000,0.992541,0.992541,1,false
+convnextv2_tiny,original,macro_average_precision,0.969469,0.000000,0.969469,0.969469,1,false
+convnextv2_tiny,original,log_loss,0.257323,0.000000,0.257323,0.257323,1,true
+convnextv2_tiny,original,brier,0.086133,0.000000,0.086133,0.086133,1,true
+convnextv2_tiny,original,ece,0.056298,0.000000,0.056298,0.056298,1,true

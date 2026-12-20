@@ -1,0 +1,1027 @@
+07:04:01 | INFO    | config.yaml yüklendi | common_config_hash=08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4 | search_settings_hash=59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c
+07:04:02 | INFO    | Ortam: python 3.13.18 | torch 2.14.1+cu130 | timm 1.0.31 | optuna 4.9.0 | cihaz NVIDIA L4 | amp torch.bfloat16
+07:04:02 | INFO    | Etiket eşlemesi: 8 sınıf -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/label_map.json
+07:04:02 | INFO    | original  train   5599 görüntü | /content/data/islenmis_split/train
+07:04:02 | INFO    | original  val     1201 görüntü | /content/data/islenmis_split/val
+07:04:02 | INFO    | original  test    1200 görüntü | /content/data/islenmis_split/test
+07:04:02 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:04:03 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:04:06 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:04:06 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:04:06 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:04:07 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:04:07 | INFO    | Model: convnextv2_tiny.fcmae_ft_in22k_in1k (ConvNeXt) | parametre 27,872,648 | sınıflandırıcı 'head.fc' Linear(in=768, out=8) | hepsi eğitilebilir: True
+07:04:07 | INFO    | Ağırlık aktarımı: gövde 198 tensör pretrained ile aynı: True | başlık yeniden kuruldu: True (w std 0.0197, bias sıfır: True)
+07:04:07 | INFO    | drop_path_rate kabul: True (imzada: True, sonda 0.10 ile etkin DropPath 17/18 blok)
+07:04:07 | INFO    | pretrained_cfg farkları: {'test_input_size': {'pretrained_cfg': [3, 288, 288], 'config': [3, 224, 224]}, 'crop_pct': {'pretrained_cfg': 0.875, 'config': 1.0, 'config_resize_mode': 'squash'}}
+07:04:21 | INFO    | original  ileri geçiş: girdi [64, 3, 224, 224] -> çıktı [64, 8] (torch.bfloat16) | sonlu: True | loss 2.3951 | grad sonlu: True
+07:05:19 | INFO    | Sızıntı taraması (pHash <= 4): 67 çift (hash eşit: 0, sınıflar arası: 40) | 58.4s
+07:05:19 | INFO    | Arama: optuna 4.9.0 | search_settings_hash=59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c | common_config_hash=08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4
+07:05:19 | INFO    | Bütçe: 30 deneme x 15 epoch (ısınma 3) | sampler tpe (seed 0, multivariate True, ilk 10 rastgele) | pruner patient_median (startup 5, warmup 3, sabır 2) | son eğitim: en iyi 3 x 100 epoch
+07:05:19 | INFO    | Arama uzayı (suggest sırası):
+07:05:19 | INFO    |   #  parametre        alt        üst        ölçek
+07:05:19 | INFO    |   1  lr               1e-05      0.001      log
+07:05:19 | INFO    |   2  weight_decay     1e-06      0.1        log
+07:05:19 | INFO    |   3  label_smoothing  0          0.2        linear
+07:05:19 | INFO    |   4  drop_path_rate   0          0.3        linear
+07:05:19 | INFO    | İlk 3 başlangıç yapılandırması (RandomSampler seed 0; tekrar üretimde aynı: True):
+07:05:19 | INFO    |   #0  lr=0.000125207  weight_decay=0.00376658  label_smoothing=0.120553  drop_path_rate=0.163465
+07:05:19 | INFO    |   #1  lr=7.03574e-05  weight_decay=0.00169617  label_smoothing=0.0875174  drop_path_rate=0.267532
+07:05:19 | INFO    |   #2  lr=0.000845913  weight_decay=8.26433e-05  label_smoothing=0.158345  drop_path_rate=0.158668
+07:05:20 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:05:20 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:05:20 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:05:20 | INFO    | drop_path_rate 0.00: model kuruldu | etkin DropPath 0/18 blok (beklenen 0) | en büyük drop_prob 0.0000
+07:05:20 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:05:21 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:05:21 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:05:21 | INFO    | drop_path_rate 0.30: model kuruldu | etkin DropPath 17/18 blok (beklenen 17) | en büyük drop_prob 0.3000
+07:05:21 | INFO    | weight_decay override: örneklenen 0.00376658 -> decay grubu 0.00376658 (59 tensör, 27,762,144 param) | no-decay 0 (141 tensör: bias + norm 38 + GRN 36) | sorun: yok
+07:05:21 | INFO    | output.optuna_dir yazılabilir: True (/content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/optuna)
+07:05:21 | INFO    | output.optuna_work_dir yazılabilir: True (/content/optuna_work)
+07:05:21 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:05:22 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:05:22 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:06:17 | INFO    | Bellek (drop_path_rate 0.30, batch 64, 224 px, torch.bfloat16) ileri + geri: tepe ayrılan 7.39 GB | tepe rezerve 8.07 GB | GPU 23.66 GB | pay 15.59 GB (aşama 1: ~7.5 GB)
+07:06:17 | INFO    | Bellek (AdamW eğitim adımları): tepe ayrılan 7.62 GB | tepe rezerve 8.09 GB | pay 15.57 GB
+07:06:17 | INFO    | lr 1e-03 (ısınmasız) ile 5/5 adım | kayıplar [2.1164, 2.2533, 2.7652, 2.3404, 2.3467] | hepsi sonlu: True
+07:06:17 | INFO    | ------------------------------------------------------------------------------
+07:06:17 | INFO    | ÖZET  | sonuç: BAŞARILI
+07:06:17 | INFO    | timm 1.0.31 | convnextv2_tiny.fcmae_ft_in22k_in1k | parametre toplam 27,872,648, eğitilebilir 27,872,648 | sınıflandırıcı: head.fc
+07:06:17 | INFO    | original  girdi [64, 3, 224, 224] -> çıktı [64, 8] | sonlu: True
+07:06:17 | INFO    | optuna 4.9.0 | common_config_hash: 08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4 | search_settings_hash: 59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c
+07:06:17 | INFO    | ağırlık aktarımı: gövde pretrained ile aynı True | head.fc yeniden kuruldu True
+07:06:17 | INFO    | bellek (drop_path_rate 0.30, batch 64, torch.bfloat16 ileri+geri): tepe ayrılan 7.39 GB, rezerve 8.07 GB / GPU 23.66 GB
+07:06:17 | INFO    | bellek (AdamW eğitim adımları): tepe ayrılan 7.62 GB, rezerve 8.09 GB | lr 1e-03: 5 adım, kayıp sonlu True
+07:06:17 | INFO    | weight_decay override: örneklenen 0.00376658 -> AdamW grupları [0.0037665768415992965, 0.0]
+07:06:17 | INFO    | sızıntı taraması: 67 çift (eşik 4)
+07:06:17 | INFO    | Rapor: /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/setup_check.json
+07:06:25 | INFO    | config.yaml yüklendi | step=smoke | common_config_hash=08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4 | search_settings_hash=59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c
+07:06:26 | INFO    | NumExpr defaulting to 12 threads.
+07:06:26 | INFO    | Etiket eşlemesi: 8 sınıf (mevcut dosyayla aynı)
+07:06:27 | INFO    | original  train   5599 görüntü
+07:06:27 | INFO    | original  val     1201 görüntü
+07:06:27 | INFO    | === smoke: study convnextv2_tiny_59a58865 | 3 deneme x 2 epoch (en çok 5/2 batch) -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/_smoke/optuna
+07:06:29 | INFO    | Study oluşturuldu: convnextv2_tiny_59a58865 | 10 başlangıç yapılandırması kuyruğa alındı
+07:06:29 | INFO    | smoke (ilk): sayılan deneme 0 -> hedef 2 | TPE tohumu 0
+07:06:29 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:06:30 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:06:30 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:06:30 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:06:42 | INFO    | [trial/original seed0] epoch   1/2 | lr 7.51e-05 | train 2.1539 | val 1.4952 | mF1 0.0816 | acc 0.4844 | 12.5s
+07:06:57 | INFO    | [trial/original seed0] epoch   2/2 | lr 0.000125 | train 1.5988 | val 1.0215 | mF1 0.0983 | acc 0.6484 | 14.7s
+07:07:02 | INFO    | [deneme   0] COMPLETE             | lr=0.000125 weight_decay=0.00377 label_smoothing=0.121 drop_path_rate=0.163 | değer 0.0983 | en iyi 0.0983 (#0) | 33s | sayılan 1/2
+07:07:03 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:07:03 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:07:03 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:07:13 | INFO    | [trial/original seed0] epoch   1/2 | lr 4.22e-05 | train 2.2251 | val 1.8368 | mF1 0.0525 | acc 0.2656 | 10.1s
+07:07:28 | INFO    | [trial/original seed0] epoch   2/2 | lr 7.04e-05 | train 1.8293 | val 1.2482 | mF1 0.0983 | acc 0.6484 | 14.3s
+07:07:34 | INFO    | [deneme   1] COMPLETE             | lr=7.04e-05 weight_decay=0.0017 label_smoothing=0.0875 drop_path_rate=0.268 | değer 0.0983 | en iyi 0.0983 (#0) | 31s | sayılan 2/2
+07:07:34 | INFO    | Çalışma dosyası mevcut, o kullanılıyor: /content/optuna_work/_smoke/convnextv2_tiny_59a58865.db
+07:07:34 | INFO    | smoke (yeniden açılış): sayılan deneme 2 -> hedef 3 | TPE tohumu 10
+07:07:35 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:07:35 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:07:35 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:07:45 | INFO    | [trial/original seed0] epoch   1/2 | lr 0.000508 | train 1.8717 | val 0.4602 | mF1 0.1225 | acc 0.9609 | 9.4s
+07:08:00 | INFO    | [trial/original seed0] epoch   2/2 | lr 0.000846 | train 1.4547 | val 0.0665 | mF1 0.1245 | acc 0.9922 | 15.3s
+07:08:09 | INFO    | [deneme   2] COMPLETE             | lr=0.000846 weight_decay=8.26e-05 label_smoothing=0.158 drop_path_rate=0.159 | değer 0.1245 | en iyi 0.1245 (#2) | 34s | sayılan 3/3
+07:08:09 | INFO    |   [OK] every_trial_reported
+07:08:09 | INFO    |   [OK] objective_returned_value
+07:08:09 | INFO    |   [OK] params_reached_model_optimizer_loss
+07:08:09 | INFO    |   [OK] no_weight_files_in_trials
+07:08:09 | INFO    |   [OK] first_trial_is_startup_0
+07:08:09 | INFO    |   [OK] first_trials_match_startup
+07:08:09 | INFO    |   [OK] storage_reopen_preserves_count
+07:08:09 | INFO    |   [OK] sampler_seeds_recorded
+07:08:09 | INFO    |   [OK] backup_up_to_date
+07:08:09 | INFO    |   [OK] restore_from_backup
+07:08:09 | INFO    | smoke GEÇTİ -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/_smoke/optuna_smoke_summary.json
+07:08:15 | INFO    | config.yaml yüklendi | step=search | common_config_hash=08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4 | search_settings_hash=59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c
+07:08:16 | INFO    | NumExpr defaulting to 12 threads.
+07:08:16 | INFO    | Etiket eşlemesi: 8 sınıf (mevcut dosyayla aynı)
+07:08:16 | INFO    | original  train   5599 görüntü
+07:08:16 | INFO    | original  val     1201 görüntü
+07:08:17 | INFO    | Study oluşturuldu: convnextv2_tiny_59a58865 | 10 başlangıç yapılandırması kuyruğa alındı
+07:08:17 | INFO    | Study convnextv2_tiny_59a58865 | sayılan deneme 0/30 | TPE tohumu 0 (depolamadaki deneme 0) | dosya /content/optuna_work/convnextv2_tiny_59a58865.db | yedek /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/optuna/convnextv2_tiny_59a58865.db
+07:08:18 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:08:18 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:08:18 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:08:18 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:09:25 | INFO    | [trial/original seed0] epoch   1/15 | lr 4.22e-05 | train 1.4983 | val 0.3877 | mF1 0.8736 | acc 0.8743 | 67.2s
+07:10:26 | INFO    | [trial/original seed0] epoch   2/15 | lr 8.39e-05 | train 0.7909 | val 0.3236 | mF1 0.8988 | acc 0.8993 | 60.3s
+07:11:26 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000125 | train 0.6955 | val 0.2925 | mF1 0.9215 | acc 0.9226 | 60.3s
+07:12:26 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000123 | train 0.6622 | val 0.2591 | mF1 0.9335 | acc 0.9334 | 60.0s
+07:13:26 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000117 | train 0.6207 | val 0.2440 | mF1 0.9449 | acc 0.9450 | 60.2s
+07:14:28 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000107 | train 0.5931 | val 0.2724 | mF1 0.9414 | acc 0.9417 | 62.3s
+07:15:29 | INFO    | [trial/original seed0] epoch   7/15 | lr 9.39e-05 | train 0.5738 | val 0.2847 | mF1 0.9421 | acc 0.9425 | 60.9s
+07:16:32 | INFO    | [trial/original seed0] epoch   8/15 | lr 7.88e-05 | train 0.5649 | val 0.2931 | mF1 0.9374 | acc 0.9376 | 62.5s
+07:17:34 | INFO    | [trial/original seed0] epoch   9/15 | lr 6.26e-05 | train 0.5588 | val 0.2589 | mF1 0.9416 | acc 0.9417 | 61.6s
+07:18:35 | INFO    | [trial/original seed0] epoch  10/15 | lr 4.64e-05 | train 0.5549 | val 0.2777 | mF1 0.9407 | acc 0.9409 | 61.4s
+07:19:35 | INFO    | [trial/original seed0] epoch  11/15 | lr 3.13e-05 | train 0.5498 | val 0.2688 | mF1 0.9457 | acc 0.9459 | 60.1s
+07:20:35 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.83e-05 | train 0.5473 | val 0.2681 | mF1 0.9440 | acc 0.9442 | 60.3s
+07:21:37 | INFO    | [trial/original seed0] epoch  13/15 | lr 8.39e-06 | train 0.5480 | val 0.2666 | mF1 0.9449 | acc 0.9450 | 61.5s
+07:22:36 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.13e-06 | train 0.5461 | val 0.2679 | mF1 0.9457 | acc 0.9459 | 59.5s
+07:23:37 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.5461 | val 0.2670 | mF1 0.9457 | acc 0.9459 | 60.3s
+07:23:38 | INFO    | [deneme   0] COMPLETE             | lr=0.000125 weight_decay=0.00377 label_smoothing=0.121 drop_path_rate=0.163 | değer 0.9457 | en iyi 0.9457 (#0) | 920s | sayılan 1/30
+07:23:38 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:23:39 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:23:39 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:24:39 | INFO    | [trial/original seed0] epoch   1/15 | lr 2.37e-05 | train 1.7386 | val 0.7342 | mF1 0.7883 | acc 0.7918 | 60.1s
+07:25:39 | INFO    | [trial/original seed0] epoch   2/15 | lr 4.72e-05 | train 0.8412 | val 0.2908 | mF1 0.8972 | acc 0.8976 | 60.5s
+07:26:41 | INFO    | [trial/original seed0] epoch   3/15 | lr 7.04e-05 | train 0.6421 | val 0.2311 | mF1 0.9240 | acc 0.9242 | 61.9s
+07:27:41 | INFO    | [trial/original seed0] epoch   4/15 | lr 6.92e-05 | train 0.5765 | val 0.2454 | mF1 0.9256 | acc 0.9259 | 60.0s
+07:28:43 | INFO    | [trial/original seed0] epoch   5/15 | lr 6.56e-05 | train 0.5363 | val 0.2148 | mF1 0.9349 | acc 0.9351 | 62.2s
+07:29:44 | INFO    | [trial/original seed0] epoch   6/15 | lr 6.01e-05 | train 0.5043 | val 0.1956 | mF1 0.9465 | acc 0.9467 | 60.2s
+07:30:46 | INFO    | [trial/original seed0] epoch   7/15 | lr 5.28e-05 | train 0.4773 | val 0.2264 | mF1 0.9416 | acc 0.9417 | 62.2s
+07:31:48 | INFO    | [trial/original seed0] epoch   8/15 | lr 4.43e-05 | train 0.4639 | val 0.2283 | mF1 0.9400 | acc 0.9400 | 62.2s
+07:32:50 | INFO    | [trial/original seed0] epoch   9/15 | lr 3.52e-05 | train 0.4478 | val 0.2222 | mF1 0.9483 | acc 0.9484 | 62.4s
+07:33:51 | INFO    | [trial/original seed0] epoch  10/15 | lr 2.61e-05 | train 0.4425 | val 0.2445 | mF1 0.9375 | acc 0.9376 | 60.4s
+07:34:51 | INFO    | [trial/original seed0] epoch  11/15 | lr 1.76e-05 | train 0.4393 | val 0.2387 | mF1 0.9464 | acc 0.9467 | 60.0s
+07:35:50 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.03e-05 | train 0.4355 | val 0.2349 | mF1 0.9466 | acc 0.9467 | 59.1s
+07:36:52 | INFO    | [trial/original seed0] epoch  13/15 | lr 4.71e-06 | train 0.4361 | val 0.2319 | mF1 0.9475 | acc 0.9475 | 61.8s
+07:37:53 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.2e-06 | train 0.4317 | val 0.2312 | mF1 0.9491 | acc 0.9492 | 60.9s
+07:38:55 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.4314 | val 0.2307 | mF1 0.9500 | acc 0.9500 | 62.0s
+07:38:56 | INFO    | [deneme   1] COMPLETE             | lr=7.04e-05 weight_decay=0.0017 label_smoothing=0.0875 drop_path_rate=0.268 | değer 0.9500 | en iyi 0.9500 (#1) | 917s | sayılan 2/30
+07:38:56 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:38:57 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:38:57 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:39:58 | INFO    | [trial/original seed0] epoch   1/15 | lr 0.000285 | train 1.1902 | val 0.3326 | mF1 0.9097 | acc 0.9101 | 61.1s
+07:40:58 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000567 | train 0.8961 | val 0.3903 | mF1 0.8946 | acc 0.8951 | 60.5s
+07:42:00 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000846 | train 0.8949 | val 0.4945 | mF1 0.8532 | acc 0.8551 | 61.9s
+07:43:01 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000832 | train 0.9146 | val 0.4380 | mF1 0.8717 | acc 0.8734 | 60.4s
+07:44:00 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000789 | train 0.8589 | val 0.4318 | mF1 0.8779 | acc 0.8809 | 59.1s
+07:45:00 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000722 | train 0.8262 | val 0.4535 | mF1 0.8842 | acc 0.8876 | 60.5s
+07:46:03 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000634 | train 0.7840 | val 0.3812 | mF1 0.8920 | acc 0.8926 | 62.4s
+07:47:03 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000532 | train 0.7596 | val 0.3587 | mF1 0.9135 | acc 0.9142 | 60.0s
+07:48:04 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000423 | train 0.7274 | val 0.3909 | mF1 0.9062 | acc 0.9076 | 61.3s
+07:49:04 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000313 | train 0.7012 | val 0.3749 | mF1 0.9191 | acc 0.9192 | 60.3s
+07:50:04 | INFO    | [trial/original seed0] epoch  11/15 | lr 0.000211 | train 0.6867 | val 0.3659 | mF1 0.9253 | acc 0.9259 | 60.1s
+07:51:06 | INFO    | [trial/original seed0] epoch  12/15 | lr 0.000124 | train 0.6779 | val 0.3556 | mF1 0.9300 | acc 0.9301 | 61.2s
+07:52:06 | INFO    | [trial/original seed0] epoch  13/15 | lr 5.67e-05 | train 0.6757 | val 0.3515 | mF1 0.9307 | acc 0.9309 | 60.3s
+07:53:08 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.44e-05 | train 0.6752 | val 0.3448 | mF1 0.9333 | acc 0.9334 | 62.3s
+07:54:09 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.6747 | val 0.3452 | mF1 0.9300 | acc 0.9301 | 61.1s
+07:54:11 | INFO    | [deneme   2] COMPLETE             | lr=0.000846 weight_decay=8.26e-05 label_smoothing=0.158 drop_path_rate=0.159 | değer 0.9333 | en iyi 0.9500 (#1) | 914s | sayılan 3/30
+07:54:11 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+07:54:11 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+07:54:11 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+07:55:13 | INFO    | [trial/original seed0] epoch   1/15 | lr 4.61e-05 | train 1.1659 | val 0.3061 | mF1 0.8892 | acc 0.8901 | 61.6s
+07:56:14 | INFO    | [trial/original seed0] epoch   2/15 | lr 9.17e-05 | train 0.3144 | val 0.2366 | mF1 0.9114 | acc 0.9117 | 61.5s
+07:57:16 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000137 | train 0.2385 | val 0.2416 | mF1 0.9206 | acc 0.9209 | 61.5s
+07:58:18 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000134 | train 0.2090 | val 0.1847 | mF1 0.9432 | acc 0.9434 | 62.5s
+07:59:19 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000128 | train 0.1614 | val 0.2154 | mF1 0.9294 | acc 0.9292 | 60.6s
+08:00:19 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000117 | train 0.1326 | val 0.1922 | mF1 0.9416 | acc 0.9417 | 60.4s
+08:01:21 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000103 | train 0.1151 | val 0.2744 | mF1 0.9192 | acc 0.9192 | 61.2s
+08:02:23 | INFO    | [trial/original seed0] epoch   8/15 | lr 8.61e-05 | train 0.1066 | val 0.2656 | mF1 0.9414 | acc 0.9417 | 62.4s
+08:03:25 | INFO    | [trial/original seed0] epoch   9/15 | lr 6.84e-05 | train 0.0984 | val 0.2477 | mF1 0.9442 | acc 0.9442 | 61.8s
+08:04:25 | INFO    | [trial/original seed0] epoch  10/15 | lr 5.07e-05 | train 0.0970 | val 0.2686 | mF1 0.9416 | acc 0.9417 | 60.7s
+08:05:26 | INFO    | [trial/original seed0] epoch  11/15 | lr 3.42e-05 | train 0.0938 | val 0.2737 | mF1 0.9434 | acc 0.9434 | 60.8s
+08:06:27 | INFO    | [trial/original seed0] epoch  12/15 | lr 2e-05 | train 0.0921 | val 0.2664 | mF1 0.9474 | acc 0.9475 | 60.6s
+08:07:28 | INFO    | [trial/original seed0] epoch  13/15 | lr 9.16e-06 | train 0.0924 | val 0.2582 | mF1 0.9466 | acc 0.9467 | 61.6s
+08:08:28 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.33e-06 | train 0.0935 | val 0.2580 | mF1 0.9475 | acc 0.9475 | 59.9s
+08:09:29 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.0917 | val 0.2576 | mF1 0.9483 | acc 0.9484 | 60.7s
+08:09:30 | INFO    | [deneme   3] COMPLETE             | lr=0.000137 weight_decay=0.0425 label_smoothing=0.0142 drop_path_rate=0.0261 | değer 0.9483 | en iyi 0.9500 (#1) | 919s | sayılan 4/30
+08:09:31 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+08:09:31 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+08:09:31 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+08:10:34 | INFO    | [trial/original seed0] epoch   1/15 | lr 3.7e-06 | train 2.1305 | val 1.7111 | mF1 0.4138 | acc 0.4421 | 63.1s
+08:11:36 | INFO    | [trial/original seed0] epoch   2/15 | lr 7.36e-06 | train 1.6716 | val 1.0349 | mF1 0.7089 | acc 0.7236 | 61.4s
+08:12:36 | INFO    | [trial/original seed0] epoch   3/15 | lr 1.1e-05 | train 1.2902 | val 0.5673 | mF1 0.8414 | acc 0.8426 | 60.4s
+08:13:37 | INFO    | [trial/original seed0] epoch   4/15 | lr 1.08e-05 | train 1.0370 | val 0.3925 | mF1 0.8751 | acc 0.8759 | 60.6s
+08:14:36 | INFO    | [trial/original seed0] epoch   5/15 | lr 1.02e-05 | train 0.9403 | val 0.3323 | mF1 0.9027 | acc 0.9026 | 59.0s
+08:15:36 | INFO    | [trial/original seed0] epoch   6/15 | lr 9.37e-06 | train 0.8925 | val 0.2994 | mF1 0.9113 | acc 0.9117 | 60.7s
+08:16:36 | INFO    | [trial/original seed0] epoch   7/15 | lr 8.23e-06 | train 0.8603 | val 0.2987 | mF1 0.9183 | acc 0.9184 | 60.1s
+08:17:38 | INFO    | [trial/original seed0] epoch   8/15 | lr 6.91e-06 | train 0.8383 | val 0.2784 | mF1 0.9232 | acc 0.9234 | 61.3s
+08:18:38 | INFO    | [trial/original seed0] epoch   9/15 | lr 5.49e-06 | train 0.8217 | val 0.2725 | mF1 0.9249 | acc 0.9251 | 60.4s
+08:19:39 | INFO    | [trial/original seed0] epoch  10/15 | lr 4.07e-06 | train 0.8115 | val 0.2757 | mF1 0.9307 | acc 0.9309 | 61.2s
+08:20:40 | INFO    | [trial/original seed0] epoch  11/15 | lr 2.74e-06 | train 0.8042 | val 0.2678 | mF1 0.9266 | acc 0.9267 | 60.5s
+08:21:40 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.61e-06 | train 0.7970 | val 0.2684 | mF1 0.9282 | acc 0.9284 | 60.1s
+08:22:42 | INFO    | [trial/original seed0] epoch  13/15 | lr 7.35e-07 | train 0.7927 | val 0.2681 | mF1 0.9291 | acc 0.9292 | 62.4s
+08:23:44 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.87e-07 | train 0.7894 | val 0.2678 | mF1 0.9282 | acc 0.9284 | 61.9s
+08:24:46 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.7939 | val 0.2672 | mF1 0.9274 | acc 0.9276 | 61.5s
+08:24:47 | INFO    | [deneme   4] COMPLETE             | lr=1.1e-05 weight_decay=0.0146 label_smoothing=0.156 drop_path_rate=0.261 | değer 0.9307 | en iyi 0.9500 (#1) | 916s | sayılan 5/30
+08:24:47 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+08:24:48 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+08:24:48 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+08:25:49 | INFO    | [trial/original seed0] epoch   1/15 | lr 0.000306 | train 1.0713 | val 0.4633 | mF1 0.8294 | acc 0.8376 | 61.5s
+08:26:50 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000608 | train 0.7302 | val 0.4642 | mF1 0.8344 | acc 0.8401 | 60.5s
+08:27:50 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000906 | train 0.7297 | val 0.3333 | mF1 0.9107 | acc 0.9109 | 60.3s
+08:28:51 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000891 | train 0.7217 | val 0.4740 | mF1 0.8437 | acc 0.8443 | 61.2s
+08:29:52 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000846 | train 0.6912 | val 0.3428 | mF1 0.8845 | acc 0.8893 | 61.1s
+08:30:53 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000774 | train 0.6338 | val 0.3304 | mF1 0.8843 | acc 0.8884 | 60.7s
+08:31:55 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.00068 | train 0.5916 | val 0.3501 | mF1 0.8929 | acc 0.8934 | 62.0s
+08:32:54 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.00057 | train 0.5499 | val 0.3331 | mF1 0.8944 | acc 0.8951 | 59.3s
+08:33:54 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000453 | train 0.5155 | val 0.3693 | mF1 0.8900 | acc 0.8918 | 60.2s
+08:34:56 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000336 | train 0.4947 | val 0.3010 | mF1 0.9213 | acc 0.9217 | 61.7s
+08:35:58 | INFO    | [trial/original seed0] epoch  11/15 | lr 0.000227 | train 0.4571 | val 0.3356 | mF1 0.9222 | acc 0.9226 | 62.3s
+08:36:59 | INFO    | [trial/original seed0] epoch  12/15 | lr 0.000133 | train 0.4492 | val 0.3594 | mF1 0.9158 | acc 0.9167 | 60.1s
+08:38:01 | INFO    | [trial/original seed0] epoch  13/15 | lr 6.07e-05 | train 0.4449 | val 0.3091 | mF1 0.9316 | acc 0.9317 | 62.0s
+08:39:00 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.54e-05 | train 0.4419 | val 0.3079 | mF1 0.9307 | acc 0.9309 | 59.6s
+08:40:01 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.4410 | val 0.3063 | mF1 0.9316 | acc 0.9317 | 61.2s
+08:40:03 | INFO    | [deneme   5] COMPLETE             | lr=0.000906 weight_decay=0.0099 label_smoothing=0.0923 drop_path_rate=0.234 | değer 0.9316 | en iyi 0.9500 (#1) | 915s | sayılan 6/30
+08:40:03 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+08:40:03 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+08:40:03 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+08:41:06 | INFO    | [trial/original seed0] epoch   1/15 | lr 5.81e-06 | train 2.0587 | val 1.5161 | mF1 0.5032 | acc 0.5371 | 62.6s
+08:42:07 | INFO    | [trial/original seed0] epoch   2/15 | lr 1.16e-05 | train 1.3685 | val 0.7348 | mF1 0.7750 | acc 0.7802 | 61.2s
+08:43:07 | INFO    | [trial/original seed0] epoch   3/15 | lr 1.72e-05 | train 0.8129 | val 0.3580 | mF1 0.8603 | acc 0.8609 | 59.7s
+08:44:07 | INFO    | [trial/original seed0] epoch   4/15 | lr 1.69e-05 | train 0.5280 | val 0.2514 | mF1 0.9005 | acc 0.9009 | 59.7s
+08:45:07 | INFO    | [trial/original seed0] epoch   5/15 | lr 1.61e-05 | train 0.4219 | val 0.2223 | mF1 0.9208 | acc 0.9209 | 60.3s
+08:46:09 | INFO    | [trial/original seed0] epoch   6/15 | lr 1.47e-05 | train 0.3792 | val 0.2004 | mF1 0.9177 | acc 0.9184 | 61.7s
+08:47:10 | INFO    | [trial/original seed0] epoch   7/15 | lr 1.29e-05 | train 0.3455 | val 0.1961 | mF1 0.9275 | acc 0.9276 | 61.8s
+08:48:12 | INFO    | [trial/original seed0] epoch   8/15 | lr 1.09e-05 | train 0.3203 | val 0.1881 | mF1 0.9316 | acc 0.9317 | 61.4s
+08:49:14 | INFO    | [trial/original seed0] epoch   9/15 | lr 8.62e-06 | train 0.3008 | val 0.1798 | mF1 0.9341 | acc 0.9342 | 62.1s
+08:50:16 | INFO    | [trial/original seed0] epoch  10/15 | lr 6.39e-06 | train 0.2872 | val 0.1857 | mF1 0.9290 | acc 0.9292 | 62.0s
+08:51:16 | INFO    | [trial/original seed0] epoch  11/15 | lr 4.31e-06 | train 0.2798 | val 0.1814 | mF1 0.9391 | acc 0.9392 | 60.4s
+08:52:18 | INFO    | [trial/original seed0] epoch  12/15 | lr 2.52e-06 | train 0.2658 | val 0.1859 | mF1 0.9349 | acc 0.9351 | 61.2s
+08:53:18 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.15e-06 | train 0.2641 | val 0.1810 | mF1 0.9358 | acc 0.9359 | 60.0s
+08:54:19 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.94e-07 | train 0.2619 | val 0.1818 | mF1 0.9374 | acc 0.9376 | 61.2s
+08:55:20 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.2618 | val 0.1813 | mF1 0.9366 | acc 0.9367 | 61.6s
+08:55:22 | INFO    | [deneme   6] COMPLETE             | lr=1.72e-05 weight_decay=0.00158 label_smoothing=0.0287 drop_path_rate=0.283 | değer 0.9391 | en iyi 0.9500 (#1) | 918s | sayılan 7/30
+08:55:22 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+08:55:22 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+08:55:22 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+08:56:24 | INFO    | [trial/original seed0] epoch   1/15 | lr 3.73e-05 | train 1.5199 | val 0.4555 | mF1 0.8485 | acc 0.8493 | 61.3s
+08:57:24 | INFO    | [trial/original seed0] epoch   2/15 | lr 7.41e-05 | train 0.6004 | val 0.2505 | mF1 0.9091 | acc 0.9092 | 60.9s
+08:58:25 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000111 | train 0.4739 | val 0.2123 | mF1 0.9236 | acc 0.9242 | 60.8s
+08:59:27 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000109 | train 0.4242 | val 0.2057 | mF1 0.9340 | acc 0.9342 | 61.5s
+09:00:28 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000103 | train 0.3828 | val 0.2216 | mF1 0.9287 | acc 0.9292 | 61.3s
+09:01:30 | INFO    | [trial/original seed0] epoch   6/15 | lr 9.44e-05 | train 0.3521 | val 0.2275 | mF1 0.9323 | acc 0.9326 | 62.1s
+09:02:33 | INFO    | [trial/original seed0] epoch   7/15 | lr 8.29e-05 | train 0.3228 | val 0.2245 | mF1 0.9400 | acc 0.9400 | 62.3s
+09:03:35 | INFO    | [trial/original seed0] epoch   8/15 | lr 6.96e-05 | train 0.3142 | val 0.2600 | mF1 0.9318 | acc 0.9317 | 62.3s
+09:04:36 | INFO    | [trial/original seed0] epoch   9/15 | lr 5.53e-05 | train 0.2987 | val 0.2370 | mF1 0.9415 | acc 0.9417 | 60.7s
+09:05:38 | INFO    | [trial/original seed0] epoch  10/15 | lr 4.1e-05 | train 0.2923 | val 0.2465 | mF1 0.9400 | acc 0.9400 | 62.5s
+09:06:38 | INFO    | [trial/original seed0] epoch  11/15 | lr 2.76e-05 | train 0.2879 | val 0.2376 | mF1 0.9397 | acc 0.9400 | 60.0s
+09:07:40 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.62e-05 | train 0.2879 | val 0.2333 | mF1 0.9399 | acc 0.9400 | 61.6s
+09:08:40 | INFO    | [trial/original seed0] epoch  13/15 | lr 7.41e-06 | train 0.2863 | val 0.2399 | mF1 0.9424 | acc 0.9425 | 60.5s
+09:09:40 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.88e-06 | train 0.2846 | val 0.2299 | mF1 0.9441 | acc 0.9442 | 60.1s
+09:10:43 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.2836 | val 0.2303 | mF1 0.9450 | acc 0.9450 | 62.7s
+09:10:44 | INFO    | [deneme   7] COMPLETE             | lr=0.000111 weight_decay=0.000118 label_smoothing=0.0529 drop_path_rate=0.232 | değer 0.9450 | en iyi 0.9500 (#1) | 922s | sayılan 8/30
+09:10:45 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+09:10:45 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+09:10:45 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+09:11:46 | INFO    | [trial/original seed0] epoch   1/15 | lr 2.75e-05 | train 1.5541 | val 0.5594 | mF1 0.8334 | acc 0.8351 | 61.3s
+09:12:48 | INFO    | [trial/original seed0] epoch   2/15 | lr 5.48e-05 | train 0.4298 | val 0.2370 | mF1 0.9132 | acc 0.9134 | 62.1s
+09:13:48 | INFO    | [trial/original seed0] epoch   3/15 | lr 8.17e-05 | train 0.2417 | val 0.1789 | mF1 0.9316 | acc 0.9317 | 59.6s
+09:14:50 | INFO    | [trial/original seed0] epoch   4/15 | lr 8.03e-05 | train 0.1769 | val 0.1859 | mF1 0.9308 | acc 0.9309 | 62.1s
+09:15:50 | INFO    | [trial/original seed0] epoch   5/15 | lr 7.62e-05 | train 0.1320 | val 0.1862 | mF1 0.9423 | acc 0.9425 | 60.4s
+09:16:53 | INFO    | [trial/original seed0] epoch   6/15 | lr 6.97e-05 | train 0.0983 | val 0.2073 | mF1 0.9407 | acc 0.9409 | 62.4s
+09:17:54 | INFO    | [trial/original seed0] epoch   7/15 | lr 6.13e-05 | train 0.0766 | val 0.2098 | mF1 0.9416 | acc 0.9417 | 61.1s
+09:18:55 | INFO    | [trial/original seed0] epoch   8/15 | lr 5.14e-05 | train 0.0587 | val 0.2387 | mF1 0.9450 | acc 0.9450 | 60.7s
+09:19:56 | INFO    | [trial/original seed0] epoch   9/15 | lr 4.09e-05 | train 0.0463 | val 0.2450 | mF1 0.9458 | acc 0.9459 | 61.4s
+09:20:56 | INFO    | [trial/original seed0] epoch  10/15 | lr 3.03e-05 | train 0.0416 | val 0.2599 | mF1 0.9499 | acc 0.9500 | 59.4s
+09:21:56 | INFO    | [trial/original seed0] epoch  11/15 | lr 2.04e-05 | train 0.0411 | val 0.2776 | mF1 0.9433 | acc 0.9434 | 60.7s
+09:22:57 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.2e-05 | train 0.0384 | val 0.2770 | mF1 0.9483 | acc 0.9484 | 61.3s
+09:23:58 | INFO    | [trial/original seed0] epoch  13/15 | lr 5.47e-06 | train 0.0369 | val 0.2785 | mF1 0.9483 | acc 0.9484 | 61.0s
+09:24:58 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.39e-06 | train 0.0370 | val 0.2803 | mF1 0.9491 | acc 0.9492 | 59.4s
+09:26:00 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.0368 | val 0.2804 | mF1 0.9491 | acc 0.9492 | 62.3s
+09:26:01 | INFO    | [deneme   8] COMPLETE             | lr=8.17e-05 weight_decay=0.000695 label_smoothing=0.00376 drop_path_rate=0.185 | değer 0.9499 | en iyi 0.9500 (#1) | 916s | sayılan 9/30
+09:26:02 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+09:26:02 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+09:26:02 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+09:27:03 | INFO    | [trial/original seed0] epoch   1/15 | lr 5.65e-05 | train 1.5480 | val 0.3976 | mF1 0.8779 | acc 0.8793 | 61.2s
+09:28:04 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000112 | train 0.9884 | val 0.3674 | mF1 0.9029 | acc 0.9034 | 60.6s
+09:29:03 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000168 | train 0.9208 | val 0.3351 | mF1 0.9240 | acc 0.9242 | 59.5s
+09:30:04 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000165 | train 0.8837 | val 0.3099 | mF1 0.9348 | acc 0.9351 | 60.3s
+09:31:04 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000156 | train 0.8511 | val 0.3375 | mF1 0.9265 | acc 0.9267 | 60.4s
+09:32:06 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000143 | train 0.8286 | val 0.3194 | mF1 0.9332 | acc 0.9334 | 61.8s
+09:33:06 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000126 | train 0.8079 | val 0.3566 | mF1 0.9306 | acc 0.9309 | 60.2s
+09:34:08 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000105 | train 0.7957 | val 0.3696 | mF1 0.9236 | acc 0.9242 | 61.7s
+09:35:09 | INFO    | [trial/original seed0] epoch   9/15 | lr 8.38e-05 | train 0.7877 | val 0.3387 | mF1 0.9383 | acc 0.9384 | 61.2s
+09:36:10 | INFO    | [trial/original seed0] epoch  10/15 | lr 6.21e-05 | train 0.7843 | val 0.3338 | mF1 0.9365 | acc 0.9367 | 60.6s
+09:37:11 | INFO    | [trial/original seed0] epoch  11/15 | lr 4.19e-05 | train 0.7772 | val 0.3227 | mF1 0.9415 | acc 0.9417 | 60.9s
+09:38:11 | INFO    | [trial/original seed0] epoch  12/15 | lr 2.45e-05 | train 0.7736 | val 0.3240 | mF1 0.9441 | acc 0.9442 | 60.6s
+09:39:14 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.12e-05 | train 0.7745 | val 0.3210 | mF1 0.9458 | acc 0.9459 | 62.4s
+09:40:13 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.85e-06 | train 0.7742 | val 0.3256 | mF1 0.9466 | acc 0.9467 | 59.5s
+09:41:13 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.7727 | val 0.3265 | mF1 0.9466 | acc 0.9467 | 60.2s
+09:41:14 | INFO    | [deneme   9] COMPLETE             | lr=0.000168 weight_decay=0.00122 label_smoothing=0.189 drop_path_rate=0.205 | değer 0.9466 | en iyi 0.9500 (#1) | 912s | sayılan 10/30
+09:41:15 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+09:41:15 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+09:41:15 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+09:42:17 | INFO    | [trial/original seed0] epoch   1/15 | lr 4.09e-06 | train 2.1144 | val 1.6783 | mF1 0.4222 | acc 0.4521 | 61.5s
+09:43:17 | INFO    | [trial/original seed0] epoch   2/15 | lr 8.14e-06 | train 1.5950 | val 0.9758 | mF1 0.7184 | acc 0.7302 | 60.6s
+09:44:19 | INFO    | [trial/original seed0] epoch   3/15 | lr 1.21e-05 | train 1.1397 | val 0.5176 | mF1 0.8390 | acc 0.8401 | 61.8s
+09:45:21 | INFO    | [trial/original seed0] epoch   4/15 | lr 1.19e-05 | train 0.8389 | val 0.3348 | mF1 0.8733 | acc 0.8743 | 62.0s
+09:46:23 | INFO    | [trial/original seed0] epoch   5/15 | lr 1.13e-05 | train 0.7186 | val 0.2806 | mF1 0.9077 | acc 0.9076 | 61.9s
+09:47:25 | INFO    | [trial/original seed0] epoch   6/15 | lr 1.04e-05 | train 0.6662 | val 0.2457 | mF1 0.9112 | acc 0.9117 | 62.0s
+09:48:28 | INFO    | [trial/original seed0] epoch   7/15 | lr 9.11e-06 | train 0.6337 | val 0.2450 | mF1 0.9166 | acc 0.9167 | 62.7s
+09:49:28 | INFO    | [trial/original seed0] epoch   8/15 | lr 7.64e-06 | train 0.6075 | val 0.2281 | mF1 0.9214 | acc 0.9217 | 60.6s
+09:50:29 | INFO    | [trial/original seed0] epoch   9/15 | lr 6.07e-06 | train 0.5900 | val 0.2177 | mF1 0.9241 | acc 0.9242 | 60.7s
+09:51:30 | INFO    | [trial/original seed0] epoch  10/15 | lr 4.5e-06 | train 0.5788 | val 0.2213 | mF1 0.9273 | acc 0.9276 | 60.9s
+09:52:32 | INFO    | [trial/original seed0] epoch  11/15 | lr 3.04e-06 | train 0.5723 | val 0.2149 | mF1 0.9249 | acc 0.9251 | 61.6s
+09:53:32 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.78e-06 | train 0.5614 | val 0.2159 | mF1 0.9274 | acc 0.9276 | 60.6s
+09:54:34 | INFO    | [trial/original seed0] epoch  13/15 | lr 8.14e-07 | train 0.5572 | val 0.2147 | mF1 0.9266 | acc 0.9267 | 61.5s
+09:55:34 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.07e-07 | train 0.5556 | val 0.2144 | mF1 0.9299 | acc 0.9301 | 60.4s
+09:56:36 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.5571 | val 0.2142 | mF1 0.9299 | acc 0.9301 | 62.4s
+09:56:38 | INFO    | [deneme  10] COMPLETE             | lr=1.21e-05 weight_decay=1.06e-06 label_smoothing=0.0882 drop_path_rate=0.282 | değer 0.9299 | en iyi 0.9500 (#1) | 922s | sayılan 11/30
+09:56:38 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+09:56:38 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+09:56:38 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+09:57:39 | INFO    | [trial/original seed0] epoch   1/15 | lr 1.66e-05 | train 1.6673 | val 0.7318 | mF1 0.8010 | acc 0.8035 | 61.0s
+09:58:39 | INFO    | [trial/original seed0] epoch   2/15 | lr 3.31e-05 | train 0.5698 | val 0.2690 | mF1 0.8967 | acc 0.8968 | 60.1s
+09:59:40 | INFO    | [trial/original seed0] epoch   3/15 | lr 4.93e-05 | train 0.3455 | val 0.1877 | mF1 0.9274 | acc 0.9276 | 60.1s
+10:00:40 | INFO    | [trial/original seed0] epoch   4/15 | lr 4.85e-05 | train 0.2846 | val 0.2050 | mF1 0.9247 | acc 0.9251 | 60.9s
+10:01:42 | INFO    | [trial/original seed0] epoch   5/15 | lr 4.6e-05 | train 0.2251 | val 0.2093 | mF1 0.9300 | acc 0.9301 | 62.0s
+10:02:42 | INFO    | [trial/original seed0] epoch   6/15 | lr 4.21e-05 | train 0.1907 | val 0.2126 | mF1 0.9405 | acc 0.9409 | 59.7s
+10:03:43 | INFO    | [trial/original seed0] epoch   7/15 | lr 3.7e-05 | train 0.1762 | val 0.2077 | mF1 0.9449 | acc 0.9450 | 60.7s
+10:04:43 | INFO    | [trial/original seed0] epoch   8/15 | lr 3.11e-05 | train 0.1629 | val 0.2255 | mF1 0.9373 | acc 0.9376 | 60.0s
+10:05:45 | INFO    | [trial/original seed0] epoch   9/15 | lr 2.47e-05 | train 0.1560 | val 0.2184 | mF1 0.9450 | acc 0.9450 | 61.8s
+10:06:47 | INFO    | [trial/original seed0] epoch  10/15 | lr 1.83e-05 | train 0.1493 | val 0.2436 | mF1 0.9366 | acc 0.9367 | 62.0s
+10:07:47 | INFO    | [trial/original seed0] epoch  11/15 | lr 1.23e-05 | train 0.1500 | val 0.2245 | mF1 0.9466 | acc 0.9467 | 60.1s
+10:08:47 | INFO    | [trial/original seed0] epoch  12/15 | lr 7.23e-06 | train 0.1469 | val 0.2241 | mF1 0.9442 | acc 0.9442 | 60.5s
+10:09:48 | INFO    | [trial/original seed0] epoch  13/15 | lr 3.3e-06 | train 0.1472 | val 0.2228 | mF1 0.9450 | acc 0.9450 | 60.1s
+10:10:47 | INFO    | [trial/original seed0] epoch  14/15 | lr 8.41e-07 | train 0.1485 | val 0.2201 | mF1 0.9424 | acc 0.9425 | 59.9s
+10:11:49 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.1450 | val 0.2188 | mF1 0.9425 | acc 0.9425 | 61.3s
+10:11:50 | INFO    | [deneme  11] COMPLETE             | lr=4.93e-05 weight_decay=5.39e-05 label_smoothing=0.0234 drop_path_rate=0.11 | değer 0.9466 | en iyi 0.9500 (#1) | 912s | sayılan 12/30
+10:11:50 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+10:11:51 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+10:11:51 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+10:12:53 | INFO    | [trial/original seed0] epoch   1/15 | lr 5.78e-05 | train 1.5242 | val 0.3815 | mF1 0.8624 | acc 0.8634 | 62.6s
+10:13:55 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000115 | train 0.8421 | val 0.2822 | mF1 0.9041 | acc 0.9042 | 61.9s
+10:14:56 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000171 | train 0.7476 | val 0.3043 | mF1 0.9168 | acc 0.9184 | 60.4s
+10:15:55 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000169 | train 0.7107 | val 0.2563 | mF1 0.9318 | acc 0.9317 | 59.7s
+10:16:57 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.00016 | train 0.6636 | val 0.2587 | mF1 0.9372 | acc 0.9376 | 61.2s
+10:17:56 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000146 | train 0.6383 | val 0.2616 | mF1 0.9362 | acc 0.9367 | 59.5s
+10:18:56 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000129 | train 0.6118 | val 0.2730 | mF1 0.9277 | acc 0.9276 | 59.6s
+10:19:57 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000108 | train 0.5972 | val 0.2452 | mF1 0.9483 | acc 0.9484 | 61.3s
+10:20:59 | INFO    | [trial/original seed0] epoch   9/15 | lr 8.57e-05 | train 0.5841 | val 0.2767 | mF1 0.9383 | acc 0.9384 | 62.2s
+10:22:00 | INFO    | [trial/original seed0] epoch  10/15 | lr 6.35e-05 | train 0.5766 | val 0.2648 | mF1 0.9416 | acc 0.9417 | 61.1s
+10:23:01 | INFO    | [trial/original seed0] epoch  11/15 | lr 4.29e-05 | train 0.5720 | val 0.2511 | mF1 0.9499 | acc 0.9500 | 60.9s
+10:24:02 | INFO    | [trial/original seed0] epoch  12/15 | lr 2.51e-05 | train 0.5671 | val 0.2462 | mF1 0.9508 | acc 0.9509 | 60.4s
+10:25:02 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.15e-05 | train 0.5672 | val 0.2409 | mF1 0.9533 | acc 0.9534 | 60.6s
+10:26:03 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.92e-06 | train 0.5638 | val 0.2407 | mF1 0.9550 | acc 0.9550 | 60.6s
+10:27:03 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.5642 | val 0.2403 | mF1 0.9541 | acc 0.9542 | 60.6s
+10:27:05 | INFO    | [deneme  12] COMPLETE             | lr=0.000171 weight_decay=0.000628 label_smoothing=0.125 drop_path_rate=0.298 | değer 0.9550 | en iyi 0.9550 (#12) | 914s | sayılan 13/30
+10:27:05 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+10:27:05 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+10:27:05 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+10:28:09 | INFO    | [trial/original seed0] epoch   1/15 | lr 1.37e-05 | train 1.8750 | val 1.0095 | mF1 0.7162 | acc 0.7286 | 63.2s
+10:29:10 | INFO    | [trial/original seed0] epoch   2/15 | lr 2.72e-05 | train 1.0094 | val 0.3550 | mF1 0.8735 | acc 0.8743 | 61.4s
+10:30:10 | INFO    | [trial/original seed0] epoch   3/15 | lr 4.06e-05 | train 0.7156 | val 0.2577 | mF1 0.9091 | acc 0.9092 | 59.7s
+10:31:11 | INFO    | [trial/original seed0] epoch   4/15 | lr 3.99e-05 | train 0.6289 | val 0.2433 | mF1 0.9283 | acc 0.9284 | 60.9s
+10:32:11 | INFO    | [trial/original seed0] epoch   5/15 | lr 3.79e-05 | train 0.5809 | val 0.2427 | mF1 0.9293 | acc 0.9292 | 60.9s
+10:33:14 | INFO    | [trial/original seed0] epoch   6/15 | lr 3.46e-05 | train 0.5498 | val 0.2088 | mF1 0.9407 | acc 0.9409 | 62.5s
+10:34:17 | INFO    | [trial/original seed0] epoch   7/15 | lr 3.04e-05 | train 0.5215 | val 0.2262 | mF1 0.9409 | acc 0.9409 | 62.7s
+10:35:17 | INFO    | [trial/original seed0] epoch   8/15 | lr 2.55e-05 | train 0.5045 | val 0.2322 | mF1 0.9383 | acc 0.9384 | 60.7s
+10:36:17 | INFO    | [trial/original seed0] epoch   9/15 | lr 2.03e-05 | train 0.4927 | val 0.2259 | mF1 0.9433 | acc 0.9434 | 59.5s
+10:37:18 | INFO    | [trial/original seed0] epoch  10/15 | lr 1.5e-05 | train 0.4814 | val 0.2385 | mF1 0.9416 | acc 0.9417 | 61.1s
+10:38:18 | INFO    | [trial/original seed0] epoch  11/15 | lr 1.01e-05 | train 0.4748 | val 0.2337 | mF1 0.9416 | acc 0.9417 | 60.1s
+10:39:19 | INFO    | [trial/original seed0] epoch  12/15 | lr 5.94e-06 | train 0.4713 | val 0.2403 | mF1 0.9374 | acc 0.9376 | 60.8s
+10:40:20 | INFO    | [trial/original seed0] epoch  13/15 | lr 2.72e-06 | train 0.4719 | val 0.2421 | mF1 0.9407 | acc 0.9409 | 61.4s
+10:41:22 | INFO    | [trial/original seed0] epoch  14/15 | lr 6.91e-07 | train 0.4686 | val 0.2393 | mF1 0.9416 | acc 0.9417 | 61.5s
+10:42:23 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.4688 | val 0.2385 | mF1 0.9424 | acc 0.9425 | 61.2s
+10:42:24 | INFO    | [deneme  13] COMPLETE             | lr=4.06e-05 weight_decay=0.0444 label_smoothing=0.0945 drop_path_rate=0.243 | değer 0.9433 | en iyi 0.9550 (#12) | 919s | sayılan 14/30
+10:42:25 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+10:42:25 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+10:42:25 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+10:43:27 | INFO    | [trial/original seed0] epoch   1/15 | lr 1.59e-05 | train 1.8796 | val 0.9647 | mF1 0.7329 | acc 0.7427 | 61.9s
+10:44:27 | INFO    | [trial/original seed0] epoch   2/15 | lr 3.16e-05 | train 1.1090 | val 0.3663 | mF1 0.8772 | acc 0.8776 | 60.5s
+10:45:28 | INFO    | [trial/original seed0] epoch   3/15 | lr 4.71e-05 | train 0.8716 | val 0.2959 | mF1 0.9128 | acc 0.9126 | 60.8s
+10:46:30 | INFO    | [trial/original seed0] epoch   4/15 | lr 4.63e-05 | train 0.7939 | val 0.2829 | mF1 0.9267 | acc 0.9267 | 61.6s
+10:47:32 | INFO    | [trial/original seed0] epoch   5/15 | lr 4.4e-05 | train 0.7464 | val 0.2754 | mF1 0.9286 | acc 0.9284 | 62.2s
+10:48:32 | INFO    | [trial/original seed0] epoch   6/15 | lr 4.02e-05 | train 0.7213 | val 0.2459 | mF1 0.9390 | acc 0.9392 | 60.4s
+10:49:33 | INFO    | [trial/original seed0] epoch   7/15 | lr 3.53e-05 | train 0.6945 | val 0.2481 | mF1 0.9450 | acc 0.9450 | 60.5s
+10:50:35 | INFO    | [trial/original seed0] epoch   8/15 | lr 2.97e-05 | train 0.6765 | val 0.2701 | mF1 0.9359 | acc 0.9359 | 61.9s
+10:51:37 | INFO    | [trial/original seed0] epoch   9/15 | lr 2.36e-05 | train 0.6639 | val 0.2605 | mF1 0.9407 | acc 0.9409 | 62.1s
+10:52:37 | INFO    | [trial/original seed0] epoch  10/15 | lr 1.75e-05 | train 0.6556 | val 0.2611 | mF1 0.9417 | acc 0.9417 | 59.7s
+10:53:37 | INFO    | [trial/original seed0] epoch  11/15 | lr 1.18e-05 | train 0.6496 | val 0.2591 | mF1 0.9424 | acc 0.9425 | 60.4s
+10:54:37 | INFO    | [trial/original seed0] epoch  12/15 | lr 6.9e-06 | train 0.6464 | val 0.2712 | mF1 0.9416 | acc 0.9417 | 60.0s
+10:55:37 | INFO    | [trial/original seed0] epoch  13/15 | lr 3.16e-06 | train 0.6461 | val 0.2687 | mF1 0.9416 | acc 0.9417 | 60.0s
+10:56:37 | INFO    | [trial/original seed0] epoch  14/15 | lr 8.03e-07 | train 0.6441 | val 0.2664 | mF1 0.9449 | acc 0.9450 | 60.1s
+10:57:39 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.6429 | val 0.2653 | mF1 0.9450 | acc 0.9450 | 61.5s
+10:57:40 | INFO    | [deneme  14] COMPLETE             | lr=4.71e-05 weight_decay=8.78e-05 label_smoothing=0.144 drop_path_rate=0.268 | değer 0.9450 | en iyi 0.9550 (#12) | 915s | sayılan 15/30
+10:57:40 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+10:57:40 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+10:57:41 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+10:58:42 | INFO    | [trial/original seed0] epoch   1/15 | lr 0.000161 | train 1.3088 | val 0.3527 | mF1 0.8876 | acc 0.8901 | 61.9s
+10:59:44 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000321 | train 0.8537 | val 0.3229 | mF1 0.9031 | acc 0.9051 | 61.3s
+11:00:44 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000478 | train 0.8248 | val 0.3886 | mF1 0.8871 | acc 0.8876 | 60.4s
+11:01:47 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.00047 | train 0.8209 | val 0.4056 | mF1 0.8858 | acc 0.8876 | 62.6s
+11:02:47 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000446 | train 0.7736 | val 0.3631 | mF1 0.8889 | acc 0.8943 | 60.2s
+11:03:48 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000408 | train 0.7351 | val 0.3859 | mF1 0.8824 | acc 0.8851 | 61.1s
+11:04:51 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000359 | train 0.7120 | val 0.3138 | mF1 0.9198 | acc 0.9201 | 62.5s
+11:05:52 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000301 | train 0.6819 | val 0.3349 | mF1 0.9214 | acc 0.9217 | 61.7s
+11:06:51 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000239 | train 0.6636 | val 0.3305 | mF1 0.9174 | acc 0.9184 | 59.1s
+11:07:52 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000177 | train 0.6398 | val 0.3074 | mF1 0.9325 | acc 0.9326 | 60.6s
+11:08:52 | INFO    | [trial/original seed0] epoch  11/15 | lr 0.00012 | train 0.6290 | val 0.3341 | mF1 0.9291 | acc 0.9301 | 60.3s
+11:09:54 | INFO    | [trial/original seed0] epoch  12/15 | lr 7.01e-05 | train 0.6227 | val 0.3051 | mF1 0.9348 | acc 0.9351 | 61.5s
+11:10:54 | INFO    | [trial/original seed0] epoch  13/15 | lr 3.2e-05 | train 0.6220 | val 0.2861 | mF1 0.9441 | acc 0.9442 | 59.9s
+11:11:55 | INFO    | [trial/original seed0] epoch  14/15 | lr 8.15e-06 | train 0.6190 | val 0.2822 | mF1 0.9441 | acc 0.9442 | 61.4s
+11:12:55 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.6183 | val 0.2825 | mF1 0.9449 | acc 0.9450 | 59.7s
+11:12:56 | INFO    | [deneme  15] COMPLETE             | lr=0.000478 weight_decay=3.5e-05 label_smoothing=0.141 drop_path_rate=0.298 | değer 0.9449 | en iyi 0.9550 (#12) | 916s | sayılan 16/30
+11:12:56 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+11:12:57 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+11:12:57 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+11:13:58 | INFO    | [trial/original seed0] epoch   1/15 | lr 3.96e-05 | train 1.5932 | val 0.4890 | mF1 0.8334 | acc 0.8351 | 61.6s
+11:15:00 | INFO    | [trial/original seed0] epoch   2/15 | lr 7.88e-05 | train 0.7357 | val 0.2520 | mF1 0.9147 | acc 0.9151 | 61.5s
+11:16:01 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000117 | train 0.6166 | val 0.2198 | mF1 0.9325 | acc 0.9326 | 61.0s
+11:17:02 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000115 | train 0.5612 | val 0.1935 | mF1 0.9442 | acc 0.9442 | 61.5s
+11:18:03 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.00011 | train 0.5176 | val 0.2441 | mF1 0.9244 | acc 0.9259 | 61.1s
+11:19:04 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.0001 | train 0.4970 | val 0.2091 | mF1 0.9390 | acc 0.9392 | 60.3s
+11:20:05 | INFO    | [trial/original seed0] epoch   7/15 | lr 8.81e-05 | train 0.4610 | val 0.2373 | mF1 0.9420 | acc 0.9425 | 61.7s
+11:21:05 | INFO    | [trial/original seed0] epoch   8/15 | lr 7.39e-05 | train 0.4451 | val 0.2359 | mF1 0.9385 | acc 0.9384 | 59.2s
+11:22:06 | INFO    | [trial/original seed0] epoch   9/15 | lr 5.87e-05 | train 0.4334 | val 0.2137 | mF1 0.9516 | acc 0.9517 | 61.3s
+11:23:08 | INFO    | [trial/original seed0] epoch  10/15 | lr 4.35e-05 | train 0.4263 | val 0.2356 | mF1 0.9441 | acc 0.9442 | 61.9s
+11:24:08 | INFO    | [trial/original seed0] epoch  11/15 | lr 2.94e-05 | train 0.4215 | val 0.2399 | mF1 0.9490 | acc 0.9492 | 60.2s
+11:25:09 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.72e-05 | train 0.4171 | val 0.2400 | mF1 0.9441 | acc 0.9442 | 61.1s
+11:26:12 | INFO    | [trial/original seed0] epoch  13/15 | lr 7.87e-06 | train 0.4171 | val 0.2307 | mF1 0.9499 | acc 0.9500 | 62.5s
+11:27:11 | INFO    | [trial/original seed0] epoch  14/15 | lr 2e-06 | train 0.4168 | val 0.2283 | mF1 0.9475 | acc 0.9475 | 59.6s
+11:28:12 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.4137 | val 0.2268 | mF1 0.9500 | acc 0.9500 | 60.6s
+11:28:13 | INFO    | [deneme  16] COMPLETE             | lr=0.000117 weight_decay=0.000524 label_smoothing=0.0837 drop_path_rate=0.297 | değer 0.9516 | en iyi 0.9550 (#12) | 916s | sayılan 17/30
+11:28:14 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+11:28:14 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+11:28:14 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+11:29:16 | INFO    | [trial/original seed0] epoch   1/15 | lr 0.000263 | train 0.9617 | val 0.2431 | mF1 0.9103 | acc 0.9109 | 61.9s
+11:30:18 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000523 | train 0.5275 | val 0.3374 | mF1 0.8734 | acc 0.8734 | 62.2s
+11:31:18 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.00078 | train 0.5229 | val 0.2812 | mF1 0.8934 | acc 0.8943 | 60.2s
+11:32:20 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000767 | train 0.4963 | val 0.3478 | mF1 0.8694 | acc 0.8709 | 61.6s
+11:33:22 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000728 | train 0.4524 | val 0.3770 | mF1 0.8572 | acc 0.8618 | 61.8s
+11:34:22 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000666 | train 0.4100 | val 0.3037 | mF1 0.9016 | acc 0.9017 | 60.4s
+11:35:24 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000585 | train 0.3681 | val 0.2794 | mF1 0.9114 | acc 0.9117 | 61.7s
+11:36:25 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000491 | train 0.3167 | val 0.2843 | mF1 0.9126 | acc 0.9126 | 61.1s
+11:37:26 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.00039 | train 0.2923 | val 0.3120 | mF1 0.9114 | acc 0.9117 | 61.2s
+11:38:27 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000289 | train 0.2571 | val 0.3053 | mF1 0.9139 | acc 0.9142 | 61.3s
+11:39:28 | INFO    | [trial/original seed0] epoch  11/15 | lr 0.000195 | train 0.2345 | val 0.3208 | mF1 0.9136 | acc 0.9142 | 61.0s
+11:40:30 | INFO    | [trial/original seed0] epoch  12/15 | lr 0.000114 | train 0.2234 | val 0.3069 | mF1 0.9240 | acc 0.9242 | 61.6s
+11:41:30 | INFO    | [trial/original seed0] epoch  13/15 | lr 5.23e-05 | train 0.2184 | val 0.2814 | mF1 0.9333 | acc 0.9334 | 60.2s
+11:42:31 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.33e-05 | train 0.2153 | val 0.2819 | mF1 0.9316 | acc 0.9317 | 60.9s
+11:43:34 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.2144 | val 0.2830 | mF1 0.9325 | acc 0.9326 | 63.1s
+11:43:36 | INFO    | [deneme  17] COMPLETE             | lr=0.00078 weight_decay=0.000114 label_smoothing=0.038 drop_path_rate=0.26 | değer 0.9333 | en iyi 0.9550 (#12) | 922s | sayılan 18/30
+11:43:36 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+11:43:36 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+11:43:36 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+11:44:39 | INFO    | [trial/original seed0] epoch   1/15 | lr 9.78e-05 | train 1.3841 | val 0.3352 | mF1 0.8831 | acc 0.8843 | 62.5s
+11:45:39 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000195 | train 0.8208 | val 0.2976 | mF1 0.9086 | acc 0.9092 | 60.0s
+11:46:40 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.00029 | train 0.7614 | val 0.3415 | mF1 0.9083 | acc 0.9084 | 61.5s
+11:47:42 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000285 | train 0.7405 | val 0.2698 | mF1 0.9258 | acc 0.9259 | 61.5s
+11:48:43 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000271 | train 0.6968 | val 0.3258 | mF1 0.9078 | acc 0.9084 | 61.2s
+11:49:43 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000248 | train 0.6815 | val 0.3072 | mF1 0.9168 | acc 0.9167 | 59.9s
+11:50:43 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000218 | train 0.6438 | val 0.3021 | mF1 0.9267 | acc 0.9276 | 60.0s
+11:51:44 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000183 | train 0.6249 | val 0.2903 | mF1 0.9342 | acc 0.9342 | 60.7s
+11:52:46 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000145 | train 0.6040 | val 0.3235 | mF1 0.9287 | acc 0.9292 | 61.8s
+11:53:47 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000108 | train 0.5958 | val 0.2922 | mF1 0.9343 | acc 0.9342 | 61.6s
+11:54:49 | INFO    | [trial/original seed0] epoch  11/15 | lr 7.25e-05 | train 0.5900 | val 0.2941 | mF1 0.9406 | acc 0.9409 | 61.6s
+11:55:50 | INFO    | [trial/original seed0] epoch  12/15 | lr 4.25e-05 | train 0.5865 | val 0.2803 | mF1 0.9425 | acc 0.9425 | 61.2s
+11:56:52 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.94e-05 | train 0.5857 | val 0.2738 | mF1 0.9442 | acc 0.9442 | 62.0s
+11:57:52 | INFO    | [trial/original seed0] epoch  14/15 | lr 4.94e-06 | train 0.5819 | val 0.2756 | mF1 0.9492 | acc 0.9492 | 59.7s
+11:58:51 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.5822 | val 0.2754 | mF1 0.9475 | acc 0.9475 | 59.7s
+11:58:53 | INFO    | [deneme  18] COMPLETE             | lr=0.00029 weight_decay=0.00263 label_smoothing=0.13 drop_path_rate=0.288 | değer 0.9492 | en iyi 0.9550 (#12) | 916s | sayılan 19/30
+11:58:53 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+11:58:53 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+11:58:53 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+11:59:56 | INFO    | [trial/original seed0] epoch   1/15 | lr 0.000126 | train 1.0233 | val 0.2830 | mF1 0.8978 | acc 0.8984 | 63.1s
+12:00:58 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000251 | train 0.3204 | val 0.2693 | mF1 0.8934 | acc 0.8968 | 61.8s
+12:01:58 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000375 | train 0.2881 | val 0.2878 | mF1 0.8975 | acc 0.8984 | 59.6s
+12:03:00 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000368 | train 0.2650 | val 0.2097 | mF1 0.9237 | acc 0.9242 | 62.2s
+12:04:01 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000349 | train 0.2148 | val 0.2379 | mF1 0.9107 | acc 0.9117 | 61.1s
+12:05:03 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.00032 | train 0.1758 | val 0.2648 | mF1 0.9219 | acc 0.9226 | 61.4s
+12:06:05 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000281 | train 0.1277 | val 0.2811 | mF1 0.9171 | acc 0.9176 | 62.4s
+12:07:04 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000236 | train 0.1012 | val 0.3018 | mF1 0.9224 | acc 0.9226 | 59.2s
+12:08:05 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000187 | train 0.0775 | val 0.2516 | mF1 0.9358 | acc 0.9359 | 60.7s
+12:09:07 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000139 | train 0.0628 | val 0.2613 | mF1 0.9333 | acc 0.9334 | 61.8s
+12:10:07 | INFO    | [trial/original seed0] epoch  11/15 | lr 9.36e-05 | train 0.0559 | val 0.2748 | mF1 0.9448 | acc 0.9450 | 60.6s
+12:11:08 | INFO    | [trial/original seed0] epoch  12/15 | lr 5.49e-05 | train 0.0452 | val 0.2919 | mF1 0.9381 | acc 0.9384 | 60.8s
+12:12:09 | INFO    | [trial/original seed0] epoch  13/15 | lr 2.51e-05 | train 0.0411 | val 0.2731 | mF1 0.9391 | acc 0.9392 | 60.4s
+12:13:09 | INFO    | [trial/original seed0] epoch  14/15 | lr 6.38e-06 | train 0.0386 | val 0.2717 | mF1 0.9416 | acc 0.9417 | 60.8s
+12:14:11 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.0378 | val 0.2716 | mF1 0.9416 | acc 0.9417 | 61.5s
+12:14:12 | INFO    | [deneme  19] COMPLETE             | lr=0.000375 weight_decay=0.029 label_smoothing=0.00474 drop_path_rate=0.251 | değer 0.9448 | en iyi 0.9550 (#12) | 919s | sayılan 20/30
+12:14:13 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+12:14:13 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+12:14:13 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+12:15:15 | INFO    | [trial/original seed0] epoch   1/15 | lr 5.56e-06 | train 2.0381 | val 1.4439 | mF1 0.5749 | acc 0.6028 | 62.2s
+12:16:15 | INFO    | [trial/original seed0] epoch   2/15 | lr 1.11e-05 | train 1.4036 | val 0.6236 | mF1 0.8245 | acc 0.8268 | 60.1s
+12:17:16 | INFO    | [trial/original seed0] epoch   3/15 | lr 1.65e-05 | train 1.0570 | val 0.3806 | mF1 0.8953 | acc 0.8959 | 60.9s
+12:18:17 | INFO    | [trial/original seed0] epoch   4/15 | lr 1.62e-05 | train 0.9438 | val 0.3414 | mF1 0.9123 | acc 0.9126 | 60.8s
+12:19:18 | INFO    | [trial/original seed0] epoch   5/15 | lr 1.54e-05 | train 0.8917 | val 0.3290 | mF1 0.9174 | acc 0.9176 | 60.6s
+12:20:18 | INFO    | [trial/original seed0] epoch   6/15 | lr 1.41e-05 | train 0.8618 | val 0.3087 | mF1 0.9348 | acc 0.9351 | 60.5s
+12:21:19 | INFO    | [trial/original seed0] epoch   7/15 | lr 1.24e-05 | train 0.8338 | val 0.3124 | mF1 0.9308 | acc 0.9309 | 61.2s
+12:22:21 | INFO    | [trial/original seed0] epoch   8/15 | lr 1.04e-05 | train 0.8225 | val 0.3080 | mF1 0.9299 | acc 0.9301 | 61.3s
+12:23:20 | INFO    | [trial/original seed0] epoch   9/15 | lr 8.24e-06 | train 0.8087 | val 0.3079 | mF1 0.9383 | acc 0.9384 | 59.7s
+12:24:22 | INFO    | [trial/original seed0] epoch  10/15 | lr 6.11e-06 | train 0.7998 | val 0.3144 | mF1 0.9333 | acc 0.9334 | 62.1s
+12:25:23 | INFO    | [trial/original seed0] epoch  11/15 | lr 4.12e-06 | train 0.7933 | val 0.3156 | mF1 0.9340 | acc 0.9342 | 60.4s
+12:26:24 | INFO    | [trial/original seed0] epoch  12/15 | lr 2.41e-06 | train 0.7888 | val 0.3181 | mF1 0.9341 | acc 0.9342 | 61.7s
+12:27:26 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.1e-06 | train 0.7857 | val 0.3160 | mF1 0.9391 | acc 0.9392 | 62.0s
+12:28:27 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.81e-07 | train 0.7869 | val 0.3174 | mF1 0.9366 | acc 0.9367 | 60.5s
+12:29:30 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.7837 | val 0.3164 | mF1 0.9375 | acc 0.9376 | 62.8s
+12:29:31 | INFO    | [deneme  20] COMPLETE             | lr=1.65e-05 weight_decay=3.31e-06 label_smoothing=0.182 drop_path_rate=0.128 | değer 0.9391 | en iyi 0.9550 (#12) | 918s | sayılan 21/30
+12:29:31 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+12:29:32 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+12:29:32 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+12:30:33 | INFO    | [trial/original seed0] epoch   1/15 | lr 2.63e-05 | train 1.7086 | val 0.6766 | mF1 0.8012 | acc 0.8043 | 61.5s
+12:31:35 | INFO    | [trial/original seed0] epoch   2/15 | lr 5.23e-05 | train 0.8326 | val 0.2810 | mF1 0.9031 | acc 0.9034 | 61.9s
+12:32:37 | INFO    | [trial/original seed0] epoch   3/15 | lr 7.81e-05 | train 0.6563 | val 0.2336 | mF1 0.9184 | acc 0.9192 | 61.5s
+12:33:39 | INFO    | [trial/original seed0] epoch   4/15 | lr 7.67e-05 | train 0.5957 | val 0.2471 | mF1 0.9233 | acc 0.9234 | 62.6s
+12:34:40 | INFO    | [trial/original seed0] epoch   5/15 | lr 7.28e-05 | train 0.5542 | val 0.2116 | mF1 0.9351 | acc 0.9351 | 60.5s
+12:35:41 | INFO    | [trial/original seed0] epoch   6/15 | lr 6.66e-05 | train 0.5236 | val 0.2035 | mF1 0.9482 | acc 0.9484 | 61.2s
+12:36:43 | INFO    | [trial/original seed0] epoch   7/15 | lr 5.85e-05 | train 0.5004 | val 0.2254 | mF1 0.9399 | acc 0.9400 | 62.1s
+12:37:45 | INFO    | [trial/original seed0] epoch   8/15 | lr 4.91e-05 | train 0.4817 | val 0.2392 | mF1 0.9441 | acc 0.9442 | 61.8s
+12:38:46 | INFO    | [trial/original seed0] epoch   9/15 | lr 3.9e-05 | train 0.4667 | val 0.2262 | mF1 0.9484 | acc 0.9484 | 61.4s
+12:39:49 | INFO    | [trial/original seed0] epoch  10/15 | lr 2.89e-05 | train 0.4625 | val 0.2378 | mF1 0.9449 | acc 0.9450 | 62.2s
+12:40:49 | INFO    | [trial/original seed0] epoch  11/15 | lr 1.95e-05 | train 0.4575 | val 0.2377 | mF1 0.9464 | acc 0.9467 | 60.0s
+12:41:50 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.14e-05 | train 0.4551 | val 0.2290 | mF1 0.9533 | acc 0.9534 | 61.3s
+12:42:52 | INFO    | [trial/original seed0] epoch  13/15 | lr 5.23e-06 | train 0.4547 | val 0.2305 | mF1 0.9499 | acc 0.9500 | 61.9s
+12:43:53 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.33e-06 | train 0.4500 | val 0.2290 | mF1 0.9491 | acc 0.9492 | 61.6s
+12:44:57 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.4515 | val 0.2291 | mF1 0.9491 | acc 0.9492 | 63.1s
+12:44:58 | INFO    | [deneme  21] COMPLETE             | lr=7.81e-05 weight_decay=0.00278 label_smoothing=0.0928 drop_path_rate=0.266 | değer 0.9533 | en iyi 0.9550 (#12) | 926s | sayılan 22/30
+12:44:58 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+12:44:58 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+12:44:59 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+12:46:00 | INFO    | [trial/original seed0] epoch   1/15 | lr 6.49e-05 | train 1.3909 | val 0.3276 | mF1 0.8803 | acc 0.8809 | 61.2s
+12:47:00 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000129 | train 0.6415 | val 0.2518 | mF1 0.9080 | acc 0.9084 | 60.4s
+12:48:01 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000192 | train 0.5506 | val 0.2408 | mF1 0.9294 | acc 0.9301 | 61.0s
+12:49:03 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000189 | train 0.5176 | val 0.2164 | mF1 0.9319 | acc 0.9317 | 61.9s
+12:50:05 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.00018 | train 0.4830 | val 0.2180 | mF1 0.9359 | acc 0.9359 | 62.2s
+12:51:07 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000164 | train 0.4398 | val 0.2138 | mF1 0.9408 | acc 0.9409 | 61.5s
+12:52:08 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000144 | train 0.4108 | val 0.2435 | mF1 0.9374 | acc 0.9376 | 60.9s
+12:53:08 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000121 | train 0.3983 | val 0.2800 | mF1 0.9266 | acc 0.9267 | 59.7s
+12:54:09 | INFO    | [trial/original seed0] epoch   9/15 | lr 9.62e-05 | train 0.3760 | val 0.2564 | mF1 0.9383 | acc 0.9384 | 61.6s
+12:55:11 | INFO    | [trial/original seed0] epoch  10/15 | lr 7.13e-05 | train 0.3699 | val 0.2385 | mF1 0.9408 | acc 0.9409 | 61.6s
+12:56:11 | INFO    | [trial/original seed0] epoch  11/15 | lr 4.81e-05 | train 0.3629 | val 0.2324 | mF1 0.9441 | acc 0.9442 | 60.0s
+12:57:12 | INFO    | [trial/original seed0] epoch  12/15 | lr 2.82e-05 | train 0.3593 | val 0.2272 | mF1 0.9475 | acc 0.9475 | 61.1s
+12:58:12 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.29e-05 | train 0.3606 | val 0.2204 | mF1 0.9516 | acc 0.9517 | 60.4s
+12:59:12 | INFO    | [trial/original seed0] epoch  14/15 | lr 3.28e-06 | train 0.3579 | val 0.2157 | mF1 0.9524 | acc 0.9525 | 59.6s
+13:00:15 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.3572 | val 0.2162 | mF1 0.9524 | acc 0.9525 | 62.8s
+13:00:16 | INFO    | [deneme  22] COMPLETE             | lr=0.000192 weight_decay=0.000508 label_smoothing=0.0705 drop_path_rate=0.274 | değer 0.9524 | en iyi 0.9550 (#12) | 918s | sayılan 23/30
+13:00:16 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+13:00:17 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+13:00:17 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+13:01:19 | INFO    | [trial/original seed0] epoch   1/15 | lr 2.96e-05 | train 1.5565 | val 0.4656 | mF1 0.8754 | acc 0.8759 | 62.4s
+13:02:21 | INFO    | [trial/original seed0] epoch   2/15 | lr 5.88e-05 | train 0.9177 | val 0.3934 | mF1 0.8935 | acc 0.8943 | 61.7s
+13:03:21 | INFO    | [trial/original seed0] epoch   3/15 | lr 8.77e-05 | train 0.8364 | val 0.3355 | mF1 0.9321 | acc 0.9326 | 59.7s
+13:04:22 | INFO    | [trial/original seed0] epoch   4/15 | lr 8.62e-05 | train 0.8030 | val 0.3149 | mF1 0.9407 | acc 0.9409 | 61.2s
+13:05:23 | INFO    | [trial/original seed0] epoch   5/15 | lr 8.18e-05 | train 0.7684 | val 0.3435 | mF1 0.9322 | acc 0.9326 | 61.4s
+13:06:23 | INFO    | [trial/original seed0] epoch   6/15 | lr 7.49e-05 | train 0.7449 | val 0.3302 | mF1 0.9357 | acc 0.9359 | 60.0s
+13:07:25 | INFO    | [trial/original seed0] epoch   7/15 | lr 6.58e-05 | train 0.7362 | val 0.3412 | mF1 0.9388 | acc 0.9392 | 61.5s
+13:08:26 | INFO    | [trial/original seed0] epoch   8/15 | lr 5.52e-05 | train 0.7329 | val 0.3448 | mF1 0.9368 | acc 0.9367 | 61.0s
+13:09:25 | INFO    | [trial/original seed0] epoch   9/15 | lr 4.39e-05 | train 0.7283 | val 0.3241 | mF1 0.9441 | acc 0.9442 | 59.3s
+13:10:28 | INFO    | [trial/original seed0] epoch  10/15 | lr 3.25e-05 | train 0.7259 | val 0.3259 | mF1 0.9432 | acc 0.9434 | 62.6s
+13:11:30 | INFO    | [trial/original seed0] epoch  11/15 | lr 2.19e-05 | train 0.7247 | val 0.3331 | mF1 0.9400 | acc 0.9400 | 62.0s
+13:12:31 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.28e-05 | train 0.7235 | val 0.3324 | mF1 0.9400 | acc 0.9400 | 61.6s
+13:13:32 | INFO    | [trial/original seed0] epoch  13/15 | lr 5.88e-06 | train 0.7231 | val 0.3265 | mF1 0.9483 | acc 0.9484 | 60.8s
+13:14:33 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.49e-06 | train 0.7239 | val 0.3283 | mF1 0.9441 | acc 0.9442 | 60.9s
+13:15:34 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.7233 | val 0.3269 | mF1 0.9441 | acc 0.9442 | 61.2s
+13:15:35 | INFO    | [deneme  23] COMPLETE             | lr=8.77e-05 weight_decay=0.000148 label_smoothing=0.174 drop_path_rate=0.0339 | değer 0.9483 | en iyi 0.9550 (#12) | 919s | sayılan 24/30
+13:15:36 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+13:15:36 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+13:15:36 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+13:16:37 | INFO    | [trial/original seed0] epoch   1/15 | lr 5.09e-06 | train 2.0179 | val 1.4482 | mF1 0.5699 | acc 0.5995 | 61.3s
+13:17:37 | INFO    | [trial/original seed0] epoch   2/15 | lr 1.01e-05 | train 1.2644 | val 0.5942 | mF1 0.8368 | acc 0.8376 | 59.7s
+13:18:37 | INFO    | [trial/original seed0] epoch   3/15 | lr 1.51e-05 | train 0.8587 | val 0.3387 | mF1 0.8920 | acc 0.8926 | 60.2s
+13:19:39 | INFO    | [trial/original seed0] epoch   4/15 | lr 1.49e-05 | train 0.7372 | val 0.3005 | mF1 0.9115 | acc 0.9117 | 61.5s
+13:20:40 | INFO    | [trial/original seed0] epoch   5/15 | lr 1.41e-05 | train 0.6829 | val 0.2802 | mF1 0.9199 | acc 0.9201 | 61.0s
+13:21:42 | INFO    | [trial/original seed0] epoch   6/15 | lr 1.29e-05 | train 0.6484 | val 0.2655 | mF1 0.9321 | acc 0.9326 | 61.8s
+13:22:43 | INFO    | [trial/original seed0] epoch   7/15 | lr 1.13e-05 | train 0.6173 | val 0.2691 | mF1 0.9284 | acc 0.9284 | 60.9s
+13:23:44 | INFO    | [trial/original seed0] epoch   8/15 | lr 9.51e-06 | train 0.6030 | val 0.2617 | mF1 0.9340 | acc 0.9342 | 60.7s
+13:24:44 | INFO    | [trial/original seed0] epoch   9/15 | lr 7.56e-06 | train 0.5892 | val 0.2846 | mF1 0.9289 | acc 0.9292 | 60.8s
+13:25:46 | INFO    | [trial/original seed0] epoch  10/15 | lr 5.6e-06 | train 0.5820 | val 0.2704 | mF1 0.9359 | acc 0.9359 | 62.0s
+13:26:47 | INFO    | [trial/original seed0] epoch  11/15 | lr 3.78e-06 | train 0.5768 | val 0.2722 | mF1 0.9358 | acc 0.9359 | 60.6s
+13:27:47 | INFO    | [trial/original seed0] epoch  12/15 | lr 2.21e-06 | train 0.5697 | val 0.2774 | mF1 0.9341 | acc 0.9342 | 60.1s
+13:28:47 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.01e-06 | train 0.5671 | val 0.2754 | mF1 0.9349 | acc 0.9351 | 60.4s
+13:29:47 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.57e-07 | train 0.5700 | val 0.2756 | mF1 0.9350 | acc 0.9351 | 59.2s
+13:30:48 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.5658 | val 0.2752 | mF1 0.9358 | acc 0.9359 | 61.4s
+13:30:49 | INFO    | [deneme  24] COMPLETE             | lr=1.51e-05 weight_decay=0.00804 label_smoothing=0.119 drop_path_rate=0.0789 | değer 0.9359 | en iyi 0.9550 (#12) | 913s | sayılan 25/30
+13:30:50 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+13:30:50 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+13:30:50 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+13:31:51 | INFO    | [trial/original seed0] epoch   1/15 | lr 4.36e-05 | train 1.5097 | val 0.3945 | mF1 0.8731 | acc 0.8734 | 60.8s
+13:32:52 | INFO    | [trial/original seed0] epoch   2/15 | lr 8.68e-05 | train 0.7966 | val 0.3161 | mF1 0.9065 | acc 0.9067 | 61.0s
+13:33:53 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000129 | train 0.7078 | val 0.2986 | mF1 0.9253 | acc 0.9259 | 61.4s
+13:34:54 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000127 | train 0.6618 | val 0.2596 | mF1 0.9338 | acc 0.9342 | 61.2s
+13:35:54 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000121 | train 0.6262 | val 0.2679 | mF1 0.9351 | acc 0.9351 | 59.5s
+13:36:55 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000111 | train 0.6008 | val 0.3058 | mF1 0.9272 | acc 0.9276 | 61.1s
+13:37:57 | INFO    | [trial/original seed0] epoch   7/15 | lr 9.71e-05 | train 0.5796 | val 0.3110 | mF1 0.9281 | acc 0.9284 | 61.6s
+13:38:57 | INFO    | [trial/original seed0] epoch   8/15 | lr 8.15e-05 | train 0.5679 | val 0.3036 | mF1 0.9355 | acc 0.9359 | 60.0s
+13:39:58 | INFO    | [trial/original seed0] epoch   9/15 | lr 6.47e-05 | train 0.5603 | val 0.2839 | mF1 0.9349 | acc 0.9351 | 61.3s
+13:40:58 | INFO    | [trial/original seed0] epoch  10/15 | lr 4.8e-05 | train 0.5566 | val 0.2956 | mF1 0.9374 | acc 0.9376 | 60.1s
+13:41:58 | INFO    | [trial/original seed0] epoch  11/15 | lr 3.24e-05 | train 0.5513 | val 0.2774 | mF1 0.9474 | acc 0.9475 | 60.0s
+13:42:58 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.9e-05 | train 0.5500 | val 0.2819 | mF1 0.9399 | acc 0.9400 | 60.2s
+13:43:59 | INFO    | [trial/original seed0] epoch  13/15 | lr 8.67e-06 | train 0.5494 | val 0.2785 | mF1 0.9433 | acc 0.9434 | 60.8s
+13:45:00 | INFO    | [trial/original seed0] epoch  14/15 | lr 2.21e-06 | train 0.5478 | val 0.2759 | mF1 0.9483 | acc 0.9484 | 61.4s
+13:46:03 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.5476 | val 0.2760 | mF1 0.9475 | acc 0.9475 | 62.8s
+13:46:04 | INFO    | [deneme  25] COMPLETE             | lr=0.000129 weight_decay=4.83e-06 label_smoothing=0.121 drop_path_rate=0.182 | değer 0.9483 | en iyi 0.9550 (#12) | 914s | sayılan 26/30
+13:46:05 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+13:46:05 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+13:46:05 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+13:47:07 | INFO    | [trial/original seed0] epoch   1/15 | lr 3.39e-05 | train 1.6920 | val 0.5595 | mF1 0.8312 | acc 0.8326 | 61.9s
+13:48:09 | INFO    | [trial/original seed0] epoch   2/15 | lr 6.74e-05 | train 0.9722 | val 0.3003 | mF1 0.9166 | acc 0.9167 | 61.4s
+13:49:09 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000101 | train 0.8500 | val 0.2801 | mF1 0.9281 | acc 0.9284 | 60.2s
+13:50:11 | INFO    | [trial/original seed0] epoch   4/15 | lr 9.89e-05 | train 0.8007 | val 0.2739 | mF1 0.9284 | acc 0.9284 | 62.2s
+13:51:11 | INFO    | [trial/original seed0] epoch   5/15 | lr 9.38e-05 | train 0.7632 | val 0.2557 | mF1 0.9484 | acc 0.9484 | 60.5s
+13:52:11 | INFO    | [trial/original seed0] epoch   6/15 | lr 8.59e-05 | train 0.7356 | val 0.2466 | mF1 0.9391 | acc 0.9392 | 59.4s
+13:53:12 | INFO    | [trial/original seed0] epoch   7/15 | lr 7.54e-05 | train 0.7075 | val 0.2877 | mF1 0.9355 | acc 0.9359 | 60.9s
+13:54:13 | INFO    | [trial/original seed0] epoch   8/15 | lr 6.33e-05 | train 0.6935 | val 0.2900 | mF1 0.9400 | acc 0.9400 | 61.5s
+13:55:14 | INFO    | [trial/original seed0] epoch   9/15 | lr 5.03e-05 | train 0.6835 | val 0.2992 | mF1 0.9407 | acc 0.9409 | 60.4s
+13:56:13 | INFO    | [trial/original seed0] epoch  10/15 | lr 3.73e-05 | train 0.6752 | val 0.3008 | mF1 0.9375 | acc 0.9376 | 59.1s
+13:57:13 | INFO    | [trial/original seed0] epoch  11/15 | lr 2.51e-05 | train 0.6731 | val 0.2952 | mF1 0.9430 | acc 0.9434 | 60.4s
+13:58:14 | INFO    | [trial/original seed0] epoch  12/15 | lr 1.47e-05 | train 0.6707 | val 0.2925 | mF1 0.9441 | acc 0.9442 | 61.0s
+13:59:16 | INFO    | [trial/original seed0] epoch  13/15 | lr 6.74e-06 | train 0.6711 | val 0.2908 | mF1 0.9416 | acc 0.9417 | 61.6s
+14:00:17 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.71e-06 | train 0.6679 | val 0.2891 | mF1 0.9458 | acc 0.9459 | 61.2s
+14:01:18 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.6674 | val 0.2894 | mF1 0.9466 | acc 0.9467 | 61.0s
+14:01:19 | INFO    | [deneme  26] COMPLETE             | lr=0.000101 weight_decay=0.0155 label_smoothing=0.155 drop_path_rate=0.272 | değer 0.9484 | en iyi 0.9550 (#12) | 914s | sayılan 27/30
+14:01:20 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+14:01:20 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+14:01:20 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+14:02:20 | INFO    | [trial/original seed0] epoch   1/15 | lr 9.62e-05 | train 1.2795 | val 0.3160 | mF1 0.8884 | acc 0.8901 | 59.7s
+14:03:20 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000191 | train 0.6411 | val 0.2582 | mF1 0.9197 | acc 0.9201 | 60.3s
+14:04:20 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000285 | train 0.5864 | val 0.3214 | mF1 0.8889 | acc 0.8901 | 60.6s
+14:05:21 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.00028 | train 0.5593 | val 0.2398 | mF1 0.9276 | acc 0.9276 | 60.5s
+14:06:20 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.000266 | train 0.5125 | val 0.2719 | mF1 0.9186 | acc 0.9184 | 59.3s
+14:07:21 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000244 | train 0.4858 | val 0.2485 | mF1 0.9255 | acc 0.9267 | 60.3s
+14:08:23 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000214 | train 0.4503 | val 0.3089 | mF1 0.9135 | acc 0.9142 | 62.2s
+14:09:24 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.00018 | train 0.4291 | val 0.2685 | mF1 0.9320 | acc 0.9326 | 61.2s
+14:10:24 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000143 | train 0.4215 | val 0.3048 | mF1 0.9212 | acc 0.9234 | 60.4s
+14:11:24 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000106 | train 0.4115 | val 0.2737 | mF1 0.9335 | acc 0.9334 | 59.5s
+14:12:25 | INFO    | [trial/original seed0] epoch  11/15 | lr 7.13e-05 | train 0.3967 | val 0.2458 | mF1 0.9458 | acc 0.9459 | 61.5s
+14:13:26 | INFO    | [trial/original seed0] epoch  12/15 | lr 4.18e-05 | train 0.3918 | val 0.2494 | mF1 0.9483 | acc 0.9484 | 60.8s
+14:14:28 | INFO    | [trial/original seed0] epoch  13/15 | lr 1.91e-05 | train 0.3918 | val 0.2425 | mF1 0.9499 | acc 0.9500 | 61.6s
+14:15:30 | INFO    | [trial/original seed0] epoch  14/15 | lr 4.86e-06 | train 0.3884 | val 0.2430 | mF1 0.9475 | acc 0.9475 | 62.3s
+14:16:31 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.3883 | val 0.2439 | mF1 0.9475 | acc 0.9475 | 61.3s
+14:16:33 | INFO    | [deneme  27] COMPLETE             | lr=0.000285 weight_decay=0.000792 label_smoothing=0.0785 drop_path_rate=0.266 | değer 0.9499 | en iyi 0.9550 (#12) | 913s | sayılan 28/30
+14:16:33 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+14:16:33 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+14:16:33 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+14:17:36 | INFO    | [trial/original seed0] epoch   1/15 | lr 0.000329 | train 0.7329 | val 0.2727 | mF1 0.8961 | acc 0.8976 | 62.4s
+14:18:36 | INFO    | [trial/original seed0] epoch   2/15 | lr 0.000654 | train 0.3708 | val 0.3139 | mF1 0.8869 | acc 0.8876 | 60.4s
+14:19:38 | INFO    | [trial/original seed0] epoch   3/15 | lr 0.000975 | train 0.3875 | val 0.4686 | mF1 0.8115 | acc 0.8276 | 61.5s
+14:20:37 | INFO    | [trial/original seed0] epoch   4/15 | lr 0.000958 | train 0.3642 | val 0.3755 | mF1 0.8459 | acc 0.8543 | 59.7s
+14:21:37 | INFO    | [trial/original seed0] epoch   5/15 | lr 0.00091 | train 0.3536 | val 0.3801 | mF1 0.8615 | acc 0.8618 | 59.6s
+14:22:39 | INFO    | [trial/original seed0] epoch   6/15 | lr 0.000832 | train 0.2850 | val 0.3704 | mF1 0.8685 | acc 0.8701 | 61.9s
+14:23:40 | INFO    | [trial/original seed0] epoch   7/15 | lr 0.000731 | train 0.2413 | val 0.2496 | mF1 0.9137 | acc 0.9142 | 60.8s
+14:24:40 | INFO    | [trial/original seed0] epoch   8/15 | lr 0.000614 | train 0.1745 | val 0.2939 | mF1 0.9082 | acc 0.9092 | 60.8s
+14:25:42 | INFO    | [trial/original seed0] epoch   9/15 | lr 0.000487 | train 0.1439 | val 0.3203 | mF1 0.8923 | acc 0.8926 | 61.3s
+14:26:42 | INFO    | [trial/original seed0] epoch  10/15 | lr 0.000361 | train 0.1151 | val 0.3442 | mF1 0.8991 | acc 0.9001 | 60.6s
+14:27:44 | INFO    | [trial/original seed0] epoch  11/15 | lr 0.000244 | train 0.0844 | val 0.3768 | mF1 0.9142 | acc 0.9151 | 61.2s
+14:28:45 | INFO    | [trial/original seed0] epoch  12/15 | lr 0.000143 | train 0.0681 | val 0.3527 | mF1 0.9112 | acc 0.9117 | 61.6s
+14:29:45 | INFO    | [trial/original seed0] epoch  13/15 | lr 6.53e-05 | train 0.0644 | val 0.3415 | mF1 0.9187 | acc 0.9192 | 59.6s
+14:30:44 | INFO    | [trial/original seed0] epoch  14/15 | lr 1.66e-05 | train 0.0640 | val 0.3163 | mF1 0.9223 | acc 0.9226 | 59.4s
+14:31:46 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.0630 | val 0.3178 | mF1 0.9231 | acc 0.9234 | 61.4s
+14:31:47 | INFO    | [deneme  28] COMPLETE             | lr=0.000975 weight_decay=2.72e-05 label_smoothing=0.0089 drop_path_rate=0.104 | değer 0.9231 | en iyi 0.9550 (#12) | 914s | sayılan 29/30
+14:31:47 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+14:31:48 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+14:31:48 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+14:32:48 | INFO    | [trial/original seed0] epoch   1/15 | lr 1.5e-05 | train 1.8390 | val 0.9040 | mF1 0.7448 | acc 0.7560 | 60.6s
+14:33:50 | INFO    | [trial/original seed0] epoch   2/15 | lr 2.99e-05 | train 1.0534 | val 0.3613 | mF1 0.8811 | acc 0.8818 | 62.3s
+14:34:50 | INFO    | [trial/original seed0] epoch   3/15 | lr 4.46e-05 | train 0.8604 | val 0.3064 | mF1 0.9183 | acc 0.9184 | 60.0s
+14:35:52 | INFO    | [trial/original seed0] epoch   4/15 | lr 4.38e-05 | train 0.7900 | val 0.3044 | mF1 0.9292 | acc 0.9292 | 61.5s
+14:36:52 | INFO    | [trial/original seed0] epoch   5/15 | lr 4.16e-05 | train 0.7490 | val 0.2759 | mF1 0.9358 | acc 0.9359 | 60.3s
+14:37:53 | INFO    | [trial/original seed0] epoch   6/15 | lr 3.81e-05 | train 0.7235 | val 0.2748 | mF1 0.9440 | acc 0.9442 | 60.4s
+14:38:53 | INFO    | [trial/original seed0] epoch   7/15 | lr 3.34e-05 | train 0.7012 | val 0.2829 | mF1 0.9375 | acc 0.9376 | 60.7s
+14:39:53 | INFO    | [trial/original seed0] epoch   8/15 | lr 2.81e-05 | train 0.6864 | val 0.2869 | mF1 0.9425 | acc 0.9425 | 59.6s
+14:40:54 | INFO    | [trial/original seed0] epoch   9/15 | lr 2.23e-05 | train 0.6789 | val 0.2885 | mF1 0.9382 | acc 0.9384 | 61.3s
+14:41:55 | INFO    | [trial/original seed0] epoch  10/15 | lr 1.65e-05 | train 0.6731 | val 0.2914 | mF1 0.9383 | acc 0.9384 | 60.7s
+14:42:57 | INFO    | [trial/original seed0] epoch  11/15 | lr 1.11e-05 | train 0.6700 | val 0.2809 | mF1 0.9466 | acc 0.9467 | 61.4s
+14:43:58 | INFO    | [trial/original seed0] epoch  12/15 | lr 6.53e-06 | train 0.6669 | val 0.2835 | mF1 0.9450 | acc 0.9450 | 61.3s
+14:44:58 | INFO    | [trial/original seed0] epoch  13/15 | lr 2.99e-06 | train 0.6657 | val 0.2839 | mF1 0.9441 | acc 0.9442 | 60.5s
+14:45:59 | INFO    | [trial/original seed0] epoch  14/15 | lr 7.6e-07 | train 0.6669 | val 0.2844 | mF1 0.9433 | acc 0.9434 | 60.9s
+14:47:00 | INFO    | [trial/original seed0] epoch  15/15 | lr 0 | train 0.6646 | val 0.2836 | mF1 0.9433 | acc 0.9434 | 60.6s
+14:47:01 | INFO    | [deneme  29] COMPLETE             | lr=4.46e-05 weight_decay=0.000681 label_smoothing=0.153 drop_path_rate=0.182 | değer 0.9466 | en iyi 0.9550 (#12) | 914s | sayılan 30/30
+14:47:01 | INFO    | Arama: sayılan deneme 30/30
+14:47:04 | INFO    | Çalışma dosyası mevcut, o kullanılıyor: /content/optuna_work/convnextv2_tiny_59a58865.db
+14:47:08 | INFO    | Optuna raporu: 30 deneme (COMPLETE 30, PRUNED 0, FAIL 0, kararsız 0) -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/results/optuna
+14:47:08 | INFO    |   1. #12  değer 0.9550  best_epoch 14  lr=0.000171 weight_decay=0.000628 label_smoothing=0.125 drop_path_rate=0.298
+14:47:08 | INFO    |   2. #21  değer 0.9533  best_epoch 12  lr=7.81e-05 weight_decay=0.00278 label_smoothing=0.0928 drop_path_rate=0.266
+14:47:08 | INFO    |   3. #22  değer 0.9524  best_epoch 15  lr=0.000192 weight_decay=0.000508 label_smoothing=0.0705 drop_path_rate=0.274
+14:47:14 | INFO    | config.yaml yüklendi | step=final | common_config_hash=08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4 | search_settings_hash=59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c
+14:47:15 | INFO    | NumExpr defaulting to 12 threads.
+14:47:16 | INFO    | Çalışma dosyası mevcut, o kullanılıyor: /content/optuna_work/convnextv2_tiny_59a58865.db
+14:47:16 | INFO    | Etiket eşlemesi: 8 sınıf (mevcut dosyayla aynı)
+14:47:16 | INFO    | original  train   5599 görüntü
+14:47:16 | INFO    | original  val     1201 görüntü
+14:47:16 | INFO    | === final: 3 aday x 100 epoch | tohum 0 | erken durdurma kapalı | study convnextv2_tiny_59a58865
+14:47:16 | INFO    | [final 1/3] deneme #12 | lr=0.000171 weight_decay=0.000628 label_smoothing=0.125 drop_path_rate=0.298 | arama değeri 0.9550 (epoch 14) -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank1_trial012
+14:47:17 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:47:17 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:47:17 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+14:47:17 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+14:48:23 | INFO    | [final/original seed0] epoch   1/100 | lr 5.78e-05 | train 1.5242 | val 0.3815 | mF1 0.8624 | acc 0.8634 | 65.7s
+14:49:24 | INFO    | [final/original seed0] epoch   2/100 | lr 0.000115 | train 0.8421 | val 0.2822 | mF1 0.9041 | acc 0.9042 | 60.4s
+14:50:27 | INFO    | [final/original seed0] epoch   3/100 | lr 0.000171 | train 0.7476 | val 0.3043 | mF1 0.9168 | acc 0.9184 | 61.7s
+14:51:28 | INFO    | [final/original seed0] epoch   4/100 | lr 0.000171 | train 0.7091 | val 0.2369 | mF1 0.9342 | acc 0.9342 | 60.7s
+14:52:29 | INFO    | [final/original seed0] epoch   5/100 | lr 0.000171 | train 0.6746 | val 0.2797 | mF1 0.9226 | acc 0.9234 | 60.4s
+14:53:31 | INFO    | [final/original seed0] epoch   6/100 | lr 0.000171 | train 0.6475 | val 0.2564 | mF1 0.9383 | acc 0.9384 | 61.8s
+14:54:31 | INFO    | [final/original seed0] epoch   7/100 | lr 0.000171 | train 0.6269 | val 0.2630 | mF1 0.9405 | acc 0.9409 | 59.3s
+14:55:32 | INFO    | [final/original seed0] epoch   8/100 | lr 0.00017 | train 0.6116 | val 0.2715 | mF1 0.9357 | acc 0.9359 | 59.7s
+14:56:33 | INFO    | [final/original seed0] epoch   9/100 | lr 0.00017 | train 0.6175 | val 0.2946 | mF1 0.9196 | acc 0.9201 | 60.9s
+14:57:35 | INFO    | [final/original seed0] epoch  10/100 | lr 0.000169 | train 0.5988 | val 0.3117 | mF1 0.9275 | acc 0.9284 | 62.1s
+14:58:36 | INFO    | [final/original seed0] epoch  11/100 | lr 0.000169 | train 0.5905 | val 0.3551 | mF1 0.9254 | acc 0.9267 | 61.6s
+14:59:37 | INFO    | [final/original seed0] epoch  12/100 | lr 0.000168 | train 0.5925 | val 0.3481 | mF1 0.9279 | acc 0.9284 | 60.6s
+15:00:39 | INFO    | [final/original seed0] epoch  13/100 | lr 0.000167 | train 0.5903 | val 0.3180 | mF1 0.9254 | acc 0.9267 | 62.4s
+15:01:39 | INFO    | [final/original seed0] epoch  14/100 | lr 0.000166 | train 0.5910 | val 0.3355 | mF1 0.9216 | acc 0.9226 | 60.1s
+15:02:39 | INFO    | [final/original seed0] epoch  15/100 | lr 0.000165 | train 0.5912 | val 0.2823 | mF1 0.9398 | acc 0.9400 | 59.8s
+15:03:40 | INFO    | [final/original seed0] epoch  16/100 | lr 0.000164 | train 0.5785 | val 0.2932 | mF1 0.9366 | acc 0.9367 | 60.7s
+15:04:41 | INFO    | [final/original seed0] epoch  17/100 | lr 0.000163 | train 0.5765 | val 0.2837 | mF1 0.9351 | acc 0.9351 | 60.8s
+15:05:41 | INFO    | [final/original seed0] epoch  18/100 | lr 0.000162 | train 0.5759 | val 0.3354 | mF1 0.9232 | acc 0.9234 | 60.7s
+15:06:43 | INFO    | [final/original seed0] epoch  19/100 | lr 0.00016 | train 0.5717 | val 0.3200 | mF1 0.9341 | acc 0.9342 | 61.9s
+15:07:45 | INFO    | [final/original seed0] epoch  20/100 | lr 0.000159 | train 0.5766 | val 0.2883 | mF1 0.9382 | acc 0.9384 | 61.8s
+15:08:45 | INFO    | [final/original seed0] epoch  21/100 | lr 0.000157 | train 0.5666 | val 0.3132 | mF1 0.9367 | acc 0.9367 | 60.3s
+15:09:46 | INFO    | [final/original seed0] epoch  22/100 | lr 0.000156 | train 0.5736 | val 0.3489 | mF1 0.9259 | acc 0.9259 | 60.9s
+15:10:47 | INFO    | [final/original seed0] epoch  23/100 | lr 0.000154 | train 0.5765 | val 0.2970 | mF1 0.9391 | acc 0.9392 | 61.2s
+15:11:48 | INFO    | [final/original seed0] epoch  24/100 | lr 0.000152 | train 0.5720 | val 0.3090 | mF1 0.9315 | acc 0.9317 | 60.4s
+15:12:48 | INFO    | [final/original seed0] epoch  25/100 | lr 0.000151 | train 0.5633 | val 0.3026 | mF1 0.9372 | acc 0.9376 | 59.7s
+15:13:48 | INFO    | [final/original seed0] epoch  26/100 | lr 0.000149 | train 0.5704 | val 0.3221 | mF1 0.9355 | acc 0.9359 | 60.7s
+15:14:49 | INFO    | [final/original seed0] epoch  27/100 | lr 0.000147 | train 0.5673 | val 0.2866 | mF1 0.9415 | acc 0.9417 | 60.5s
+15:15:49 | INFO    | [final/original seed0] epoch  28/100 | lr 0.000145 | train 0.5730 | val 0.3368 | mF1 0.9290 | acc 0.9292 | 59.9s
+15:16:51 | INFO    | [final/original seed0] epoch  29/100 | lr 0.000143 | train 0.5678 | val 0.3235 | mF1 0.9316 | acc 0.9317 | 61.3s
+15:17:50 | INFO    | [final/original seed0] epoch  30/100 | lr 0.000141 | train 0.5646 | val 0.3536 | mF1 0.9256 | acc 0.9259 | 59.5s
+15:18:53 | INFO    | [final/original seed0] epoch  31/100 | lr 0.000139 | train 0.5715 | val 0.3266 | mF1 0.9312 | acc 0.9317 | 62.5s
+15:19:53 | INFO    | [final/original seed0] epoch  32/100 | lr 0.000136 | train 0.5617 | val 0.2898 | mF1 0.9442 | acc 0.9442 | 59.8s
+15:20:53 | INFO    | [final/original seed0] epoch  33/100 | lr 0.000134 | train 0.5629 | val 0.2925 | mF1 0.9467 | acc 0.9467 | 60.0s
+15:21:53 | INFO    | [final/original seed0] epoch  34/100 | lr 0.000132 | train 0.5653 | val 0.2885 | mF1 0.9425 | acc 0.9425 | 59.2s
+15:22:55 | INFO    | [final/original seed0] epoch  35/100 | lr 0.000129 | train 0.5641 | val 0.2851 | mF1 0.9472 | acc 0.9475 | 61.9s
+15:23:58 | INFO    | [final/original seed0] epoch  36/100 | lr 0.000127 | train 0.5639 | val 0.3402 | mF1 0.9322 | acc 0.9326 | 61.7s
+15:24:58 | INFO    | [final/original seed0] epoch  37/100 | lr 0.000125 | train 0.5638 | val 0.2991 | mF1 0.9409 | acc 0.9409 | 60.8s
+15:25:58 | INFO    | [final/original seed0] epoch  38/100 | lr 0.000122 | train 0.5653 | val 0.3284 | mF1 0.9346 | acc 0.9351 | 59.5s
+15:26:59 | INFO    | [final/original seed0] epoch  39/100 | lr 0.000119 | train 0.5619 | val 0.3016 | mF1 0.9422 | acc 0.9425 | 61.3s
+15:27:59 | INFO    | [final/original seed0] epoch  40/100 | lr 0.000117 | train 0.5611 | val 0.2966 | mF1 0.9415 | acc 0.9417 | 60.2s
+15:29:00 | INFO    | [final/original seed0] epoch  41/100 | lr 0.000114 | train 0.5610 | val 0.3062 | mF1 0.9390 | acc 0.9392 | 61.0s
+15:30:02 | INFO    | [final/original seed0] epoch  42/100 | lr 0.000112 | train 0.5612 | val 0.3138 | mF1 0.9416 | acc 0.9417 | 61.6s
+15:31:03 | INFO    | [final/original seed0] epoch  43/100 | lr 0.000109 | train 0.5616 | val 0.3413 | mF1 0.9283 | acc 0.9284 | 61.4s
+15:32:04 | INFO    | [final/original seed0] epoch  44/100 | lr 0.000106 | train 0.5595 | val 0.3495 | mF1 0.9286 | acc 0.9284 | 60.6s
+15:33:05 | INFO    | [final/original seed0] epoch  45/100 | lr 0.000104 | train 0.5609 | val 0.3506 | mF1 0.9299 | acc 0.9301 | 61.1s
+15:34:06 | INFO    | [final/original seed0] epoch  46/100 | lr 0.000101 | train 0.5601 | val 0.3496 | mF1 0.9258 | acc 0.9259 | 60.7s
+15:35:08 | INFO    | [final/original seed0] epoch  47/100 | lr 9.82e-05 | train 0.5612 | val 0.3154 | mF1 0.9367 | acc 0.9367 | 61.9s
+15:36:10 | INFO    | [final/original seed0] epoch  48/100 | lr 9.54e-05 | train 0.5602 | val 0.3176 | mF1 0.9382 | acc 0.9384 | 62.4s
+15:37:10 | INFO    | [final/original seed0] epoch  49/100 | lr 9.27e-05 | train 0.5593 | val 0.3045 | mF1 0.9408 | acc 0.9409 | 60.3s
+15:38:10 | INFO    | [final/original seed0] epoch  50/100 | lr 8.99e-05 | train 0.5605 | val 0.3034 | mF1 0.9424 | acc 0.9425 | 60.1s
+15:39:11 | INFO    | [final/original seed0] epoch  51/100 | lr 8.71e-05 | train 0.5610 | val 0.3157 | mF1 0.9340 | acc 0.9342 | 60.7s
+15:40:10 | INFO    | [final/original seed0] epoch  52/100 | lr 8.43e-05 | train 0.5584 | val 0.3295 | mF1 0.9347 | acc 0.9351 | 59.3s
+15:41:12 | INFO    | [final/original seed0] epoch  53/100 | lr 8.16e-05 | train 0.5601 | val 0.3422 | mF1 0.9347 | acc 0.9351 | 61.2s
+15:42:10 | INFO    | [final/original seed0] epoch  54/100 | lr 7.88e-05 | train 0.5609 | val 0.3255 | mF1 0.9388 | acc 0.9392 | 58.8s
+15:43:12 | INFO    | [final/original seed0] epoch  55/100 | lr 7.6e-05 | train 0.5586 | val 0.3146 | mF1 0.9390 | acc 0.9392 | 61.8s
+15:44:14 | INFO    | [final/original seed0] epoch  56/100 | lr 7.33e-05 | train 0.5578 | val 0.3299 | mF1 0.9373 | acc 0.9376 | 61.8s
+15:45:14 | INFO    | [final/original seed0] epoch  57/100 | lr 7.05e-05 | train 0.5595 | val 0.3178 | mF1 0.9399 | acc 0.9400 | 60.1s
+15:46:15 | INFO    | [final/original seed0] epoch  58/100 | lr 6.78e-05 | train 0.5589 | val 0.3241 | mF1 0.9401 | acc 0.9400 | 60.6s
+15:47:16 | INFO    | [final/original seed0] epoch  59/100 | lr 6.51e-05 | train 0.5605 | val 0.3008 | mF1 0.9424 | acc 0.9425 | 61.1s
+15:48:17 | INFO    | [final/original seed0] epoch  60/100 | lr 6.24e-05 | train 0.5583 | val 0.3218 | mF1 0.9340 | acc 0.9342 | 61.4s
+15:49:18 | INFO    | [final/original seed0] epoch  61/100 | lr 5.98e-05 | train 0.5595 | val 0.2864 | mF1 0.9482 | acc 0.9484 | 61.0s
+15:50:21 | INFO    | [final/original seed0] epoch  62/100 | lr 5.71e-05 | train 0.5581 | val 0.2819 | mF1 0.9474 | acc 0.9475 | 62.2s
+15:51:24 | INFO    | [final/original seed0] epoch  63/100 | lr 5.45e-05 | train 0.5580 | val 0.3205 | mF1 0.9402 | acc 0.9409 | 62.3s
+15:52:23 | INFO    | [final/original seed0] epoch  64/100 | lr 5.2e-05 | train 0.5577 | val 0.2996 | mF1 0.9446 | acc 0.9450 | 59.5s
+15:53:24 | INFO    | [final/original seed0] epoch  65/100 | lr 4.94e-05 | train 0.5583 | val 0.2913 | mF1 0.9465 | acc 0.9467 | 61.4s
+15:54:25 | INFO    | [final/original seed0] epoch  66/100 | lr 4.69e-05 | train 0.5577 | val 0.3041 | mF1 0.9413 | acc 0.9417 | 60.2s
+15:55:26 | INFO    | [final/original seed0] epoch  67/100 | lr 4.45e-05 | train 0.5577 | val 0.2965 | mF1 0.9398 | acc 0.9400 | 61.2s
+15:56:27 | INFO    | [final/original seed0] epoch  68/100 | lr 4.21e-05 | train 0.5576 | val 0.3049 | mF1 0.9388 | acc 0.9392 | 60.9s
+15:57:27 | INFO    | [final/original seed0] epoch  69/100 | lr 3.97e-05 | train 0.5580 | val 0.2853 | mF1 0.9449 | acc 0.9450 | 60.4s
+15:58:28 | INFO    | [final/original seed0] epoch  70/100 | lr 3.74e-05 | train 0.5588 | val 0.3025 | mF1 0.9398 | acc 0.9400 | 61.1s
+15:59:29 | INFO    | [final/original seed0] epoch  71/100 | lr 3.51e-05 | train 0.5588 | val 0.2853 | mF1 0.9475 | acc 0.9475 | 61.0s
+16:00:29 | INFO    | [final/original seed0] epoch  72/100 | lr 3.29e-05 | train 0.5580 | val 0.2850 | mF1 0.9491 | acc 0.9492 | 59.5s
+16:01:30 | INFO    | [final/original seed0] epoch  73/100 | lr 3.07e-05 | train 0.5583 | val 0.3084 | mF1 0.9440 | acc 0.9442 | 61.0s
+16:02:32 | INFO    | [final/original seed0] epoch  74/100 | lr 2.86e-05 | train 0.5581 | val 0.2918 | mF1 0.9466 | acc 0.9467 | 61.6s
+16:03:34 | INFO    | [final/original seed0] epoch  75/100 | lr 2.66e-05 | train 0.5576 | val 0.2805 | mF1 0.9491 | acc 0.9492 | 62.2s
+16:04:37 | INFO    | [final/original seed0] epoch  76/100 | lr 2.46e-05 | train 0.5577 | val 0.2776 | mF1 0.9483 | acc 0.9484 | 62.4s
+16:05:39 | INFO    | [final/original seed0] epoch  77/100 | lr 2.27e-05 | train 0.5568 | val 0.2812 | mF1 0.9474 | acc 0.9475 | 62.0s
+16:06:38 | INFO    | [final/original seed0] epoch  78/100 | lr 2.09e-05 | train 0.5568 | val 0.2877 | mF1 0.9474 | acc 0.9475 | 59.7s
+16:07:38 | INFO    | [final/original seed0] epoch  79/100 | lr 1.91e-05 | train 0.5567 | val 0.2873 | mF1 0.9457 | acc 0.9459 | 60.2s
+16:08:41 | INFO    | [final/original seed0] epoch  80/100 | lr 1.74e-05 | train 0.5573 | val 0.2938 | mF1 0.9474 | acc 0.9475 | 62.1s
+16:09:43 | INFO    | [final/original seed0] epoch  81/100 | lr 1.57e-05 | train 0.5574 | val 0.2881 | mF1 0.9491 | acc 0.9492 | 62.0s
+16:10:43 | INFO    | [final/original seed0] epoch  82/100 | lr 1.42e-05 | train 0.5569 | val 0.2893 | mF1 0.9483 | acc 0.9484 | 60.9s
+16:11:44 | INFO    | [final/original seed0] epoch  83/100 | lr 1.27e-05 | train 0.5567 | val 0.2881 | mF1 0.9484 | acc 0.9484 | 61.0s
+16:12:44 | INFO    | [final/original seed0] epoch  84/100 | lr 1.13e-05 | train 0.5569 | val 0.2952 | mF1 0.9458 | acc 0.9459 | 59.3s
+16:13:46 | INFO    | [final/original seed0] epoch  85/100 | lr 9.92e-06 | train 0.5570 | val 0.3043 | mF1 0.9433 | acc 0.9434 | 62.0s
+16:14:48 | INFO    | [final/original seed0] epoch  86/100 | lr 8.66e-06 | train 0.5580 | val 0.2885 | mF1 0.9491 | acc 0.9492 | 62.1s
+16:15:50 | INFO    | [final/original seed0] epoch  87/100 | lr 7.49e-06 | train 0.5574 | val 0.2710 | mF1 0.9517 | acc 0.9517 | 61.2s
+16:16:52 | INFO    | [final/original seed0] epoch  88/100 | lr 6.39e-06 | train 0.5569 | val 0.2727 | mF1 0.9541 | acc 0.9542 | 62.1s
+16:17:54 | INFO    | [final/original seed0] epoch  89/100 | lr 5.38e-06 | train 0.5568 | val 0.2752 | mF1 0.9533 | acc 0.9534 | 60.8s
+16:18:53 | INFO    | [final/original seed0] epoch  90/100 | lr 4.46e-06 | train 0.5578 | val 0.2750 | mF1 0.9541 | acc 0.9542 | 59.3s
+16:19:57 | INFO    | [final/original seed0] epoch  91/100 | lr 3.62e-06 | train 0.5568 | val 0.2769 | mF1 0.9516 | acc 0.9517 | 62.7s
+16:20:57 | INFO    | [final/original seed0] epoch  92/100 | lr 2.86e-06 | train 0.5567 | val 0.2756 | mF1 0.9525 | acc 0.9525 | 60.5s
+16:21:58 | INFO    | [final/original seed0] epoch  93/100 | lr 2.19e-06 | train 0.5576 | val 0.2735 | mF1 0.9525 | acc 0.9525 | 61.1s
+16:23:00 | INFO    | [final/original seed0] epoch  94/100 | lr 1.61e-06 | train 0.5573 | val 0.2749 | mF1 0.9533 | acc 0.9534 | 61.5s
+16:24:01 | INFO    | [final/original seed0] epoch  95/100 | lr 1.12e-06 | train 0.5578 | val 0.2739 | mF1 0.9533 | acc 0.9534 | 61.1s
+16:25:01 | INFO    | [final/original seed0] epoch  96/100 | lr 7.18e-07 | train 0.5567 | val 0.2731 | mF1 0.9533 | acc 0.9534 | 60.5s
+16:26:03 | INFO    | [final/original seed0] epoch  97/100 | lr 4.04e-07 | train 0.5571 | val 0.2731 | mF1 0.9533 | acc 0.9534 | 62.0s
+16:27:04 | INFO    | [final/original seed0] epoch  98/100 | lr 1.8e-07 | train 0.5569 | val 0.2742 | mF1 0.9533 | acc 0.9534 | 60.4s
+16:28:05 | INFO    | [final/original seed0] epoch  99/100 | lr 4.5e-08 | train 0.5575 | val 0.2740 | mF1 0.9525 | acc 0.9525 | 61.6s
+16:29:06 | INFO    | [final/original seed0] epoch 100/100 | lr 0 | train 0.5568 | val 0.2737 | mF1 0.9525 | acc 0.9525 | 60.7s
+16:29:17 | INFO    | [final 1/3] deneme #12 | tam bütçe val mF1 0.9541 (epoch 90) | arama 0.9550 | 6121s
+16:29:17 | INFO    | [final 2/3] deneme #21 | lr=7.81e-05 weight_decay=0.00278 label_smoothing=0.0928 drop_path_rate=0.266 | arama değeri 0.9533 (epoch 12) -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank2_trial021
+16:29:18 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+16:29:18 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+16:29:18 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+16:30:19 | INFO    | [final/original seed0] epoch   1/100 | lr 2.63e-05 | train 1.7086 | val 0.6766 | mF1 0.8012 | acc 0.8043 | 61.0s
+16:31:21 | INFO    | [final/original seed0] epoch   2/100 | lr 5.23e-05 | train 0.8326 | val 0.2810 | mF1 0.9031 | acc 0.9034 | 61.3s
+16:32:22 | INFO    | [final/original seed0] epoch   3/100 | lr 7.81e-05 | train 0.6563 | val 0.2336 | mF1 0.9184 | acc 0.9192 | 60.2s
+16:33:24 | INFO    | [final/original seed0] epoch   4/100 | lr 7.8e-05 | train 0.5956 | val 0.2457 | mF1 0.9225 | acc 0.9226 | 60.8s
+16:34:25 | INFO    | [final/original seed0] epoch   5/100 | lr 7.8e-05 | train 0.5546 | val 0.2183 | mF1 0.9356 | acc 0.9359 | 60.7s
+16:35:27 | INFO    | [final/original seed0] epoch   6/100 | lr 7.79e-05 | train 0.5274 | val 0.2061 | mF1 0.9441 | acc 0.9442 | 60.8s
+16:36:28 | INFO    | [final/original seed0] epoch   7/100 | lr 7.77e-05 | train 0.5052 | val 0.2358 | mF1 0.9382 | acc 0.9384 | 61.0s
+16:37:29 | INFO    | [final/original seed0] epoch   8/100 | lr 7.76e-05 | train 0.4877 | val 0.2604 | mF1 0.9301 | acc 0.9301 | 61.1s
+16:38:30 | INFO    | [final/original seed0] epoch   9/100 | lr 7.73e-05 | train 0.4734 | val 0.2581 | mF1 0.9373 | acc 0.9376 | 60.6s
+16:39:31 | INFO    | [final/original seed0] epoch  10/100 | lr 7.71e-05 | train 0.4683 | val 0.2749 | mF1 0.9340 | acc 0.9342 | 61.1s
+16:40:30 | INFO    | [final/original seed0] epoch  11/100 | lr 7.68e-05 | train 0.4686 | val 0.3198 | mF1 0.9255 | acc 0.9267 | 59.4s
+16:41:32 | INFO    | [final/original seed0] epoch  12/100 | lr 7.64e-05 | train 0.4703 | val 0.2732 | mF1 0.9398 | acc 0.9400 | 61.8s
+16:42:33 | INFO    | [final/original seed0] epoch  13/100 | lr 7.6e-05 | train 0.4678 | val 0.2630 | mF1 0.9424 | acc 0.9425 | 60.6s
+16:43:33 | INFO    | [final/original seed0] epoch  14/100 | lr 7.56e-05 | train 0.4583 | val 0.2646 | mF1 0.9399 | acc 0.9400 | 60.6s
+16:44:36 | INFO    | [final/original seed0] epoch  15/100 | lr 7.52e-05 | train 0.4555 | val 0.2839 | mF1 0.9415 | acc 0.9417 | 62.4s
+16:45:36 | INFO    | [final/original seed0] epoch  16/100 | lr 7.47e-05 | train 0.4583 | val 0.3331 | mF1 0.9256 | acc 0.9267 | 60.0s
+16:46:37 | INFO    | [final/original seed0] epoch  17/100 | lr 7.41e-05 | train 0.4592 | val 0.2802 | mF1 0.9389 | acc 0.9392 | 61.5s
+16:47:37 | INFO    | [final/original seed0] epoch  18/100 | lr 7.35e-05 | train 0.4531 | val 0.2967 | mF1 0.9315 | acc 0.9317 | 59.9s
+16:48:38 | INFO    | [final/original seed0] epoch  19/100 | lr 7.29e-05 | train 0.4551 | val 0.2802 | mF1 0.9424 | acc 0.9425 | 60.9s
+16:49:40 | INFO    | [final/original seed0] epoch  20/100 | lr 7.23e-05 | train 0.4511 | val 0.2660 | mF1 0.9425 | acc 0.9425 | 62.0s
+16:50:40 | INFO    | [final/original seed0] epoch  21/100 | lr 7.16e-05 | train 0.4509 | val 0.3033 | mF1 0.9325 | acc 0.9326 | 60.2s
+16:51:42 | INFO    | [final/original seed0] epoch  22/100 | lr 7.09e-05 | train 0.4518 | val 0.2761 | mF1 0.9392 | acc 0.9392 | 61.1s
+16:52:42 | INFO    | [final/original seed0] epoch  23/100 | lr 7.02e-05 | train 0.4480 | val 0.2866 | mF1 0.9407 | acc 0.9409 | 60.5s
+16:53:44 | INFO    | [final/original seed0] epoch  24/100 | lr 6.94e-05 | train 0.4539 | val 0.2951 | mF1 0.9367 | acc 0.9367 | 61.8s
+16:54:43 | INFO    | [final/original seed0] epoch  25/100 | lr 6.86e-05 | train 0.4491 | val 0.2739 | mF1 0.9499 | acc 0.9500 | 59.6s
+16:55:46 | INFO    | [final/original seed0] epoch  26/100 | lr 6.77e-05 | train 0.4532 | val 0.2979 | mF1 0.9349 | acc 0.9351 | 61.5s
+16:56:46 | INFO    | [final/original seed0] epoch  27/100 | lr 6.69e-05 | train 0.4493 | val 0.2963 | mF1 0.9398 | acc 0.9400 | 60.7s
+16:57:46 | INFO    | [final/original seed0] epoch  28/100 | lr 6.6e-05 | train 0.4497 | val 0.2579 | mF1 0.9474 | acc 0.9475 | 59.3s
+16:58:47 | INFO    | [final/original seed0] epoch  29/100 | lr 6.5e-05 | train 0.4541 | val 0.2898 | mF1 0.9365 | acc 0.9367 | 61.8s
+16:59:47 | INFO    | [final/original seed0] epoch  30/100 | lr 6.41e-05 | train 0.4480 | val 0.2830 | mF1 0.9419 | acc 0.9417 | 59.8s
+17:00:47 | INFO    | [final/original seed0] epoch  31/100 | lr 6.31e-05 | train 0.4493 | val 0.2917 | mF1 0.9405 | acc 0.9409 | 59.4s
+17:01:48 | INFO    | [final/original seed0] epoch  32/100 | lr 6.21e-05 | train 0.4470 | val 0.2889 | mF1 0.9381 | acc 0.9384 | 61.3s
+17:02:48 | INFO    | [final/original seed0] epoch  33/100 | lr 6.1e-05 | train 0.4463 | val 0.2977 | mF1 0.9399 | acc 0.9400 | 60.4s
+17:03:49 | INFO    | [final/original seed0] epoch  34/100 | lr 6e-05 | train 0.4482 | val 0.2880 | mF1 0.9374 | acc 0.9376 | 60.9s
+17:04:51 | INFO    | [final/original seed0] epoch  35/100 | lr 5.89e-05 | train 0.4471 | val 0.3093 | mF1 0.9392 | acc 0.9400 | 61.6s
+17:05:52 | INFO    | [final/original seed0] epoch  36/100 | lr 5.78e-05 | train 0.4467 | val 0.2777 | mF1 0.9415 | acc 0.9417 | 61.0s
+17:06:52 | INFO    | [final/original seed0] epoch  37/100 | lr 5.67e-05 | train 0.4453 | val 0.2932 | mF1 0.9415 | acc 0.9417 | 60.0s
+17:07:53 | INFO    | [final/original seed0] epoch  38/100 | lr 5.56e-05 | train 0.4473 | val 0.2652 | mF1 0.9468 | acc 0.9467 | 61.2s
+17:08:54 | INFO    | [final/original seed0] epoch  39/100 | lr 5.44e-05 | train 0.4431 | val 0.2820 | mF1 0.9432 | acc 0.9434 | 60.5s
+17:09:53 | INFO    | [final/original seed0] epoch  40/100 | lr 5.32e-05 | train 0.4442 | val 0.2586 | mF1 0.9507 | acc 0.9509 | 59.1s
+17:10:53 | INFO    | [final/original seed0] epoch  41/100 | lr 5.21e-05 | train 0.4446 | val 0.2622 | mF1 0.9475 | acc 0.9475 | 59.5s
+17:11:55 | INFO    | [final/original seed0] epoch  42/100 | lr 5.09e-05 | train 0.4447 | val 0.2692 | mF1 0.9466 | acc 0.9467 | 62.1s
+17:12:54 | INFO    | [final/original seed0] epoch  43/100 | lr 4.96e-05 | train 0.4430 | val 0.2730 | mF1 0.9450 | acc 0.9450 | 59.5s
+17:13:55 | INFO    | [final/original seed0] epoch  44/100 | lr 4.84e-05 | train 0.4427 | val 0.2705 | mF1 0.9466 | acc 0.9467 | 60.7s
+17:14:57 | INFO    | [final/original seed0] epoch  45/100 | lr 4.72e-05 | train 0.4454 | val 0.2787 | mF1 0.9472 | acc 0.9475 | 61.5s
+17:15:56 | INFO    | [final/original seed0] epoch  46/100 | lr 4.59e-05 | train 0.4422 | val 0.3022 | mF1 0.9416 | acc 0.9417 | 59.4s
+17:16:57 | INFO    | [final/original seed0] epoch  47/100 | lr 4.47e-05 | train 0.4435 | val 0.2728 | mF1 0.9439 | acc 0.9442 | 60.6s
+17:17:57 | INFO    | [final/original seed0] epoch  48/100 | lr 4.34e-05 | train 0.4442 | val 0.2984 | mF1 0.9390 | acc 0.9392 | 60.4s
+17:18:58 | INFO    | [final/original seed0] epoch  49/100 | lr 4.22e-05 | train 0.4421 | val 0.2797 | mF1 0.9466 | acc 0.9467 | 60.5s
+17:19:58 | INFO    | [final/original seed0] epoch  50/100 | lr 4.09e-05 | train 0.4437 | val 0.2857 | mF1 0.9415 | acc 0.9417 | 60.1s
+17:20:57 | INFO    | [final/original seed0] epoch  51/100 | lr 3.97e-05 | train 0.4446 | val 0.2732 | mF1 0.9465 | acc 0.9467 | 59.5s
+17:21:57 | INFO    | [final/original seed0] epoch  52/100 | lr 3.84e-05 | train 0.4437 | val 0.2638 | mF1 0.9473 | acc 0.9475 | 60.1s
+17:23:00 | INFO    | [final/original seed0] epoch  53/100 | lr 3.71e-05 | train 0.4425 | val 0.2689 | mF1 0.9482 | acc 0.9484 | 62.4s
+17:23:59 | INFO    | [final/original seed0] epoch  54/100 | lr 3.59e-05 | train 0.4430 | val 0.2682 | mF1 0.9449 | acc 0.9450 | 59.6s
+17:25:00 | INFO    | [final/original seed0] epoch  55/100 | lr 3.46e-05 | train 0.4449 | val 0.2779 | mF1 0.9473 | acc 0.9475 | 60.2s
+17:26:00 | INFO    | [final/original seed0] epoch  56/100 | lr 3.34e-05 | train 0.4446 | val 0.2680 | mF1 0.9492 | acc 0.9492 | 60.4s
+17:27:00 | INFO    | [final/original seed0] epoch  57/100 | lr 3.21e-05 | train 0.4433 | val 0.2693 | mF1 0.9499 | acc 0.9500 | 59.9s
+17:28:01 | INFO    | [final/original seed0] epoch  58/100 | lr 3.09e-05 | train 0.4426 | val 0.2700 | mF1 0.9474 | acc 0.9475 | 61.4s
+17:29:04 | INFO    | [final/original seed0] epoch  59/100 | lr 2.96e-05 | train 0.4424 | val 0.2786 | mF1 0.9466 | acc 0.9467 | 62.6s
+17:30:04 | INFO    | [final/original seed0] epoch  60/100 | lr 2.84e-05 | train 0.4449 | val 0.2982 | mF1 0.9432 | acc 0.9434 | 60.2s
+17:31:06 | INFO    | [final/original seed0] epoch  61/100 | lr 2.72e-05 | train 0.4424 | val 0.2805 | mF1 0.9441 | acc 0.9442 | 62.3s
+17:32:06 | INFO    | [final/original seed0] epoch  62/100 | lr 2.6e-05 | train 0.4411 | val 0.2712 | mF1 0.9483 | acc 0.9484 | 60.1s
+17:33:08 | INFO    | [final/original seed0] epoch  63/100 | lr 2.48e-05 | train 0.4425 | val 0.2672 | mF1 0.9474 | acc 0.9475 | 61.6s
+17:34:10 | INFO    | [final/original seed0] epoch  64/100 | lr 2.37e-05 | train 0.4416 | val 0.2663 | mF1 0.9489 | acc 0.9492 | 62.4s
+17:35:10 | INFO    | [final/original seed0] epoch  65/100 | lr 2.25e-05 | train 0.4406 | val 0.2727 | mF1 0.9481 | acc 0.9484 | 59.8s
+17:36:09 | INFO    | [final/original seed0] epoch  66/100 | lr 2.14e-05 | train 0.4412 | val 0.2812 | mF1 0.9449 | acc 0.9450 | 59.2s
+17:37:11 | INFO    | [final/original seed0] epoch  67/100 | lr 2.03e-05 | train 0.4406 | val 0.2820 | mF1 0.9466 | acc 0.9467 | 61.6s
+17:38:13 | INFO    | [final/original seed0] epoch  68/100 | lr 1.92e-05 | train 0.4410 | val 0.2913 | mF1 0.9407 | acc 0.9409 | 61.8s
+17:39:15 | INFO    | [final/original seed0] epoch  69/100 | lr 1.81e-05 | train 0.4412 | val 0.2878 | mF1 0.9424 | acc 0.9425 | 62.2s
+17:40:16 | INFO    | [final/original seed0] epoch  70/100 | lr 1.7e-05 | train 0.4419 | val 0.2821 | mF1 0.9449 | acc 0.9450 | 61.3s
+17:41:17 | INFO    | [final/original seed0] epoch  71/100 | lr 1.6e-05 | train 0.4415 | val 0.2907 | mF1 0.9415 | acc 0.9417 | 61.0s
+17:42:17 | INFO    | [final/original seed0] epoch  72/100 | lr 1.5e-05 | train 0.4421 | val 0.2961 | mF1 0.9391 | acc 0.9392 | 60.2s
+17:43:17 | INFO    | [final/original seed0] epoch  73/100 | lr 1.4e-05 | train 0.4415 | val 0.2792 | mF1 0.9414 | acc 0.9417 | 59.8s
+17:44:17 | INFO    | [final/original seed0] epoch  74/100 | lr 1.3e-05 | train 0.4422 | val 0.2793 | mF1 0.9441 | acc 0.9442 | 60.1s
+17:45:19 | INFO    | [final/original seed0] epoch  75/100 | lr 1.21e-05 | train 0.4425 | val 0.2727 | mF1 0.9458 | acc 0.9459 | 62.0s
+17:46:22 | INFO    | [final/original seed0] epoch  76/100 | lr 1.12e-05 | train 0.4419 | val 0.2628 | mF1 0.9507 | acc 0.9509 | 62.5s
+17:47:23 | INFO    | [final/original seed0] epoch  77/100 | lr 1.03e-05 | train 0.4407 | val 0.2708 | mF1 0.9483 | acc 0.9484 | 61.4s
+17:48:24 | INFO    | [final/original seed0] epoch  78/100 | lr 9.5e-06 | train 0.4409 | val 0.2640 | mF1 0.9483 | acc 0.9484 | 60.2s
+17:49:25 | INFO    | [final/original seed0] epoch  79/100 | lr 8.69e-06 | train 0.4403 | val 0.2650 | mF1 0.9499 | acc 0.9500 | 61.2s
+17:50:27 | INFO    | [final/original seed0] epoch  80/100 | lr 7.91e-06 | train 0.4412 | val 0.2686 | mF1 0.9508 | acc 0.9509 | 61.7s
+17:51:29 | INFO    | [final/original seed0] epoch  81/100 | lr 7.16e-06 | train 0.4403 | val 0.2729 | mF1 0.9483 | acc 0.9484 | 61.6s
+17:52:31 | INFO    | [final/original seed0] epoch  82/100 | lr 6.45e-06 | train 0.4406 | val 0.2735 | mF1 0.9457 | acc 0.9459 | 62.0s
+17:53:31 | INFO    | [final/original seed0] epoch  83/100 | lr 5.77e-06 | train 0.4413 | val 0.2718 | mF1 0.9491 | acc 0.9492 | 59.9s
+17:54:32 | INFO    | [final/original seed0] epoch  84/100 | lr 5.12e-06 | train 0.4405 | val 0.2696 | mF1 0.9475 | acc 0.9475 | 61.8s
+17:55:34 | INFO    | [final/original seed0] epoch  85/100 | lr 4.52e-06 | train 0.4407 | val 0.2676 | mF1 0.9500 | acc 0.9500 | 61.4s
+17:56:35 | INFO    | [final/original seed0] epoch  86/100 | lr 3.94e-06 | train 0.4406 | val 0.2684 | mF1 0.9466 | acc 0.9467 | 60.8s
+17:57:35 | INFO    | [final/original seed0] epoch  87/100 | lr 3.41e-06 | train 0.4413 | val 0.2678 | mF1 0.9499 | acc 0.9500 | 60.1s
+17:58:35 | INFO    | [final/original seed0] epoch  88/100 | lr 2.91e-06 | train 0.4408 | val 0.2661 | mF1 0.9483 | acc 0.9484 | 60.2s
+17:59:37 | INFO    | [final/original seed0] epoch  89/100 | lr 2.45e-06 | train 0.4416 | val 0.2638 | mF1 0.9500 | acc 0.9500 | 61.7s
+18:00:38 | INFO    | [final/original seed0] epoch  90/100 | lr 2.03e-06 | train 0.4410 | val 0.2634 | mF1 0.9483 | acc 0.9484 | 61.1s
+18:01:40 | INFO    | [final/original seed0] epoch  91/100 | lr 1.65e-06 | train 0.4414 | val 0.2670 | mF1 0.9483 | acc 0.9484 | 62.0s
+18:02:42 | INFO    | [final/original seed0] epoch  92/100 | lr 1.3e-06 | train 0.4406 | val 0.2664 | mF1 0.9491 | acc 0.9492 | 61.8s
+18:03:41 | INFO    | [final/original seed0] epoch  93/100 | lr 9.99e-07 | train 0.4403 | val 0.2665 | mF1 0.9500 | acc 0.9500 | 59.3s
+18:04:42 | INFO    | [final/original seed0] epoch  94/100 | lr 7.35e-07 | train 0.4414 | val 0.2637 | mF1 0.9491 | acc 0.9492 | 60.7s
+18:05:43 | INFO    | [final/original seed0] epoch  95/100 | lr 5.11e-07 | train 0.4412 | val 0.2643 | mF1 0.9500 | acc 0.9500 | 61.4s
+18:06:45 | INFO    | [final/original seed0] epoch  96/100 | lr 3.27e-07 | train 0.4405 | val 0.2652 | mF1 0.9491 | acc 0.9492 | 61.8s
+18:07:46 | INFO    | [final/original seed0] epoch  97/100 | lr 1.84e-07 | train 0.4408 | val 0.2637 | mF1 0.9491 | acc 0.9492 | 61.5s
+18:08:48 | INFO    | [final/original seed0] epoch  98/100 | lr 8.19e-08 | train 0.4402 | val 0.2641 | mF1 0.9491 | acc 0.9492 | 61.6s
+18:09:48 | INFO    | [final/original seed0] epoch  99/100 | lr 2.05e-08 | train 0.4408 | val 0.2642 | mF1 0.9500 | acc 0.9500 | 60.4s
+18:10:48 | INFO    | [final/original seed0] epoch 100/100 | lr 0 | train 0.4406 | val 0.2639 | mF1 0.9500 | acc 0.9500 | 59.5s
+18:10:59 | INFO    | [final 2/3] deneme #21 | tam bütçe val mF1 0.9508 (epoch 80) | arama 0.9533 | 6102s
+18:10:59 | INFO    | [final 3/3] deneme #22 | lr=0.000192 weight_decay=0.000508 label_smoothing=0.0705 drop_path_rate=0.274 | arama değeri 0.9524 (epoch 15) -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank3_trial022
+18:11:00 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+18:11:00 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+18:11:00 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+18:12:02 | INFO    | [final/original seed0] epoch   1/100 | lr 6.49e-05 | train 1.3909 | val 0.3276 | mF1 0.8803 | acc 0.8809 | 62.3s
+18:13:05 | INFO    | [final/original seed0] epoch   2/100 | lr 0.000129 | train 0.6415 | val 0.2518 | mF1 0.9080 | acc 0.9084 | 61.9s
+18:14:06 | INFO    | [final/original seed0] epoch   3/100 | lr 0.000192 | train 0.5506 | val 0.2408 | mF1 0.9294 | acc 0.9301 | 60.4s
+18:15:09 | INFO    | [final/original seed0] epoch   4/100 | lr 0.000192 | train 0.5181 | val 0.2145 | mF1 0.9326 | acc 0.9326 | 62.0s
+18:16:10 | INFO    | [final/original seed0] epoch   5/100 | lr 0.000192 | train 0.4822 | val 0.2079 | mF1 0.9383 | acc 0.9384 | 60.2s
+18:17:11 | INFO    | [final/original seed0] epoch   6/100 | lr 0.000192 | train 0.4431 | val 0.2116 | mF1 0.9406 | acc 0.9409 | 61.1s
+18:18:14 | INFO    | [final/original seed0] epoch   7/100 | lr 0.000192 | train 0.4189 | val 0.3104 | mF1 0.9128 | acc 0.9151 | 61.8s
+18:19:15 | INFO    | [final/original seed0] epoch   8/100 | lr 0.000191 | train 0.4195 | val 0.2392 | mF1 0.9341 | acc 0.9342 | 61.2s
+18:20:17 | INFO    | [final/original seed0] epoch   9/100 | lr 0.000191 | train 0.4061 | val 0.2701 | mF1 0.9227 | acc 0.9234 | 61.8s
+18:21:18 | INFO    | [final/original seed0] epoch  10/100 | lr 0.00019 | train 0.3960 | val 0.2810 | mF1 0.9275 | acc 0.9276 | 61.4s
+18:22:19 | INFO    | [final/original seed0] epoch  11/100 | lr 0.000189 | train 0.3874 | val 0.2792 | mF1 0.9241 | acc 0.9242 | 60.2s
+18:23:19 | INFO    | [final/original seed0] epoch  12/100 | lr 0.000188 | train 0.3862 | val 0.3053 | mF1 0.9263 | acc 0.9276 | 60.5s
+18:24:21 | INFO    | [final/original seed0] epoch  13/100 | lr 0.000187 | train 0.3882 | val 0.3395 | mF1 0.9215 | acc 0.9226 | 61.7s
+18:25:21 | INFO    | [final/original seed0] epoch  14/100 | lr 0.000186 | train 0.3828 | val 0.2753 | mF1 0.9314 | acc 0.9317 | 60.6s
+18:26:21 | INFO    | [final/original seed0] epoch  15/100 | lr 0.000185 | train 0.3815 | val 0.2823 | mF1 0.9376 | acc 0.9376 | 60.0s
+18:27:21 | INFO    | [final/original seed0] epoch  16/100 | lr 0.000184 | train 0.3839 | val 0.3402 | mF1 0.9231 | acc 0.9234 | 59.9s
+18:28:23 | INFO    | [final/original seed0] epoch  17/100 | lr 0.000183 | train 0.3807 | val 0.4050 | mF1 0.9067 | acc 0.9067 | 61.8s
+18:29:24 | INFO    | [final/original seed0] epoch  18/100 | lr 0.000181 | train 0.3758 | val 0.2973 | mF1 0.9366 | acc 0.9367 | 60.8s
+18:30:25 | INFO    | [final/original seed0] epoch  19/100 | lr 0.00018 | train 0.3760 | val 0.3292 | mF1 0.9254 | acc 0.9259 | 61.4s
+18:31:27 | INFO    | [final/original seed0] epoch  20/100 | lr 0.000178 | train 0.3713 | val 0.3152 | mF1 0.9316 | acc 0.9317 | 61.2s
+18:32:27 | INFO    | [final/original seed0] epoch  21/100 | lr 0.000177 | train 0.3696 | val 0.3326 | mF1 0.9240 | acc 0.9242 | 60.8s
+18:33:28 | INFO    | [final/original seed0] epoch  22/100 | lr 0.000175 | train 0.3656 | val 0.2832 | mF1 0.9367 | acc 0.9367 | 60.7s
+18:34:29 | INFO    | [final/original seed0] epoch  23/100 | lr 0.000173 | train 0.3617 | val 0.2976 | mF1 0.9333 | acc 0.9334 | 60.4s
+18:35:30 | INFO    | [final/original seed0] epoch  24/100 | lr 0.000171 | train 0.3682 | val 0.3255 | mF1 0.9305 | acc 0.9309 | 61.9s
+18:36:30 | INFO    | [final/original seed0] epoch  25/100 | lr 0.000169 | train 0.3632 | val 0.3388 | mF1 0.9280 | acc 0.9284 | 59.5s
+18:37:31 | INFO    | [final/original seed0] epoch  26/100 | lr 0.000167 | train 0.3634 | val 0.3236 | mF1 0.9314 | acc 0.9317 | 60.8s
+18:38:32 | INFO    | [final/original seed0] epoch  27/100 | lr 0.000165 | train 0.3623 | val 0.2872 | mF1 0.9375 | acc 0.9376 | 61.3s
+18:39:34 | INFO    | [final/original seed0] epoch  28/100 | lr 0.000163 | train 0.3665 | val 0.3473 | mF1 0.9274 | acc 0.9276 | 62.4s
+18:40:36 | INFO    | [final/original seed0] epoch  29/100 | lr 0.00016 | train 0.3676 | val 0.3195 | mF1 0.9303 | acc 0.9309 | 61.8s
+18:41:38 | INFO    | [final/original seed0] epoch  30/100 | lr 0.000158 | train 0.3634 | val 0.3341 | mF1 0.9182 | acc 0.9184 | 61.6s
+18:42:38 | INFO    | [final/original seed0] epoch  31/100 | lr 0.000156 | train 0.3597 | val 0.3157 | mF1 0.9291 | acc 0.9292 | 59.8s
+18:43:38 | INFO    | [final/original seed0] epoch  32/100 | lr 0.000153 | train 0.3599 | val 0.3144 | mF1 0.9316 | acc 0.9317 | 60.8s
+18:44:40 | INFO    | [final/original seed0] epoch  33/100 | lr 0.000151 | train 0.3605 | val 0.2747 | mF1 0.9450 | acc 0.9450 | 61.5s
+18:45:43 | INFO    | [final/original seed0] epoch  34/100 | lr 0.000148 | train 0.3598 | val 0.3265 | mF1 0.9265 | acc 0.9267 | 62.4s
+18:46:43 | INFO    | [final/original seed0] epoch  35/100 | lr 0.000145 | train 0.3631 | val 0.3185 | mF1 0.9296 | acc 0.9301 | 59.9s
+18:47:43 | INFO    | [final/original seed0] epoch  36/100 | lr 0.000143 | train 0.3587 | val 0.3247 | mF1 0.9292 | acc 0.9292 | 60.5s
+18:48:45 | INFO    | [final/original seed0] epoch  37/100 | lr 0.00014 | train 0.3573 | val 0.3227 | mF1 0.9314 | acc 0.9317 | 61.8s
+18:49:48 | INFO    | [final/original seed0] epoch  38/100 | lr 0.000137 | train 0.3579 | val 0.3172 | mF1 0.9290 | acc 0.9292 | 62.5s
+18:50:49 | INFO    | [final/original seed0] epoch  39/100 | lr 0.000134 | train 0.3603 | val 0.3114 | mF1 0.9330 | acc 0.9334 | 61.8s
+18:51:50 | INFO    | [final/original seed0] epoch  40/100 | lr 0.000131 | train 0.3577 | val 0.3431 | mF1 0.9248 | acc 0.9242 | 60.2s
+18:52:50 | INFO    | [final/original seed0] epoch  41/100 | lr 0.000128 | train 0.3567 | val 0.3396 | mF1 0.9257 | acc 0.9259 | 60.5s
+18:53:53 | INFO    | [final/original seed0] epoch  42/100 | lr 0.000125 | train 0.3602 | val 0.3422 | mF1 0.9324 | acc 0.9326 | 62.7s
+18:54:55 | INFO    | [final/original seed0] epoch  43/100 | lr 0.000122 | train 0.3552 | val 0.3701 | mF1 0.9220 | acc 0.9226 | 62.6s
+18:55:56 | INFO    | [final/original seed0] epoch  44/100 | lr 0.000119 | train 0.3576 | val 0.3058 | mF1 0.9357 | acc 0.9359 | 60.9s
+18:56:59 | INFO    | [final/original seed0] epoch  45/100 | lr 0.000116 | train 0.3570 | val 0.3304 | mF1 0.9315 | acc 0.9317 | 62.3s
+18:57:59 | INFO    | [final/original seed0] epoch  46/100 | lr 0.000113 | train 0.3575 | val 0.2979 | mF1 0.9390 | acc 0.9392 | 60.8s
+18:59:00 | INFO    | [final/original seed0] epoch  47/100 | lr 0.00011 | train 0.3554 | val 0.3163 | mF1 0.9341 | acc 0.9342 | 61.0s
+19:00:00 | INFO    | [final/original seed0] epoch  48/100 | lr 0.000107 | train 0.3570 | val 0.2940 | mF1 0.9348 | acc 0.9351 | 60.1s
+19:01:03 | INFO    | [final/original seed0] epoch  49/100 | lr 0.000104 | train 0.3554 | val 0.3119 | mF1 0.9390 | acc 0.9392 | 62.3s
+19:02:04 | INFO    | [final/original seed0] epoch  50/100 | lr 0.000101 | train 0.3572 | val 0.3071 | mF1 0.9373 | acc 0.9376 | 60.9s
+19:03:04 | INFO    | [final/original seed0] epoch  51/100 | lr 9.78e-05 | train 0.3563 | val 0.3206 | mF1 0.9284 | acc 0.9292 | 60.5s
+19:04:04 | INFO    | [final/original seed0] epoch  52/100 | lr 9.47e-05 | train 0.3548 | val 0.3134 | mF1 0.9341 | acc 0.9342 | 60.2s
+19:05:06 | INFO    | [final/original seed0] epoch  53/100 | lr 9.16e-05 | train 0.3549 | val 0.2996 | mF1 0.9398 | acc 0.9400 | 61.1s
+19:06:06 | INFO    | [final/original seed0] epoch  54/100 | lr 8.85e-05 | train 0.3538 | val 0.3257 | mF1 0.9340 | acc 0.9342 | 60.5s
+19:07:07 | INFO    | [final/original seed0] epoch  55/100 | lr 8.53e-05 | train 0.3569 | val 0.3244 | mF1 0.9333 | acc 0.9334 | 60.8s
+19:08:07 | INFO    | [final/original seed0] epoch  56/100 | lr 8.23e-05 | train 0.3547 | val 0.3173 | mF1 0.9315 | acc 0.9317 | 59.7s
+19:09:08 | INFO    | [final/original seed0] epoch  57/100 | lr 7.92e-05 | train 0.3527 | val 0.3166 | mF1 0.9338 | acc 0.9342 | 61.0s
+19:10:10 | INFO    | [final/original seed0] epoch  58/100 | lr 7.61e-05 | train 0.3547 | val 0.3315 | mF1 0.9354 | acc 0.9359 | 62.6s
+19:11:12 | INFO    | [final/original seed0] epoch  59/100 | lr 7.31e-05 | train 0.3546 | val 0.3213 | mF1 0.9356 | acc 0.9359 | 62.0s
+19:12:12 | INFO    | [final/original seed0] epoch  60/100 | lr 7.01e-05 | train 0.3563 | val 0.2904 | mF1 0.9389 | acc 0.9392 | 60.0s
+19:13:14 | INFO    | [final/original seed0] epoch  61/100 | lr 6.71e-05 | train 0.3542 | val 0.3314 | mF1 0.9329 | acc 0.9334 | 62.1s
+19:14:17 | INFO    | [final/original seed0] epoch  62/100 | lr 6.41e-05 | train 0.3537 | val 0.3208 | mF1 0.9306 | acc 0.9309 | 62.4s
+19:15:19 | INFO    | [final/original seed0] epoch  63/100 | lr 6.12e-05 | train 0.3528 | val 0.3723 | mF1 0.9255 | acc 0.9267 | 61.9s
+19:16:20 | INFO    | [final/original seed0] epoch  64/100 | lr 5.83e-05 | train 0.3531 | val 0.2940 | mF1 0.9415 | acc 0.9417 | 61.2s
+19:17:21 | INFO    | [final/original seed0] epoch  65/100 | lr 5.55e-05 | train 0.3527 | val 0.2928 | mF1 0.9424 | acc 0.9425 | 61.6s
+19:18:22 | INFO    | [final/original seed0] epoch  66/100 | lr 5.27e-05 | train 0.3530 | val 0.2852 | mF1 0.9424 | acc 0.9425 | 61.1s
+19:19:24 | INFO    | [final/original seed0] epoch  67/100 | lr 4.99e-05 | train 0.3537 | val 0.3061 | mF1 0.9407 | acc 0.9409 | 61.7s
+19:20:26 | INFO    | [final/original seed0] epoch  68/100 | lr 4.72e-05 | train 0.3539 | val 0.3102 | mF1 0.9367 | acc 0.9367 | 62.2s
+19:21:27 | INFO    | [final/original seed0] epoch  69/100 | lr 4.46e-05 | train 0.3531 | val 0.2954 | mF1 0.9382 | acc 0.9384 | 60.7s
+19:22:28 | INFO    | [final/original seed0] epoch  70/100 | lr 4.2e-05 | train 0.3550 | val 0.2870 | mF1 0.9425 | acc 0.9425 | 60.7s
+19:23:28 | INFO    | [final/original seed0] epoch  71/100 | lr 3.94e-05 | train 0.3526 | val 0.2926 | mF1 0.9423 | acc 0.9425 | 60.6s
+19:24:29 | INFO    | [final/original seed0] epoch  72/100 | lr 3.69e-05 | train 0.3522 | val 0.2957 | mF1 0.9399 | acc 0.9400 | 60.3s
+19:25:30 | INFO    | [final/original seed0] epoch  73/100 | lr 3.45e-05 | train 0.3532 | val 0.2888 | mF1 0.9415 | acc 0.9417 | 61.2s
+19:26:31 | INFO    | [final/original seed0] epoch  74/100 | lr 3.22e-05 | train 0.3530 | val 0.2805 | mF1 0.9433 | acc 0.9434 | 61.8s
+19:27:31 | INFO    | [final/original seed0] epoch  75/100 | lr 2.99e-05 | train 0.3522 | val 0.2767 | mF1 0.9457 | acc 0.9459 | 60.0s
+19:28:32 | INFO    | [final/original seed0] epoch  76/100 | lr 2.76e-05 | train 0.3524 | val 0.2901 | mF1 0.9415 | acc 0.9417 | 59.6s
+19:29:31 | INFO    | [final/original seed0] epoch  77/100 | lr 2.55e-05 | train 0.3520 | val 0.2908 | mF1 0.9423 | acc 0.9425 | 59.4s
+19:30:33 | INFO    | [final/original seed0] epoch  78/100 | lr 2.34e-05 | train 0.3526 | val 0.2912 | mF1 0.9415 | acc 0.9417 | 62.0s
+19:31:35 | INFO    | [final/original seed0] epoch  79/100 | lr 2.14e-05 | train 0.3528 | val 0.2911 | mF1 0.9400 | acc 0.9400 | 61.8s
+19:32:37 | INFO    | [final/original seed0] epoch  80/100 | lr 1.95e-05 | train 0.3529 | val 0.2955 | mF1 0.9389 | acc 0.9392 | 61.5s
+19:33:38 | INFO    | [final/original seed0] epoch  81/100 | lr 1.77e-05 | train 0.3522 | val 0.2825 | mF1 0.9449 | acc 0.9450 | 61.5s
+19:34:39 | INFO    | [final/original seed0] epoch  82/100 | lr 1.59e-05 | train 0.3525 | val 0.2865 | mF1 0.9441 | acc 0.9442 | 60.8s
+19:35:39 | INFO    | [final/original seed0] epoch  83/100 | lr 1.42e-05 | train 0.3523 | val 0.2811 | mF1 0.9458 | acc 0.9459 | 60.5s
+19:36:41 | INFO    | [final/original seed0] epoch  84/100 | lr 1.26e-05 | train 0.3520 | val 0.2806 | mF1 0.9475 | acc 0.9475 | 61.3s
+19:37:44 | INFO    | [final/original seed0] epoch  85/100 | lr 1.11e-05 | train 0.3519 | val 0.2797 | mF1 0.9449 | acc 0.9450 | 62.0s
+19:38:43 | INFO    | [final/original seed0] epoch  86/100 | lr 9.72e-06 | train 0.3520 | val 0.2825 | mF1 0.9441 | acc 0.9442 | 59.2s
+19:39:45 | INFO    | [final/original seed0] epoch  87/100 | lr 8.4e-06 | train 0.3544 | val 0.2854 | mF1 0.9440 | acc 0.9442 | 62.2s
+19:40:47 | INFO    | [final/original seed0] epoch  88/100 | lr 7.18e-06 | train 0.3522 | val 0.2860 | mF1 0.9441 | acc 0.9442 | 61.7s
+19:41:48 | INFO    | [final/original seed0] epoch  89/100 | lr 6.04e-06 | train 0.3521 | val 0.2844 | mF1 0.9458 | acc 0.9459 | 61.1s
+19:42:49 | INFO    | [final/original seed0] epoch  90/100 | lr 5e-06 | train 0.3520 | val 0.2882 | mF1 0.9441 | acc 0.9442 | 61.2s
+19:43:51 | INFO    | [final/original seed0] epoch  91/100 | lr 4.06e-06 | train 0.3522 | val 0.2864 | mF1 0.9458 | acc 0.9459 | 61.3s
+19:44:53 | INFO    | [final/original seed0] epoch  92/100 | lr 3.21e-06 | train 0.3527 | val 0.2849 | mF1 0.9458 | acc 0.9459 | 62.4s
+19:45:53 | INFO    | [final/original seed0] epoch  93/100 | lr 2.46e-06 | train 0.3520 | val 0.2843 | mF1 0.9449 | acc 0.9450 | 60.0s
+19:46:54 | INFO    | [final/original seed0] epoch  94/100 | lr 1.81e-06 | train 0.3528 | val 0.2842 | mF1 0.9441 | acc 0.9442 | 61.2s
+19:47:55 | INFO    | [final/original seed0] epoch  95/100 | lr 1.26e-06 | train 0.3520 | val 0.2827 | mF1 0.9458 | acc 0.9459 | 61.0s
+19:48:57 | INFO    | [final/original seed0] epoch  96/100 | lr 8.06e-07 | train 0.3520 | val 0.2840 | mF1 0.9450 | acc 0.9450 | 61.8s
+19:50:00 | INFO    | [final/original seed0] epoch  97/100 | lr 4.54e-07 | train 0.3519 | val 0.2837 | mF1 0.9450 | acc 0.9450 | 62.5s
+19:51:00 | INFO    | [final/original seed0] epoch  98/100 | lr 2.02e-07 | train 0.3521 | val 0.2833 | mF1 0.9450 | acc 0.9450 | 60.8s
+19:52:01 | INFO    | [final/original seed0] epoch  99/100 | lr 5.05e-08 | train 0.3522 | val 0.2839 | mF1 0.9450 | acc 0.9450 | 60.7s
+19:53:02 | INFO    | [final/original seed0] epoch 100/100 | lr 0 | train 0.3522 | val 0.2842 | mF1 0.9450 | acc 0.9450 | 61.3s
+19:53:14 | INFO    | [final 3/3] deneme #22 | tam bütçe val mF1 0.9475 (epoch 84) | arama 0.9524 | 6135s
+19:53:15 | INFO    | ------------------------------------------------------------------------------
+19:53:15 | INFO    | * 1. #12 | tam bütçe 0.9541 | arama 0.9550 | best_epoch 90 | lr=0.000171 weight_decay=0.000628 label_smoothing=0.125 drop_path_rate=0.298
+19:53:15 | INFO    |   2. #21 | tam bütçe 0.9508 | arama 0.9533 | best_epoch 80 | lr=7.81e-05 weight_decay=0.00278 label_smoothing=0.0928 drop_path_rate=0.266
+19:53:15 | INFO    |   3. #22 | tam bütçe 0.9475 | arama 0.9524 | best_epoch 84 | lr=0.000192 weight_decay=0.000508 label_smoothing=0.0705 drop_path_rate=0.274
+19:53:15 | INFO    | Seçilen: deneme #12 (tam bütçede (train.epochs) en yüksek doğrulama macro-F1 (best.pt); eşitlikte daha yüksek arama değeri; o da eşitse küçük deneme no. Test setine bakılmaz.) -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/final_selection.json
+19:53:15 | INFO    | Grafik -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/results/optuna/12_son_egitim_top3.png
+19:53:15 | INFO    | Sonraki adım: python scripts/test.py
+19:53:23 | INFO    | config.yaml yüklendi | step=test | common_config_hash=08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4 | search_settings_hash=59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c
+19:53:23 | INFO    | Seçilen aday: deneme #12 (sıra 1) | tam bütçe val mF1 0.9541 | /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank1_trial012
+19:53:23 | INFO    | Çalışma dosyası mevcut, o kullanılıyor: /content/optuna_work/convnextv2_tiny_59a58865.db
+19:53:24 | INFO    | original  test    1200 görüntü | /content/data/islenmis_split/test
+19:53:35 | INFO    | convnextv2_tiny_fold0_original_seed0 (deneme #12) | test mF1 0.9459 | acc 0.9458 | bal.acc 0.9458 | mcc 0.9381 | AUC 0.9942 | ECE 0.0549 | n=1200
+19:53:40 | INFO    | ------------------------------------------------------------------------------
+19:53:40 | INFO    | original                   n=1 | test mF1 0.9459 ± 0.0000 | acc 0.9458 ± 0.0000
+19:53:40 | INFO    | runs.csv: 1 satır | eksik çalışma: yok
+19:53:40 | INFO    | optuna sonuç dosyası -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/convnextv2_tiny_optuna.json
+19:53:40 | INFO    | grafikler: 7 dosya -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/results/figures
+19:53:40 | INFO    | results -> /content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/results

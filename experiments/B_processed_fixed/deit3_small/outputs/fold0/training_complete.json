@@ -1,0 +1,45 @@
+{
+  "fold_id": 0,
+  "model_key": "deit3_small",
+  "timm_id": "deit3_small_patch16_224.fb_in22k_ft_in1k",
+  "common_config_hash": "ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece",
+  "runs_planned": 1,
+  "runs_completed": 1,
+  "runs_skipped_existing": 0,
+  "per_arm": {
+    "original": {
+      "n": 1,
+      "seeds": [
+        0
+      ],
+      "val_macro_f1_per_seed": [
+        0.938205607383561
+      ],
+      "mean_val_macro_f1": 0.938205607383561,
+      "std_val_macro_f1": 0.0,
+      "mean_val_accuracy": 0.9383846794338052,
+      "best_epochs": [
+        4
+      ]
+    }
+  },
+  "early_stopped_runs": [],
+  "flagged_runs": {},
+  "cuda_max_memory_allocated_gb_max": 2.871,
+  "runs": [
+    {
+      "arm": "original",
+      "seed": 0,
+      "best_epoch": 4,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "val_macro_f1": 0.938205607383561,
+      "val_accuracy_at_best": 0.9383846794338052,
+      "val_loss_at_best": 0.2569869997896422,
+      "cuda_max_memory_allocated_gb": 2.871,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/DeiT III Small/outputs/fold0/original/seed0",
+      "total_seconds": 4829.6
+    }
+  ],
+  "finished_at": "2026-12-14T22:48:07+00:00"
+}

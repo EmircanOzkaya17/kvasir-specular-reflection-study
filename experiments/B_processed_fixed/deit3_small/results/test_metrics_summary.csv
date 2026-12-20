@@ -1,0 +1,10 @@
+model_key,arm,metric,mean,std,min,max,n_runs,lower_is_better
+deit3_small,original,macro_f1,0.941627,0.000000,0.941627,0.941627,1,false
+deit3_small,original,accuracy,0.941667,0.000000,0.941667,0.941667,1,false
+deit3_small,original,balanced_accuracy,0.941667,0.000000,0.941667,0.941667,1,false
+deit3_small,original,mcc,0.933413,0.000000,0.933413,0.933413,1,false
+deit3_small,original,macro_auc_ovr,0.994694,0.000000,0.994694,0.994694,1,false
+deit3_small,original,macro_average_precision,0.971425,0.000000,0.971425,0.971425,1,false
+deit3_small,original,log_loss,0.236600,0.000000,0.236600,0.236600,1,true
+deit3_small,original,brier,0.095331,0.000000,0.095331,0.095331,1,true
+deit3_small,original,ece,0.062533,0.000000,0.062533,0.062533,1,true

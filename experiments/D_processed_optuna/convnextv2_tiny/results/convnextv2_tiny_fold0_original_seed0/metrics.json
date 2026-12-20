@@ -1,0 +1,198 @@
+{
+  "run_id": "convnextv2_tiny_fold0_original_seed0",
+  "model_key": "convnextv2_tiny",
+  "timm_id": "convnextv2_tiny.fcmae_ft_in22k_in1k",
+  "arm": "original",
+  "seed": 0,
+  "fold_id": 0,
+  "checkpoint_path": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank1_trial012/best.pt",
+  "checkpoint_epoch": 90,
+  "best_epoch": 90,
+  "val_macro_f1": 0.9541317584917008,
+  "test_split_dir": "/content/data/islenmis_split/test",
+  "amp_dtype": "torch.bfloat16",
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "optuna_trial": 12,
+  "optuna_params": {
+    "lr": 0.0001714531873732975,
+    "weight_decay": 0.0006276134189948879,
+    "label_smoothing": 0.12451508656670163,
+    "drop_path_rate": 0.2975141000048694
+  },
+  "evaluated_at": "2026-12-14T19:53:35+00:00",
+  "macro_f1": 0.9458989891125327,
+  "accuracy": 0.9458333333333333,
+  "balanced_accuracy": 0.9458333333333333,
+  "mcc": 0.9381309770989311,
+  "n": 1200,
+  "confusion_matrix": [
+    [
+      145,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      3,
+      147,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      129,
+      0,
+      0,
+      21,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      149,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      148,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      17,
+      0,
+      0,
+      133,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      143,
+      3
+    ],
+    [
+      0,
+      2,
+      1,
+      4,
+      1,
+      0,
+      1,
+      141
+    ]
+  ],
+  "macro_auc_ovr": 0.9942404761904762,
+  "macro_average_precision": 0.9707764874023206,
+  "log_loss": 0.30229254299378266,
+  "brier": 0.10304930024856687,
+  "ece": 0.0548867167532444,
+  "per_class": [
+    {
+      "class": "dyed-lifted-polyps",
+      "idx": 0,
+      "precision": 0.9797297297297297,
+      "recall": 0.9666666666666667,
+      "f1": 0.9731543624161074,
+      "support": 150,
+      "auc": 0.9982539682539683,
+      "average_precision": 0.9915460206749684
+    },
+    {
+      "class": "dyed-resection-margins",
+      "idx": 1,
+      "precision": 0.9607843137254902,
+      "recall": 0.98,
+      "f1": 0.9702970297029703,
+      "support": 150,
+      "auc": 0.9989777777777777,
+      "average_precision": 0.9931494857152343
+    },
+    {
+      "class": "esophagitis",
+      "idx": 2,
+      "precision": 0.8657718120805369,
+      "recall": 0.86,
+      "f1": 0.862876254180602,
+      "support": 150,
+      "auc": 0.9827809523809523,
+      "average_precision": 0.91310483128359
+    },
+    {
+      "class": "normal-cecum",
+      "idx": 3,
+      "precision": 0.9612903225806452,
+      "recall": 0.9933333333333333,
+      "f1": 0.9770491803278688,
+      "support": 150,
+      "auc": 0.9993396825396825,
+      "average_precision": 0.9935195381360802
+    },
+    {
+      "class": "normal-pylorus",
+      "idx": 4,
+      "precision": 0.9866666666666667,
+      "recall": 0.9866666666666667,
+      "f1": 0.9866666666666667,
+      "support": 150,
+      "auc": 0.9998603174603176,
+      "average_precision": 0.9991076262906123
+    },
+    {
+      "class": "normal-z-line",
+      "idx": 5,
+      "precision": 0.8636363636363636,
+      "recall": 0.8866666666666667,
+      "f1": 0.875,
+      "support": 150,
+      "auc": 0.990584126984127,
+      "average_precision": 0.9135780132348533
+    },
+    {
+      "class": "polyps",
+      "idx": 6,
+      "precision": 0.9794520547945206,
+      "recall": 0.9533333333333334,
+      "f1": 0.9662162162162162,
+      "support": 150,
+      "auc": 0.9875428571428572,
+      "average_precision": 0.9801106773446964
+    },
+    {
+      "class": "ulcerative-colitis",
+      "idx": 7,
+      "precision": 0.9724137931034482,
+      "recall": 0.94,
+      "f1": 0.9559322033898305,
+      "support": 150,
+      "auc": 0.996584126984127,
+      "average_precision": 0.9820957065385304
+    }
+  ]
+}

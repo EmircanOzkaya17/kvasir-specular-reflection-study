@@ -1,0 +1,63 @@
+# =============================================================================
+# ConvNeXt V2 Tiny (convnextv2_tiny.fcmae_ft_in22k_in1k) - Kvasir v2 parlama giderme deneyi
+# -----------------------------------------------------------------------------
+# Bütün ayarlar bu dosyadadır; kodda sabit değer yoktur. data, input, augment ve
+# train blokları dört model klasöründe aynı şema ve aynı değerlerle tutulur;
+# yalnızca model bloğu klasöre özgüdür.
+#   [DOKÜMAN]  : proje dokümanından gelen değer
+#   [VARSAYIM] : dokümanda yok, ayarlanabilir (README.md -> "Varsayımlar")
+# Yol yazımı: eğik çizgi kullanın ("D:/Kvasir/split0/original/train"). Boşluk veya
+# Türkçe karakter içeren yolları tırnak içine alın. Göreli yollar bu klasöre göre çözülür.
+# =============================================================================
+
+model:                              # bu klasöre özgü tek blok
+  key: convnextv2_tiny
+  timm_id: convnextv2_tiny.fcmae_ft_in22k_in1k
+  pretrained: true
+  create_kwargs: {}
+
+data:
+  train_path: <TRAIN_PATH>          # original kol
+  val_path: <VAL_PATH>
+  test_path: <TEST_PATH>
+  processed: {train_path: <TRAIN_PATH_PROCESSED>, val_path: <VAL_PATH_PROCESSED>, test_path: <TEST_PATH_PROCESSED>}
+  arms: [original]
+  fold_id: 0                        # hazır bölmenin etiketi
+  layout: class_folders             # [VARSAYIM] <yol>/<sınıf_adı>/<görüntü>
+  num_workers: 8
+  leak_check: {enabled: true, phash_max_distance: 4}   # eşik [VARSAYIM]
+
+input:
+  size: 224                         # [DOKÜMAN]
+  mean: [0.485, 0.456, 0.406]       # [DOKÜMAN] ImageNet
+  std: [0.229, 0.224, 0.225]
+  resize_mode: squash               # [VARSAYIM] kırpmasız 224x224, bicubic (seçenekler: squash | center_crop | pad)
+
+augment:                            # kullanıcı kararı: artırma kapalı (dokümanda hafif geometrik artırma vardı)
+  hflip: false
+  vflip: false
+  rotation_deg: 0
+  color: false                      # false | {brightness: 0.1, contrast: 0.1, saturation: 0.1, hue: 0.0}
+  mixup: 0.0
+  cutmix: 0.0
+
+train:
+  batch_size: 64                    # [DOKÜMAN]
+  epochs: 100                       # dokümanda 30; kullanıcı kararı: 100 (erken durdurma kapalı)
+  optimizer: adamw                  # [DOKÜMAN]
+  lr: 1.0e-4                        # [DOKÜMAN]
+  weight_decay: 0.05                # [DOKÜMAN]
+  wd_exclude_bias_norm: true        # [VARSAYIM]
+  scheduler: cosine                 # [DOKÜMAN]
+  warmup_epochs: 3                  # [DOKÜMAN]
+  label_smoothing: 0.1              # [DOKÜMAN]
+  drop_path_rate: 0.0               # [VARSAYIM]
+  grad_clip_norm: 1.0               # [DOKÜMAN]
+  amp_dtype: bf16                   # [DOKÜMAN]
+  finetune: full                    # bütün katmanlar eğitilir
+  early_stopping: {metric: val_macro_f1, patience: 0}   # 0 = kapalı; best.pt yine en iyi doğrulama macro-F1
+  seeds: [0]                        # kullanıcı kararı: model başına tek eğitim (tohum 0)
+
+smoke: {epochs: 2, max_train_batches: 5, max_val_batches: 2}
+runtime: {device: cuda, deterministic: true}
+output: {output_root: outputs, results_root: results, save_best: true, save_last: true}

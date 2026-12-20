@@ -1,0 +1,105 @@
+{
+  "schema": "kvasir_optuna_final_selection/v1",
+  "complete": true,
+  "model_key": "resnet18",
+  "timm_id": "resnet18.a1_in1k",
+  "fold_id": 0,
+  "arm": "original",
+  "seed": 0,
+  "study_name": "resnet18_59a58865",
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "train_epochs": 100,
+  "trial_epochs": 15,
+  "final_top_k": 3,
+  "n_candidates": 3,
+  "rule": "tam bütçede (train.epochs) en yüksek doğrulama macro-F1 (best.pt); eşitlikte daha yüksek arama değeri; o da eşitse küçük deneme no. Test setine bakılmaz.",
+  "test_set_used": false,
+  "selected": {
+    "rank": 2,
+    "trial": 19,
+    "params": {
+      "lr": 0.0008025290894854328,
+      "weight_decay": 5.171511806124609e-06,
+      "label_smoothing": 0.041370992282841426,
+      "drop_path_rate": 0.021198919808380956
+    },
+    "search_value": 0.9306877983212986,
+    "search_best_epoch": 9,
+    "full_val_macro_f1": 0.9416234252760176,
+    "best_epoch": 76,
+    "epochs_run": 100,
+    "early_stopped": false,
+    "seconds": 2319.3,
+    "restore_match": true,
+    "flags": [],
+    "resumed": false,
+    "run_dir": "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank2_trial019"
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "trial": 20,
+      "params": {
+        "lr": 0.0007171570991912165,
+        "weight_decay": 1.037743884945766e-05,
+        "label_smoothing": 0.06472899822121356,
+        "drop_path_rate": 0.021629199855684064
+      },
+      "search_value": 0.9341681574076673,
+      "search_best_epoch": 11,
+      "full_val_macro_f1": 0.9408710704641347,
+      "best_epoch": 92,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "seconds": 2328.7,
+      "restore_match": true,
+      "flags": [],
+      "resumed": false,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank1_trial020"
+    },
+    {
+      "rank": 2,
+      "trial": 19,
+      "params": {
+        "lr": 0.0008025290894854328,
+        "weight_decay": 5.171511806124609e-06,
+        "label_smoothing": 0.041370992282841426,
+        "drop_path_rate": 0.021198919808380956
+      },
+      "search_value": 0.9306877983212986,
+      "search_best_epoch": 9,
+      "full_val_macro_f1": 0.9416234252760176,
+      "best_epoch": 76,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "seconds": 2319.3,
+      "restore_match": true,
+      "flags": [],
+      "resumed": false,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank2_trial019"
+    },
+    {
+      "rank": 3,
+      "trial": 13,
+      "params": {
+        "lr": 0.0009884213697558995,
+        "weight_decay": 0.003350105507744939,
+        "label_smoothing": 0.029881783330553413,
+        "drop_path_rate": 0.2908049030189573
+      },
+      "search_value": 0.9300157049725382,
+      "search_best_epoch": 14,
+      "full_val_macro_f1": 0.9408478682084771,
+      "best_epoch": 51,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "seconds": 2330.8,
+      "restore_match": true,
+      "flags": [],
+      "resumed": false,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank3_trial013"
+    }
+  ],
+  "finished_at": "2026-12-12T01:12:08+00:00"
+}

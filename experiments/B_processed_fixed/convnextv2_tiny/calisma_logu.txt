@@ -1,0 +1,167 @@
+22:48:41 | INFO    | config.yaml yüklendi | common_config_hash=ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece
+22:48:42 | INFO    | NumExpr defaulting to 12 threads.
+22:48:43 | INFO    | Ortam: python 3.13.18 | torch 2.14.1+cu130 | timm 1.0.31 | cihaz NVIDIA L4 | amp torch.float16
+22:48:43 | INFO    | Etiket eşlemesi: 8 sınıf -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/outputs/label_map.json
+22:48:43 | INFO    | original  train   5599 görüntü | /content/data/islenmis_split/train
+22:48:43 | INFO    | original  val     1201 görüntü | /content/data/islenmis_split/val
+22:48:43 | INFO    | original  test    1200 görüntü | /content/data/islenmis_split/test
+22:48:43 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+22:48:44 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+22:48:44 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+22:48:44 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:48:44 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:48:44 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+22:48:45 | INFO    | Model: convnextv2_tiny.fcmae_ft_in22k_in1k (ConvNeXt) | parametre 27,872,648 | sınıflandırıcı 'head.fc' Linear(in=768, out=8) | hepsi eğitilebilir: True
+22:48:45 | INFO    | Ağırlık aktarımı: gövde 198 tensör pretrained ile aynı: True | başlık yeniden kuruldu: True (w std 0.0197, bias sıfır: True)
+22:48:45 | INFO    | drop_path_rate kabul: True (imzada: True, sonda 0.10 ile etkin DropPath 17/18 blok)
+22:48:45 | INFO    | pretrained_cfg farkları: {'test_input_size': {'pretrained_cfg': [3, 288, 288], 'config': [3, 224, 224]}, 'crop_pct': {'pretrained_cfg': 0.875, 'config': 1.0, 'config_resize_mode': 'squash'}}
+22:48:57 | INFO    | original  ileri geçiş: girdi [64, 3, 224, 224] -> çıktı [64, 8] (torch.float16) | sonlu: True | loss 2.3979 | grad sonlu: True
+22:49:52 | INFO    | Sızıntı taraması (pHash <= 4): 67 çift (hash eşit: 0, sınıflar arası: 40) | 55.9s
+22:49:52 | INFO    | ------------------------------------------------------------------------------
+22:49:52 | INFO    | ÖZET  | sonuç: BAŞARILI
+22:49:52 | INFO    | timm 1.0.31 | convnextv2_tiny.fcmae_ft_in22k_in1k | parametre toplam 27,872,648, eğitilebilir 27,872,648 | sınıflandırıcı: head.fc
+22:49:52 | INFO    | original  girdi [64, 3, 224, 224] -> çıktı [64, 8] | sonlu: True
+22:49:52 | INFO    | common_config_hash: ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece
+22:49:52 | INFO    | sızıntı taraması: 67 çift (eşik 4)
+22:49:52 | INFO    | Rapor: /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/outputs/setup_check.json
+22:49:59 | INFO    | config.yaml yüklendi | step=smoke | common_config_hash=ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece
+22:50:02 | INFO    | NumExpr defaulting to 12 threads.
+22:50:02 | INFO    | Etiket eşlemesi: 8 sınıf (mevcut dosyayla aynı)
+22:50:02 | INFO    | original  train   5599 görüntü
+22:50:02 | INFO    | original  val     1201 görüntü
+22:50:02 | INFO    | === smoke: original -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/outputs/_smoke/original/seed0
+22:50:02 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:50:03 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:50:03 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+22:50:03 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+22:50:15 | INFO    | [smoke/original seed0] epoch   1/2 | lr 6e-05 | train 2.1280 | val 1.4965 | mF1 0.0851 | acc 0.5156 | 11.9s
+22:50:29 | INFO    | [smoke/original seed0] epoch   2/2 | lr 0.0001 | train 1.5136 | val 0.9853 | mF1 0.1045 | acc 0.7188 | 13.2s
+22:50:46 | INFO    | smoke GEÇTİ -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/outputs/_smoke/smoke_summary.json
+22:50:46 | INFO    | smoke original  mF1 0.1045 | geri yükleme eşleşti: True | lr 0.0001 | CUDA tepe bellek 7.62 GB
+22:50:52 | INFO    | config.yaml yüklendi | step=train | common_config_hash=ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece
+22:50:53 | INFO    | NumExpr defaulting to 12 threads.
+22:50:54 | INFO    | Etiket eşlemesi: 8 sınıf (mevcut dosyayla aynı)
+22:50:54 | INFO    | original  train   5599 görüntü
+22:50:54 | INFO    | original  val     1201 görüntü
+22:50:54 | INFO    | Planlanan çalışma: 1 (1 kol x 1 tohum)
+22:50:54 | INFO    | === [1/1] train: original seed0 -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/outputs/fold0/original/seed0
+22:50:54 | INFO    | Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:50:54 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+22:50:54 | INFO    | [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+22:50:54 | INFO    | Missing keys (head.fc.weight, head.fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+22:52:00 | INFO    | [train/original seed0] epoch   1/100 | lr 3.37e-05 | train 1.3812 | val 0.3819 | mF1 0.8844 | acc 0.8851 | 65.4s
+22:53:01 | INFO    | [train/original seed0] epoch   2/100 | lr 6.7e-05 | train 0.6521 | val 0.3138 | mF1 0.9169 | acc 0.9184 | 59.9s
+22:54:02 | INFO    | [train/original seed0] epoch   3/100 | lr 0.0001 | train 0.5806 | val 0.2615 | mF1 0.9322 | acc 0.9326 | 60.8s
+22:55:05 | INFO    | [train/original seed0] epoch   4/100 | lr 0.0001 | train 0.5301 | val 0.2980 | mF1 0.9305 | acc 0.9309 | 62.1s
+22:56:05 | INFO    | [train/original seed0] epoch   5/100 | lr 9.99e-05 | train 0.5191 | val 0.3444 | mF1 0.9078 | acc 0.9076 | 60.5s
+22:57:05 | INFO    | [train/original seed0] epoch   6/100 | lr 9.98e-05 | train 0.4963 | val 0.2889 | mF1 0.9324 | acc 0.9326 | 60.1s
+22:58:09 | INFO    | [train/original seed0] epoch   7/100 | lr 9.96e-05 | train 0.4813 | val 0.2785 | mF1 0.9329 | acc 0.9334 | 62.5s
+22:59:11 | INFO    | [train/original seed0] epoch   8/100 | lr 9.93e-05 | train 0.4877 | val 0.3055 | mF1 0.9343 | acc 0.9342 | 62.0s
+23:00:14 | INFO    | [train/original seed0] epoch   9/100 | lr 9.91e-05 | train 0.4894 | val 0.3162 | mF1 0.9283 | acc 0.9284 | 61.4s
+23:01:15 | INFO    | [train/original seed0] epoch  10/100 | lr 9.87e-05 | train 0.4797 | val 0.2816 | mF1 0.9447 | acc 0.9450 | 61.7s
+23:02:17 | INFO    | [train/original seed0] epoch  11/100 | lr 9.83e-05 | train 0.4780 | val 0.2775 | mF1 0.9377 | acc 0.9384 | 61.1s
+23:03:17 | INFO    | [train/original seed0] epoch  12/100 | lr 9.79e-05 | train 0.4733 | val 0.2891 | mF1 0.9419 | acc 0.9417 | 59.9s
+23:04:17 | INFO    | [train/original seed0] epoch  13/100 | lr 9.74e-05 | train 0.4775 | val 0.2898 | mF1 0.9398 | acc 0.9400 | 60.2s
+23:05:19 | INFO    | [train/original seed0] epoch  14/100 | lr 9.69e-05 | train 0.4745 | val 0.3047 | mF1 0.9384 | acc 0.9384 | 62.0s
+23:06:20 | INFO    | [train/original seed0] epoch  15/100 | lr 9.63e-05 | train 0.4733 | val 0.3095 | mF1 0.9374 | acc 0.9376 | 60.8s
+23:07:20 | INFO    | [train/original seed0] epoch  16/100 | lr 9.56e-05 | train 0.4719 | val 0.2900 | mF1 0.9399 | acc 0.9400 | 60.3s
+23:08:22 | INFO    | [train/original seed0] epoch  17/100 | lr 9.49e-05 | train 0.4713 | val 0.3128 | mF1 0.9373 | acc 0.9376 | 61.4s
+23:09:23 | INFO    | [train/original seed0] epoch  18/100 | lr 9.42e-05 | train 0.4725 | val 0.2828 | mF1 0.9417 | acc 0.9417 | 61.2s
+23:10:23 | INFO    | [train/original seed0] epoch  19/100 | lr 9.34e-05 | train 0.4734 | val 0.3033 | mF1 0.9398 | acc 0.9400 | 60.3s
+23:11:24 | INFO    | [train/original seed0] epoch  20/100 | lr 9.26e-05 | train 0.4689 | val 0.3238 | mF1 0.9303 | acc 0.9309 | 61.2s
+23:12:26 | INFO    | [train/original seed0] epoch  21/100 | lr 9.17e-05 | train 0.4684 | val 0.3078 | mF1 0.9374 | acc 0.9376 | 61.1s
+23:13:27 | INFO    | [train/original seed0] epoch  22/100 | lr 9.08e-05 | train 0.4684 | val 0.2941 | mF1 0.9399 | acc 0.9400 | 61.9s
+23:14:28 | INFO    | [train/original seed0] epoch  23/100 | lr 8.99e-05 | train 0.4680 | val 0.2807 | mF1 0.9457 | acc 0.9459 | 60.2s
+23:15:29 | INFO    | [train/original seed0] epoch  24/100 | lr 8.89e-05 | train 0.4697 | val 0.3509 | mF1 0.9266 | acc 0.9284 | 60.6s
+23:16:29 | INFO    | [train/original seed0] epoch  25/100 | lr 8.78e-05 | train 0.4697 | val 0.2821 | mF1 0.9450 | acc 0.9450 | 60.5s
+23:17:30 | INFO    | [train/original seed0] epoch  26/100 | lr 8.68e-05 | train 0.4771 | val 0.3234 | mF1 0.9358 | acc 0.9359 | 60.2s
+23:18:29 | INFO    | [train/original seed0] epoch  27/100 | lr 8.56e-05 | train 0.4834 | val 0.3092 | mF1 0.9363 | acc 0.9367 | 59.7s
+23:19:30 | INFO    | [train/original seed0] epoch  28/100 | lr 8.45e-05 | train 0.4813 | val 0.3788 | mF1 0.9197 | acc 0.9201 | 60.2s
+23:20:29 | INFO    | [train/original seed0] epoch  29/100 | lr 8.33e-05 | train 0.4797 | val 0.3257 | mF1 0.9315 | acc 0.9317 | 59.8s
+23:21:30 | INFO    | [train/original seed0] epoch  30/100 | lr 8.21e-05 | train 0.4728 | val 0.3120 | mF1 0.9380 | acc 0.9384 | 60.6s
+23:22:32 | INFO    | [train/original seed0] epoch  31/100 | lr 8.08e-05 | train 0.4725 | val 0.3192 | mF1 0.9340 | acc 0.9342 | 61.5s
+23:23:33 | INFO    | [train/original seed0] epoch  32/100 | lr 7.95e-05 | train 0.4732 | val 0.3307 | mF1 0.9304 | acc 0.9309 | 61.6s
+23:24:33 | INFO    | [train/original seed0] epoch  33/100 | lr 7.82e-05 | train 0.4701 | val 0.3287 | mF1 0.9347 | acc 0.9351 | 59.5s
+23:25:34 | INFO    | [train/original seed0] epoch  34/100 | lr 7.68e-05 | train 0.4684 | val 0.3209 | mF1 0.9349 | acc 0.9351 | 61.1s
+23:26:36 | INFO    | [train/original seed0] epoch  35/100 | lr 7.55e-05 | train 0.4700 | val 0.3287 | mF1 0.9342 | acc 0.9342 | 62.0s
+23:27:35 | INFO    | [train/original seed0] epoch  36/100 | lr 7.41e-05 | train 0.4697 | val 0.3055 | mF1 0.9355 | acc 0.9359 | 59.7s
+23:28:36 | INFO    | [train/original seed0] epoch  37/100 | lr 7.26e-05 | train 0.4703 | val 0.3168 | mF1 0.9357 | acc 0.9359 | 61.0s
+23:29:37 | INFO    | [train/original seed0] epoch  38/100 | lr 7.12e-05 | train 0.4683 | val 0.3046 | mF1 0.9416 | acc 0.9417 | 60.5s
+23:30:36 | INFO    | [train/original seed0] epoch  39/100 | lr 6.97e-05 | train 0.4682 | val 0.3075 | mF1 0.9383 | acc 0.9384 | 59.0s
+23:31:36 | INFO    | [train/original seed0] epoch  40/100 | lr 6.82e-05 | train 0.4676 | val 0.3214 | mF1 0.9382 | acc 0.9384 | 59.9s
+23:32:37 | INFO    | [train/original seed0] epoch  41/100 | lr 6.67e-05 | train 0.4675 | val 0.3213 | mF1 0.9349 | acc 0.9351 | 61.4s
+23:33:40 | INFO    | [train/original seed0] epoch  42/100 | lr 6.51e-05 | train 0.4678 | val 0.3347 | mF1 0.9340 | acc 0.9342 | 62.6s
+23:34:40 | INFO    | [train/original seed0] epoch  43/100 | lr 6.36e-05 | train 0.4696 | val 0.2983 | mF1 0.9408 | acc 0.9409 | 59.9s
+23:35:41 | INFO    | [train/original seed0] epoch  44/100 | lr 6.2e-05 | train 0.4685 | val 0.3125 | mF1 0.9398 | acc 0.9400 | 61.0s
+23:36:41 | INFO    | [train/original seed0] epoch  45/100 | lr 6.04e-05 | train 0.4687 | val 0.2992 | mF1 0.9417 | acc 0.9417 | 60.0s
+23:37:40 | INFO    | [train/original seed0] epoch  46/100 | lr 5.89e-05 | train 0.4696 | val 0.3180 | mF1 0.9359 | acc 0.9359 | 59.4s
+23:38:41 | INFO    | [train/original seed0] epoch  47/100 | lr 5.73e-05 | train 0.4679 | val 0.3102 | mF1 0.9416 | acc 0.9417 | 60.8s
+23:39:42 | INFO    | [train/original seed0] epoch  48/100 | lr 5.57e-05 | train 0.4711 | val 0.3012 | mF1 0.9363 | acc 0.9367 | 60.8s
+23:40:43 | INFO    | [train/original seed0] epoch  49/100 | lr 5.4e-05 | train 0.4681 | val 0.3036 | mF1 0.9340 | acc 0.9342 | 61.6s
+23:41:43 | INFO    | [train/original seed0] epoch  50/100 | lr 5.24e-05 | train 0.4681 | val 0.3024 | mF1 0.9390 | acc 0.9392 | 59.9s
+23:42:44 | INFO    | [train/original seed0] epoch  51/100 | lr 5.08e-05 | train 0.4682 | val 0.3448 | mF1 0.9292 | acc 0.9301 | 60.3s
+23:43:43 | INFO    | [train/original seed0] epoch  52/100 | lr 4.92e-05 | train 0.4675 | val 0.2874 | mF1 0.9475 | acc 0.9475 | 59.7s
+23:44:45 | INFO    | [train/original seed0] epoch  53/100 | lr 4.76e-05 | train 0.4674 | val 0.2883 | mF1 0.9458 | acc 0.9459 | 60.8s
+23:45:45 | INFO    | [train/original seed0] epoch  54/100 | lr 4.6e-05 | train 0.4674 | val 0.2882 | mF1 0.9458 | acc 0.9459 | 60.0s
+23:46:43 | INFO    | [train/original seed0] epoch  55/100 | lr 4.43e-05 | train 0.4674 | val 0.2878 | mF1 0.9458 | acc 0.9459 | 58.6s
+23:47:45 | INFO    | [train/original seed0] epoch  56/100 | lr 4.27e-05 | train 0.4673 | val 0.2882 | mF1 0.9458 | acc 0.9459 | 61.4s
+23:48:44 | INFO    | [train/original seed0] epoch  57/100 | lr 4.11e-05 | train 0.4674 | val 0.2882 | mF1 0.9458 | acc 0.9459 | 59.5s
+23:49:44 | INFO    | [train/original seed0] epoch  58/100 | lr 3.96e-05 | train 0.4673 | val 0.2885 | mF1 0.9458 | acc 0.9459 | 60.1s
+23:50:45 | INFO    | [train/original seed0] epoch  59/100 | lr 3.8e-05 | train 0.4674 | val 0.2881 | mF1 0.9458 | acc 0.9459 | 60.8s
+23:51:44 | INFO    | [train/original seed0] epoch  60/100 | lr 3.64e-05 | train 0.4673 | val 0.2886 | mF1 0.9458 | acc 0.9459 | 59.3s
+23:52:45 | INFO    | [train/original seed0] epoch  61/100 | lr 3.49e-05 | train 0.4674 | val 0.2882 | mF1 0.9458 | acc 0.9459 | 60.4s
+23:53:45 | INFO    | [train/original seed0] epoch  62/100 | lr 3.33e-05 | train 0.4673 | val 0.2885 | mF1 0.9458 | acc 0.9459 | 59.9s
+23:54:46 | INFO    | [train/original seed0] epoch  63/100 | lr 3.18e-05 | train 0.4673 | val 0.2894 | mF1 0.9458 | acc 0.9459 | 61.3s
+23:55:46 | INFO    | [train/original seed0] epoch  64/100 | lr 3.03e-05 | train 0.4673 | val 0.2887 | mF1 0.9458 | acc 0.9459 | 59.5s
+23:56:47 | INFO    | [train/original seed0] epoch  65/100 | lr 2.88e-05 | train 0.4673 | val 0.2887 | mF1 0.9467 | acc 0.9467 | 61.2s
+23:57:46 | INFO    | [train/original seed0] epoch  66/100 | lr 2.74e-05 | train 0.4673 | val 0.2892 | mF1 0.9458 | acc 0.9459 | 59.5s
+23:58:46 | INFO    | [train/original seed0] epoch  67/100 | lr 2.59e-05 | train 0.4673 | val 0.2887 | mF1 0.9467 | acc 0.9467 | 59.9s
+23:59:48 | INFO    | [train/original seed0] epoch  68/100 | lr 2.45e-05 | train 0.4673 | val 0.2894 | mF1 0.9467 | acc 0.9467 | 61.4s
+00:00:49 | INFO    | [train/original seed0] epoch  69/100 | lr 2.32e-05 | train 0.4673 | val 0.2891 | mF1 0.9467 | acc 0.9467 | 61.5s
+00:01:50 | INFO    | [train/original seed0] epoch  70/100 | lr 2.18e-05 | train 0.4673 | val 0.2893 | mF1 0.9467 | acc 0.9467 | 60.6s
+00:02:50 | INFO    | [train/original seed0] epoch  71/100 | lr 2.05e-05 | train 0.4673 | val 0.2896 | mF1 0.9467 | acc 0.9467 | 60.6s
+00:03:49 | INFO    | [train/original seed0] epoch  72/100 | lr 1.92e-05 | train 0.4673 | val 0.2899 | mF1 0.9467 | acc 0.9467 | 59.1s
+00:04:51 | INFO    | [train/original seed0] epoch  73/100 | lr 1.79e-05 | train 0.4673 | val 0.2897 | mF1 0.9467 | acc 0.9467 | 61.2s
+00:05:52 | INFO    | [train/original seed0] epoch  74/100 | lr 1.67e-05 | train 0.4673 | val 0.2898 | mF1 0.9467 | acc 0.9467 | 61.4s
+00:06:52 | INFO    | [train/original seed0] epoch  75/100 | lr 1.55e-05 | train 0.4673 | val 0.2900 | mF1 0.9467 | acc 0.9467 | 60.0s
+00:07:54 | INFO    | [train/original seed0] epoch  76/100 | lr 1.44e-05 | train 0.4673 | val 0.2898 | mF1 0.9467 | acc 0.9467 | 61.7s
+00:08:54 | INFO    | [train/original seed0] epoch  77/100 | lr 1.32e-05 | train 0.4673 | val 0.2901 | mF1 0.9467 | acc 0.9467 | 60.8s
+00:09:55 | INFO    | [train/original seed0] epoch  78/100 | lr 1.22e-05 | train 0.4673 | val 0.2901 | mF1 0.9467 | acc 0.9467 | 60.4s
+00:10:56 | INFO    | [train/original seed0] epoch  79/100 | lr 1.11e-05 | train 0.4673 | val 0.2900 | mF1 0.9467 | acc 0.9467 | 61.5s
+00:11:56 | INFO    | [train/original seed0] epoch  80/100 | lr 1.01e-05 | train 0.4673 | val 0.2903 | mF1 0.9467 | acc 0.9467 | 59.6s
+00:12:58 | INFO    | [train/original seed0] epoch  81/100 | lr 9.17e-06 | train 0.4673 | val 0.2903 | mF1 0.9467 | acc 0.9467 | 61.6s
+00:13:59 | INFO    | [train/original seed0] epoch  82/100 | lr 8.26e-06 | train 0.4673 | val 0.2902 | mF1 0.9467 | acc 0.9467 | 61.5s
+00:15:00 | INFO    | [train/original seed0] epoch  83/100 | lr 7.39e-06 | train 0.4673 | val 0.2902 | mF1 0.9467 | acc 0.9467 | 60.9s
+00:16:01 | INFO    | [train/original seed0] epoch  84/100 | lr 6.56e-06 | train 0.4673 | val 0.2905 | mF1 0.9467 | acc 0.9467 | 60.6s
+00:17:00 | INFO    | [train/original seed0] epoch  85/100 | lr 5.79e-06 | train 0.4673 | val 0.2904 | mF1 0.9458 | acc 0.9459 | 59.6s
+00:18:00 | INFO    | [train/original seed0] epoch  86/100 | lr 5.05e-06 | train 0.4673 | val 0.2906 | mF1 0.9458 | acc 0.9459 | 59.4s
+00:19:01 | INFO    | [train/original seed0] epoch  87/100 | lr 4.37e-06 | train 0.4673 | val 0.2906 | mF1 0.9458 | acc 0.9459 | 60.9s
+00:20:00 | INFO    | [train/original seed0] epoch  88/100 | lr 3.73e-06 | train 0.4673 | val 0.2907 | mF1 0.9458 | acc 0.9459 | 59.7s
+00:21:00 | INFO    | [train/original seed0] epoch  89/100 | lr 3.14e-06 | train 0.4673 | val 0.2907 | mF1 0.9450 | acc 0.9450 | 60.2s
+00:22:00 | INFO    | [train/original seed0] epoch  90/100 | lr 2.6e-06 | train 0.4673 | val 0.2907 | mF1 0.9450 | acc 0.9450 | 59.6s
+00:23:00 | INFO    | [train/original seed0] epoch  91/100 | lr 2.11e-06 | train 0.4673 | val 0.2907 | mF1 0.9450 | acc 0.9450 | 60.4s
+00:24:01 | INFO    | [train/original seed0] epoch  92/100 | lr 1.67e-06 | train 0.4673 | val 0.2909 | mF1 0.9450 | acc 0.9450 | 60.7s
+00:25:01 | INFO    | [train/original seed0] epoch  93/100 | lr 1.28e-06 | train 0.4673 | val 0.2908 | mF1 0.9450 | acc 0.9450 | 60.0s
+00:26:03 | INFO    | [train/original seed0] epoch  94/100 | lr 9.41e-07 | train 0.4673 | val 0.2908 | mF1 0.9450 | acc 0.9450 | 61.4s
+00:27:05 | INFO    | [train/original seed0] epoch  95/100 | lr 6.54e-07 | train 0.4673 | val 0.2908 | mF1 0.9450 | acc 0.9450 | 62.5s
+00:28:05 | INFO    | [train/original seed0] epoch  96/100 | lr 4.19e-07 | train 0.4673 | val 0.2909 | mF1 0.9450 | acc 0.9450 | 60.0s
+00:29:05 | INFO    | [train/original seed0] epoch  97/100 | lr 2.36e-07 | train 0.4673 | val 0.2909 | mF1 0.9450 | acc 0.9450 | 60.2s
+00:30:06 | INFO    | [train/original seed0] epoch  98/100 | lr 1.05e-07 | train 0.4673 | val 0.2908 | mF1 0.9450 | acc 0.9450 | 60.2s
+00:31:06 | INFO    | [train/original seed0] epoch  99/100 | lr 2.62e-08 | train 0.4673 | val 0.2909 | mF1 0.9450 | acc 0.9450 | 60.9s
+00:32:06 | INFO    | [train/original seed0] epoch 100/100 | lr 0 | train 0.4673 | val 0.2908 | mF1 0.9450 | acc 0.9450 | 59.9s
+00:32:17 | INFO    | ------------------------------------------------------------------------------
+00:32:17 | INFO    | original  val macro-F1: 0.9475 ± 0.0000 (n=1) | acc 0.9475
+00:32:17 | INFO    | Erken duran: yok
+00:32:17 | INFO    | training_complete.json -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/outputs/fold0/training_complete.json
+00:32:26 | INFO    | config.yaml yüklendi | step=test | common_config_hash=ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece
+00:32:26 | INFO    | original  test    1200 görüntü | /content/data/islenmis_split/test
+00:32:39 | INFO    | [1/1] convnextv2_tiny_fold0_original_seed0 | test mF1 0.9534 | acc 0.9533 | bal.acc 0.9533 | mcc 0.9467 | AUC 0.9925 | ECE 0.0563 | n=1200
+00:32:43 | INFO    | ------------------------------------------------------------------------------
+00:32:43 | INFO    | original                   n=1 | test mF1 0.9534 ± 0.0000 | acc 0.9533 ± 0.0000
+00:32:43 | INFO    | runs.csv: 1 satır | eksik çalışma: yok
+00:32:43 | INFO    | no_optuna dosyası -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/convnextv2_tiny_no_optuna.json
+00:32:43 | INFO    | grafikler: 7 dosya -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/results/figures
+00:32:43 | INFO    | results -> /content/drive/MyDrive/Kvasir_Proje_Islenmis_Normal/ConvNeXt/results

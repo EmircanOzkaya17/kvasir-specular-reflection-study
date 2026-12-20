@@ -1,0 +1,198 @@
+{
+  "run_id": "resnet18_fold0_original_seed0",
+  "model_key": "resnet18",
+  "timm_id": "resnet18.a1_in1k",
+  "arm": "original",
+  "seed": 0,
+  "fold_id": 0,
+  "checkpoint_path": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna/outputs/fold0/original/final/rank1_trial005/best.pt",
+  "checkpoint_epoch": 62,
+  "best_epoch": 62,
+  "val_macro_f1": 0.9383311473601452,
+  "test_split_dir": "/content/data/islenmis_split/test",
+  "amp_dtype": "torch.bfloat16",
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "optuna_trial": 5,
+  "optuna_params": {
+    "lr": 0.000906226347126195,
+    "weight_decay": 0.00990359384128113,
+    "label_smoothing": 0.09229587245058637,
+    "drop_path_rate": 0.23415875288593663
+  },
+  "evaluated_at": "2026-12-13T16:34:12+00:00",
+  "macro_f1": 0.9415822837812192,
+  "accuracy": 0.9416666666666667,
+  "balanced_accuracy": 0.9416666666666667,
+  "mcc": 0.9334666952448997,
+  "n": 1200,
+  "confusion_matrix": [
+    [
+      145,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      6,
+      144,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      123,
+      0,
+      0,
+      27,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      147,
+      0,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      150,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      14,
+      0,
+      0,
+      136,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      3,
+      0,
+      141,
+      4
+    ],
+    [
+      0,
+      2,
+      1,
+      2,
+      0,
+      0,
+      1,
+      144
+    ]
+  ],
+  "macro_auc_ovr": 0.9948642857142858,
+  "macro_average_precision": 0.9721816241392369,
+  "log_loss": 0.27719675095357443,
+  "brier": 0.10219071792728178,
+  "ece": 0.07229570435980956,
+  "per_class": [
+    {
+      "class": "dyed-lifted-polyps",
+      "idx": 0,
+      "precision": 0.9602649006622517,
+      "recall": 0.9666666666666667,
+      "f1": 0.9634551495016611,
+      "support": 150,
+      "auc": 0.9980761904761903,
+      "average_precision": 0.9905114665421902
+    },
+    {
+      "class": "dyed-resection-margins",
+      "idx": 1,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1": 0.96,
+      "support": 150,
+      "auc": 0.9987936507936508,
+      "average_precision": 0.9911683668454709
+    },
+    {
+      "class": "esophagitis",
+      "idx": 2,
+      "precision": 0.8913043478260869,
+      "recall": 0.82,
+      "f1": 0.8541666666666666,
+      "support": 150,
+      "auc": 0.9829968253968253,
+      "average_precision": 0.9231420427597229
+    },
+    {
+      "class": "normal-cecum",
+      "idx": 3,
+      "precision": 0.9735099337748344,
+      "recall": 0.98,
+      "f1": 0.9767441860465116,
+      "support": 150,
+      "auc": 0.9996444444444444,
+      "average_precision": 0.9973939402606415
+    },
+    {
+      "class": "normal-pylorus",
+      "idx": 4,
+      "precision": 0.9803921568627451,
+      "recall": 1.0,
+      "f1": 0.9900990099009901,
+      "support": 150,
+      "auc": 0.9999936507936508,
+      "average_precision": 0.9999558498896249
+    },
+    {
+      "class": "normal-z-line",
+      "idx": 5,
+      "precision": 0.8343558282208589,
+      "recall": 0.9066666666666666,
+      "f1": 0.8690095846645367,
+      "support": 150,
+      "auc": 0.9885714285714287,
+      "average_precision": 0.9076268693559582
+    },
+    {
+      "class": "polyps",
+      "idx": 6,
+      "precision": 0.9791666666666666,
+      "recall": 0.94,
+      "f1": 0.9591836734693877,
+      "support": 150,
+      "auc": 0.9934031746031746,
+      "average_precision": 0.9871617106090859
+    },
+    {
+      "class": "ulcerative-colitis",
+      "idx": 7,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1": 0.96,
+      "support": 150,
+      "auc": 0.9974349206349207,
+      "average_precision": 0.9804927468512006
+    }
+  ]
+}

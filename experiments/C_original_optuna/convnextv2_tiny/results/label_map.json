@@ -1,0 +1,26 @@
+{
+  "classes": [
+    "dyed-lifted-polyps",
+    "dyed-resection-margins",
+    "esophagitis",
+    "normal-cecum",
+    "normal-pylorus",
+    "normal-z-line",
+    "polyps",
+    "ulcerative-colitis"
+  ],
+  "class_to_idx": {
+    "dyed-lifted-polyps": 0,
+    "dyed-resection-margins": 1,
+    "esophagitis": 2,
+    "normal-cecum": 3,
+    "normal-pylorus": 4,
+    "normal-z-line": 5,
+    "polyps": 6,
+    "ulcerative-colitis": 7
+  },
+  "num_classes": 8,
+  "source_train_dir": "/content/data/kvasir_split/train",
+  "layout": "class_folders",
+  "order": "alphabetical (codepoint)"
+}

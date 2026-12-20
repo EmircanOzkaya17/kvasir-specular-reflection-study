@@ -1,0 +1,27 @@
+{
+  "evaluated_now": 1,
+  "runs_csv_rows": 1,
+  "planned": 1,
+  "evaluated_run_dirs": [
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank2_trial019"
+  ],
+  "selected_trial": 19,
+  "not_tested_candidates": [
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank1_trial020",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/outputs/fold0/original/final/rank3_trial013"
+  ],
+  "missing_runs": [],
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "optuna_results_file": "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/resnet18_optuna.json",
+  "figures": [
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/01_test_metrikleri_tohum.png",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/02_karisiklik_matrisi.png",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/03_sinif_basina_metrikler.png",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/04_roc_egrileri.png",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/05_pr_egrileri.png",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/06_kalibrasyon.png",
+    "/content/drive/MyDrive/Kvasir_Proje/Resnet-18 Optuna/results/figures/original/07_egitim_egrileri.png"
+  ],
+  "finished_at": "2026-12-12T01:12:27+00:00"
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parlama Giderme Deneyi — Makale Hazırlık Raporu</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --card: #ffffff; --text: #1f2328; --muted: #5c6470; --line: #e2e0da;
+    --accent: #b0483a; --accent-soft: #fbece9; --note-bg: #eef4fb; --note-line: #9dbbe0;
+    --warn-bg: #fff6e0; --warn-line: #e6c56a;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16171a; --card: #1f2125; --text: #e8e6e1; --muted: #a2a8b3; --line: #33363c;
+      --accent: #f0998b; --accent-soft: #38231f; --note-bg: #18222e; --note-line: #3c5a7d;
+      --warn-bg: #2e2716; --warn-line: #7a6424; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 17px; line-height: 1.65; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 72px max(16px, env(safe-area-inset-left, 0px)); }
+  header { margin-bottom: 24px; }
+  .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 29px; line-height: 1.25; margin: 8px 0 12px; text-wrap: balance; }
+  .lead { color: var(--muted); margin: 0; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 22px; margin-bottom: 18px; }
+  nav ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+  nav li { margin-bottom: 4px; break-inside: avoid; }
+  nav a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+  nav a:hover { color: var(--accent); border-color: var(--accent); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-bottom: 16px; scroll-margin-top: 12px; }
+  h2 { font-size: 21px; margin: 0 0 12px; }
+  h2 .no { color: var(--accent); margin-right: 6px; }
+  h3 { font-size: 17px; margin: 18px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+  code { font-family: var(--font-mono); background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  .scroll { overflow-x: auto; margin: 4px 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 560px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td.k { font-weight: 600; white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+  .box { border-radius: 8px; padding: 12px 16px; margin: 6px 0 14px; font-size: 16px; }
+  .note { background: var(--note-bg); border: 1px solid var(--note-line); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+  .draft { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 6px 0 14px; color: var(--text); font-style: italic; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .grid2 div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .grid2 strong { display: block; margin-bottom: 2px; }
+  .grid2 span { color: var(--muted); font-size: 15px; }
+  .qa dt { font-weight: 600; margin-top: 14px; }
+  .qa dt:first-child { margin-top: 0; }
+  .qa dd { margin: 4px 0 0; color: var(--text); }
+  .todo { background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 4px; padding: 0 6px; }
+  .refs li { font-size: 15px; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 24px; }
+  @media (max-width: 620px) { h1 { font-size: 24px; } nav ol { columns: 1; } .grid2 { grid-template-columns: 1fr; } section { padding: 16px; } }
+  @media print { body { background: #fff; font-size: 12pt; } section, nav { break-inside: avoid; border-color: #ccc; } nav { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="label">Kvasir v2 · Parlama Giderme ve Sınıflandırma Deneyi</div>
+  <h1>Makale hazırlık raporu: veri bölme, yöntem, deney tasarımı ve kısıtlar</h1>
+  <p class="lead">Endoskopik görüntülerdeki küçük ölçekli parlamaların giderilmesinin derin öğrenme tabanlı sınıflandırma performansına etkisini, sabit ve Optuna ile seçilmiş hiperparametreler altında inceleyen çalışma için yöntem ve gerekçe belgesi.</p>
+  <p class="lead" style="margin-top:8px;font-size:15px">Güncelleme (13.12.2026): Deney tasarımı, analiz, kısıtlar, tekrarlanabilirlik ve sorular bölümleri, model klasörlerindeki güncel <code>config.yaml</code> değerlerine göre yeniden yazıldı.</p>
+</header>
+
+<nav aria-label="İçindekiler">
+  <strong>İçindekiler</strong>
+  <ol>
+    <li><a href="#amac">Çalışmanın amacı ve araştırma soruları</a></li>
+    <li><a href="#veri">Veri seti</a></li>
+    <li><a href="#bolme">Veri bölmesi neden sağlıklı?</a></li>
+    <li><a href="#yontem">Parlama giderme yöntemi</a></li>
+    <li><a href="#gerekce">Yöntem tercihinin gerekçeleri</a></li>
+    <li><a href="#tasarim">Deney tasarımı</a></li>
+    <li><a href="#degerlendirme">Değerlendirme ve istatistiksel analiz</a></li>
+    <li><a href="#kisitlar">Kısıtlar</a></li>
+    <li><a href="#tekrar">Tekrarlanabilirlik</a></li>
+    <li><a href="#makale">Makaleye eklenebilecek diğer kısımlar</a></li>
+    <li><a href="#sorular">Sunumda gelebilecek sorular</a></li>
+    <li><a href="#kaynaklar">Temel kaynaklar</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section id="amac">
+  <h2><span class="no">1.</span>Çalışmanın amacı ve araştırma soruları</h2>
+  <p>Endoskopide ışık kaynağı ıslak mukoza yüzeyinde ayna yansımaları (parlama) oluşturur. Parlayan piksellerde sensör doyuma ulaşır ve alttaki doku bilgisi kaydedilmez. Bu çalışma, küçük ölçekli parlamaların klasik görüntü işleme ile giderilmesinin sınıflandırma modellerinin performansını değiştirip değiştirmediğini kontrollü bir deneyle incelemektedir.</p>
+  <p>Çalışmanın amacı en iyi parlama giderme yöntemini geliştirmek değil; <strong>tanımlı ve sabit bir ön işleme müdahalesinin etkisini ölçmektir</strong>. Bu ayrım, yöntem seçimindeki tüm kararların temelidir (bkz. <a href="#gerekce">Bölüm 5</a>).</p>
+  <h3>Araştırma soruları</h3>
+  <ol>
+    <li><strong>Veri etkisi:</strong> Aynı model ve aynı hiperparametrelerle eğitildiğinde, parlaması giderilmiş veri işlenmemiş veriye göre farklı bir sınıflandırma performansı sağlıyor mu?</li>
+    <li><strong>Arama etkisi:</strong> Kısıtlı bir hesaplama bütçesi altında Optuna ile yapılan hiperparametre araması, sabit hiperparametrelere göre performansı nasıl değiştiriyor?</li>
+    <li><strong>Mimari farkı:</strong> Bu etkiler klasik CNN, modern CNN ve görüntü transformer'ı (ViT) mimarileri arasında farklılık gösteriyor mu?</li>
+  </ol>
+</section>
+
+<!-- 2 -->
+<section id="veri">
+  <h2><span class="no">2.</span>Veri seti</h2>
+  <p>Kamuya açık <strong>Kvasir v2</strong> veri seti kullanılmıştır: 8 sınıf, sınıf başına 1.000 olmak üzere toplam 8.000 endoskopi görüntüsü. Görüntüler anonimleştirilmiş olarak yayımlanmıştır.</p>
+  <div class="scroll"><table>
+    <tr><th>Anatomik işaret</th><th>Patolojik bulgu</th><th>Polip çıkarma ile ilgili</th></tr>
+    <tr><td>normal-z-line, normal-pylorus, normal-cecum</td><td>esophagitis, polyps, ulcerative-colitis</td><td>dyed-lifted-polyps, dyed-resection-margins</td></tr>
+  </table></div>
+  <p>Görüntüler farklı cihazlardan geldiği için üç ana çözünürlükte ve ekran düzenindedir:</p>
+  <div class="scroll"><table>
+    <tr><th>Çözünürlük</th><th class="num">Görüntü sayısı</th><th>Not</th></tr>
+    <tr><td class="k">720 × 576</td><td class="num">5.137</td><td>Ekran yazıları solda; bazı görüntülerde sol altta yeşil konum kutusu</td></tr>
+    <tr><td class="k">1280 × 1024</td><td class="num">2.122</td><td>Yazılar dört köşede</td></tr>
+    <tr><td class="k">1920 × 1072</td><td class="num">734</td><td>Yazılar solda, doku alanının dışında</td></tr>
+    <tr><td class="k">Diğer</td><td class="num">7</td><td>Tekil boyutlar</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section id="bolme">
+  <h2><span class="no">3.</span>Veri bölmesi neden sağlıklı?</h2>
+  <p>Veri seti <strong>%70 eğitim / %15 doğrulama / %15 test</strong> olarak, sabit tohum (0) ile bir kez bölünmüş ve tüm deneylerde aynı bölme kullanılmıştır.</p>
+  <div class="scroll"><table>
+    <tr><th>Bölüm</th><th class="num">Sınıf başına</th><th class="num">Toplam</th><th>Kullanım</th></tr>
+    <tr><td class="k">Eğitim</td><td class="num">700 (bir sınıfta 699)</td><td class="num">5.599</td><td>Model ağırlıklarının öğrenilmesi</td></tr>
+    <tr><td class="k">Doğrulama</td><td class="num">150 (bir sınıfta 151)</td><td class="num">1.201</td><td>Checkpoint seçimi (<code>best.pt</code>) ve Optuna hedefi</td></tr>
+    <tr><td class="k">Test</td><td class="num">150</td><td class="num">1.200</td><td>Yalnızca son değerlendirme</td></tr>
+  </table></div>
+
+  <h3>3.1 Yakın kopyalar aynı bölümde tutuldu</h3>
+  <p>Endoskopi veri setlerinde aynı muayeneden art arda alınmış, neredeyse aynı görüntüler bulunabilir. Bunlardan biri eğitimde, diğeri testte yer alırsa model test görüntüsünü "ezberden" tanır ve başarı olduğundan yüksek görünür. Bunu önlemek için:</p>
+  <ul>
+    <li>Tüm görüntülerin algısal özeti (<strong>pHash</strong>) çıkarıldı ve Hamming uzaklığı ≤ 4 olan çiftler aday olarak işaretlendi (155 aday çift).</li>
+    <li>Ekran yazıları ve siyah çerçeve farklı görüntülerde bile benzer olduğundan, adaylar yalnızca görüntünün merkez bölgesi üzerinde ikinci bir pHash karşılaştırmasıyla doğrulandı (42 çift doğrulandı).</li>
+    <li>Doğrulanan çiftler <strong>40 grup (81 görüntü)</strong> oluşturdu ve her grup bütün olarak tek bir bölüme atandı. Sonuçta <strong>hiçbir yakın kopya grubu iki farklı bölüme dağılmamıştır</strong>.</li>
+  </ul>
+
+  <h3>3.2 Sınıf dengesi korundu</h3>
+  <p>Bölme, grup bütünlüğü bozulmadan sınıflara göre katmanlı yapılmıştır. Her bölümde sınıflar eşit temsil edilir (bkz. tablo). Bu nedenle doğruluk ve makro-F1 sınıf dengesizliğinden etkilenmez.</p>
+
+  <h3>3.3 Test bölümü deney boyunca kullanılmadı</h3>
+  <ul>
+    <li>Hiperparametre araması, aday seçimi ve checkpoint (en iyi epoch) seçimi yalnızca <strong>doğrulama</strong> bölümüne bakar.</li>
+    <li>Parlama giderme yöntemi etiket kullanmaz. Ekran yazısı koruma bölgeleri yalnızca <strong>eğitim</strong> bölümündeki görüntülerden belirlenmiştir. Ön işleme aşamasında test bölümünden bilgi sızması mümkün değildir.</li>
+    <li>İşlenmiş ve işlenmemiş veri kolları <strong>aynı bölme dosyasını</strong> kullanır: bir görüntü iki kolda da aynı bölümdedir. Kollar arasındaki tek fark görüntülere uygulanan ön işlemedir.</li>
+  </ul>
+
+  <h3>3.4 Bölme belgelenmiş ve tekrarlanabilir</h3>
+  <p>Her görüntünün bölümü, grubu ve pHash değeri <code>split_manifest.csv</code> dosyasında; yöntem, eşikler, tohum ve sınıf sayıları <code>split_info.json</code> dosyasında kayıtlıdır. Manifestin SHA-256 özeti de saklandığından, bölmenin değişmediği her an doğrulanabilir.</p>
+
+  <div class="box note">Yakın kopya taramasında aynı görüntünün hem <em>dyed-lifted-polyps</em> hem <em>dyed-resection-margins</em> sınıfında bulunduğu bir çift tespit edilmiştir. Bu çift orijinal veri setindeki hâliyle korunmuş ve aynı bölüme atanmıştır. Tek bir çift olduğundan sonuçlara etkisi ihmal edilebilir düzeydedir.</div>
+
+  <p class="draft">Makale için taslak: "Veri seti, yakın kopya görüntülerin farklı bölümlere düşmesini önlemek amacıyla pHash tabanlı gruplama ile %70/%15/%15 oranında katmanlı olarak bölünmüştür. Tam görüntü üzerinde aday olarak belirlenen çiftler, ekran yazılarının etkisini dışlamak için merkez bölge karşılaştırmasıyla doğrulanmış; 40 yakın kopya grubu (81 görüntü) bütün olarak tek bir bölüme atanmıştır. Test bölümü yalnızca son değerlendirmede kullanılmıştır."</p>
+</section>
+
+<!-- 4 -->
+<section id="yontem">
+  <h2><span class="no">4.</span>Parlama giderme yöntemi</h2>
+  <p>Yöntem iki aşamadan oluşur: parlamanın tespiti ve tespit edilen bölgenin çevre dokudan yararlanılarak doldurulması. Tüm adımlar deterministiktir: aynı girdiye her zaman aynı çıktıyı verir.</p>
+
+  <h3>4.1 Tespit</h3>
+  <ol>
+    <li><strong>Renk uzayı:</strong> Görüntü HSV uzayına çevrilir. Parlaklık (V) ve doygunluk (S) ayrı ayrı değerlendirilir.</li>
+    <li><strong>Eşikleme:</strong> Bir piksel şu üç koşuldan biri sağlanırsa parlama adayı sayılır: çok parlak ve renksiz (V &gt; 220, S &lt; 65); çevresine göre belirgin parlak (V &gt; 180, en düşük RGB &gt; 145 ve yerel ortalamadan 25 birim fazla); doymuş beyaz (V &gt; 238, en düşük RGB &gt; 190).</li>
+    <li><strong>Boyut filtresi:</strong> Yalnızca görüntü alanının yaklaşık <strong>%0,6'sından küçük</strong> bölgeler parlama kabul edilir (bkz. <a href="#kisitlar">Kısıtlar</a>).</li>
+    <li><strong>Koyu hale:</strong> Parlamanın çevresinde kameradan kaynaklanan koyu bir halka oluşabilir. Bu halka da onarım alanına eklenir; aksi hâlde doldurma işlemi bu koyu pikselleri kaynak alıp lekelenme üretir.</li>
+    <li><strong>Korunan alanlar:</strong> Ekran yazıları ve endoskop konum kutusu (her ekran düzeni için ayrı tanımlanmış bölgeler) ile görüntüyü çevreleyen siyah çerçeve onarıma dahil edilmez.</li>
+  </ol>
+
+  <h3>4.2 Doldurma</h3>
+  <ul>
+    <li><strong>Normalize konvolüsyon:</strong> Doldurma rengi yalnızca sağlıklı (onarım alanı dışındaki, yeterince aydınlık) piksellerden, uzaklıkla ağırlıklandırılmış ortalama olarak hesaplanır. Böylece parlama ve hale pikselleri doldurmaya kaynak olmaz.</li>
+    <li><strong>Çok ölçekli birleştirme:</strong> İnce, orta ve kaba olmak üzere üç ölçekte hesaplanan dolgular, her noktada yeterli sağlıklı komşu bulunan en ince ölçek öncelikli olacak şekilde birleştirilir.</li>
+    <li><strong>Doku korunumu ve yumuşak geçiş:</strong> Orijinal görüntünün ince dokusunun küçük bir kısmı geri eklenir ve onarılan bölge kenarlarda çevreye yumuşak bir geçişle birleştirilir.</li>
+  </ul>
+
+  <h3>4.3 Çözünürlükten bağımsızlık</h3>
+  <p>Piksel cinsinden tüm parametreler (alan eşiği, morfolojik çekirdekler, bulanıklaştırma ölçekleri) 720 × 576 referans çözünürlüğünde tanımlanmış ve her görüntüde çözünürlüğe göre orantılı olarak ölçeklenmiştir. Böylece farklı cihazlardan gelen görüntülere aynı göreli ölçüt uygulanır.</p>
+
+  <h3>4.4 Çıktı</h3>
+  <p>İşlenmiş görüntüler kayıpsız PNG biçiminde kaydedilir. Böylece işlenmiş veri kolu, ön işleme dışında ek bir sıkıştırma kaybına uğramaz. Her görüntü için ekran düzeni ve parlama oranı bir işlem kaydına yazılır.</p>
+</section>
+
+<!-- 5 -->
+<section id="gerekce">
+  <h2><span class="no">5.</span>Yöntem tercihinin gerekçeleri</h2>
+  <p>Kontrollü bir karşılaştırmada ön işleme müdahalesinin üç özelliği olmalıdır: <strong>deterministik</strong> olmalı, görüntüye <strong>dış kaynaklı bilgi eklememeli</strong> ve parlama dışındaki dokuyu <strong>korumalıdır</strong>. Yöntem seçimi bu ölçütlere göre yapılmıştır.</p>
+  <div class="scroll"><table>
+    <tr><th>Alternatif</th><th>Neden tercih edilmedi</th></tr>
+    <tr><td class="k">Derin öğrenme tabanlı doldurma<br>(GAN, difüzyon)</td><td>Başka verilerle öğrenilmiş örüntüleri görüntüye aktarır ve gerçekte bulunmayan doku yapıları üretebilir. Bu, işlenmiş kola sınıflandırmayla ilişkili olabilecek dış bilgi eklemek anlamına gelir ve karşılaştırmayı bozar. Ayrıca bu yöntemlerin eğitimi için parlamalı ve parlamasız eşleşmiş görüntüler gerekir; Kvasir'de bu yoktur.</td></tr>
+    <tr><td class="k">Video tabanlı yöntemler</td><td>Parlamanın altındaki dokuyu komşu karelerden alabilirler; ancak veri seti tekil karelerden oluşur.</td></tr>
+    <tr><td class="k">Örnek tabanlı doldurma<br>(Criminisi)</td><td>Görüntünün başka yerinden yama kopyalar. Birkaç piksellik boşluklarda yama kopyalamanın bir avantajı yoktur, yanlış yapıyı kopyalama riski taşır ve hesaplama maliyeti yüksektir.</td></tr>
+    <tr><td class="k">Telea ve Navier–Stokes</td><td>Ön denemelerde incelenmiştir. Boşluğu sınır piksellerinden doldurdukları için, parlamanın çevresindeki koyu hale sınıra dahil olduğunda onarılan bölgede kararma ve gri lekeler oluşmuştur. Kullanılan yöntem haleyi onarım alanına katarak ve yalnızca sağlıklı piksellerden renk alarak bu sorunu gidermektedir.</td></tr>
+    <tr><td class="k">Öğrenmeye dayalı parlama tespiti</td><td>Kvasir'de parlama işaretlemesi bulunmadığından eğitilemez. Kural tabanlı tespit şeffaf, açıklanabilir ve tekrarlanabilirdir.</td></tr>
+  </table></div>
+  <div class="box note">Kullanılan yaklaşım (HSV eşikleme, hale yakalama, sağlıklı piksellerden doldurma) literatürdeki endoskopik parlama giderme çalışmalarından <strong>uyarlanmıştır</strong>. Çalışmanın katkısı yeni bir onarım algoritması değil, bu müdahalenin sınıflandırmaya etkisinin kontrollü biçimde ölçülmesidir.</div>
+  <p class="draft">Makale için taslak: "Bu çalışmanın amacı en yüksek görsel kaliteyi veren onarım yöntemini geliştirmek değil, parlama giderme müdahalesinin sınıflandırma performansına etkisini kontrollü biçimde ölçmektir. Bu nedenle müdahalenin deterministik olması, görüntüye dış kaynaklı bilgi eklememesi ve parlama dışı dokuyu koruması öncelikli ölçütler olarak belirlenmiştir. Derin öğrenme tabanlı onarım yöntemleri, eğitim verilerinden öğrenilen örüntüleri görüntüye aktarabildiğinden ve gerçekte bulunmayan doku yapıları üretebildiğinden karşılaştırmaya sistematik bir yanlılık katma riski taşımaktadır. Ön denemelerde Telea ve Navier–Stokes yöntemleri, parlama çevresindeki koyu haleyi sınır bilgisi olarak kullandığından onarılan bölgelerde kararma ve lekelenmeye yol açmıştır. Bu nedenle haleyi onarım alanına dahil eden ve renk bilgisini yalnızca sağlıklı piksellerden alan, normalize konvolüsyon tabanlı bir yöntem tercih edilmiştir."</p>
+</section>
+
+<!-- 6 -->
+<section id="tasarim">
+  <h2><span class="no">6.</span>Deney tasarımı</h2>
+
+  <h3>6.1 Modeller</h3>
+  <p>Modeller, parlama gibi küçük ve yerel örtmelere karşı farklı duyarlılık göstermesi beklenen mimari ailelerinden seçilmiştir. Hepsi <code>timm</code> kütüphanesinde ImageNet ön eğitimli olarak bulunur ve 224 piksel girdi kullanır.</p>
+  <div class="scroll"><table>
+    <tr><th>Mimari ailesi</th><th>Model (timm adı)</th><th>Rolü</th></tr>
+    <tr><td class="k">Klasik CNN</td><td><code>resnet18.a1_in1k</code></td><td>Taban çizgisi. Yerel örtmelerden en çok etkilenmesi beklenen mimari.</td></tr>
+    <tr><td class="k">Modern CNN</td><td><code>convnextv2_tiny.fcmae_ft_in22k_in1k</code></td><td>Evrişimli ancak modern eğitim tarifiyle eğitilmiş. Etkinin mimariden mi eğitim tarifinden mi kaynaklandığını ayırmaya yardımcı olur.</td></tr>
+    <tr><td class="k">Görüntü transformer'ı</td><td><code>deit3_small_patch16_224.fb_in22k_ft_in1k</code></td><td>Yama tabanlı. Yerel örtmelere daha dayanıklı olması beklenen mimari.</td></tr>
+  </table></div>
+  <p>"Transformer'lar yerel örtmelere CNN'lerden daha dayanıklıdır" ifadesi çalışmada bir <strong>beklenti</strong> olarak ele alınmaktadır; deney bu beklentiyi parlama bağlamında sınar.</p>
+
+  <h3>6.2 Ortak eğitim tarifi</h3>
+  <p>Aşağıdaki ayarlar tüm modellerde ve iki veri kolunda birebir aynıdır. Koşullar arasında değişen tek şey veri kolu ve (Optuna aşamasında) aranan dört hiperparametredir.</p>
+  <div class="grid2">
+    <div><strong>Girdi</strong><span>224 × 224 px, kırpmasız yeniden boyutlandırma (bicubic), ImageNet normalizasyonu, batch 64, bf16 karma hassasiyet.</span></div>
+    <div><strong>Veri artırma</strong><span>Kullanılmaz: çevirme, döndürme, renk/parlaklık artırması, Mixup ve CutMix kapalı. Eğitim, doğrulama ve test aynı dönüşümden geçer.</span></div>
+    <div><strong>Optimizasyon</strong><span>AdamW (bias ve normalizasyon parametrelerine weight decay uygulanmaz), adım bazlı 3 epoch doğrusal ısınma + kosinüs çizelge, gradyan kırpma 1.0, tam ince ayar.</span></div>
+    <div><strong>Sabit hiperparametreler</strong><span>LR 1e-4, weight decay 0.05, label smoothing 0.1, drop-path 0, 100 epoch. Erken durdurma yok; doğrulama makro-F1'i en yüksek epoch'un ağırlıkları kullanılır.</span></div>
+    <div><strong>Tohum</strong><span>Her koşul tek eğitimdir (tohum 0). Aynı tohum iki veri kolunda aynı örnek sırasını verir.</span></div>
+    <div><strong>Ortak ayar denetimi</strong><span>Girdi, artırma ve eğitim ayarlarının SHA-256 özeti her çalışmaya yazılır; üç modelde ve iki aşamada (sabit / Optuna) aynıdır.</span></div>
+  </div>
+
+  <h3>6.3 Optuna aşaması</h3>
+  <ul>
+    <li><strong>Arama uzayı:</strong> öğrenme oranı 1e-5 – 1e-3 (logaritmik), weight decay 1e-6 – 1e-1 (logaritmik), label smoothing 0 – 0.2, drop-path 0 – 0.3. Batch boyutu, çözünürlük ve diğer tarif sabittir.</li>
+    <li><strong>Örnekleyici ve budayıcı:</strong> İlk 10 deneme <code>RandomSampler(seed=0)</code> ile üretilip kuyruğa alınır; bu 10 yapılandırma üç modelde birebir aynıdır. Sonrasında çok değişkenli TPE kullanılır. Budayıcı <code>PatientPruner(MedianPruner(n_startup_trials=5, n_warmup_steps=3), patience=2)</code>. Az sayıda denemede verimli çalışmayan Hyperband tercih edilmemiştir.</li>
+    <li><strong>Bütçe:</strong> Her model için <strong>aynı bütçe</strong>: 30 deneme (tamamlanan + budanan), deneme başına 15 epoch'luk kısaltılmış eğitim, tohum 0. Hedef: deneme boyunca ulaşılan en yüksek doğrulama makro-F1.</li>
+    <li><strong>Sonrası:</strong> En iyi 3 tamamlanmış deneme tam bütçede (100 epoch) yeniden eğitilir. Kazanan, 100 epoch'ta en yüksek doğrulama makro-F1'e ulaşan adaydır. Test setinde yalnızca kazanan, bir kez değerlendirilir. Tamamlanan ve budanan deneme sayıları raporlanır.</li>
+  </ul>
+
+  <h3>6.4 Deney koşulları</h3>
+  <p>Her model için beş koşul tanımlanmıştır. Her koşul tek eğitimle (tohum 0) çalıştırılır; aynı tohum iki veri kolunda aynı başlatmayı ve aynı örnek sırasını verdiği için kollar eşleştirilmiş olarak karşılaştırılabilir.</p>
+  <div class="scroll"><table>
+    <tr><th>Koşul</th><th>Veri</th><th>Hiperparametreler</th></tr>
+    <tr><td class="k">A</td><td>İşlenmemiş</td><td>Sabit</td></tr>
+    <tr><td class="k">B</td><td>İşlenmiş</td><td>Sabit</td></tr>
+    <tr><td class="k">C</td><td>İşlenmemiş</td><td>Optuna (işlenmemiş veride aranmış)</td></tr>
+    <tr><td class="k">D</td><td>İşlenmiş</td><td>Optuna (işlenmiş veride aranmış)</td></tr>
+    <tr><td class="k">E</td><td>İşlenmiş</td><td>Optuna (<em>işlenmemiş</em> veride aranmış, C ile aynı)</td></tr>
+  </table></div>
+  <h3>6.5 Karşılaştırmalar</h3>
+  <div class="scroll"><table>
+    <tr><th>Fark</th><th>Neyi ölçer</th></tr>
+    <tr><td class="k">B − A</td><td>Veri etkisi (sabit hiperparametrelerle)</td></tr>
+    <tr><td class="k">E − C</td><td>Veri etkisi (aynı Optuna hiperparametreleriyle)</td></tr>
+    <tr><td class="k">C − A, D − B</td><td>Hiperparametre aramasının etkisi (her veri kolunda)</td></tr>
+    <tr><td class="k">D − E</td><td>Hiperparametreleri işlenmiş veride ayrıca aramanın katkısı</td></tr>
+  </table></div>
+  <div class="box note">Koşul E'nin amacı şudur: Optuna her veri kolunda ayrı çalıştırıldığında, D ile C arasındaki fark hem veri etkisini hem de iki aramanın şans eseri farklı sonuç vermesini içerir. E koşulu hiperparametreleri sabitleyerek veri etkisini aramanın oynaklığından ayırır.</div>
+  <div class="box warn">Uygulama notu: Mevcut kodda Optuna araması tek veri kolunda çalışır (<code>arms: [original]</code>) ve study adı veri kolunu içermez. D ve E koşulları için işlenmiş kolun ayrı çıktı klasörleriyle (<code>output_root</code>, <code>results_root</code>, <code>optuna_dir</code>) çalıştırılması gerekir; aksi hâlde işlenmiş kol işlenmemiş kolun study'sini kullanır.</div>
+</section>
+
+<!-- 7 -->
+<section id="degerlendirme">
+  <h2><span class="no">7.</span>Değerlendirme ve istatistiksel analiz</h2>
+  <h3>7.1 Metrikler</h3>
+  <ul>
+    <li><strong>Birincil metrik:</strong> test bölümünde makro-F1. Sınıflar dengeli olsa da her sınıfa eşit ağırlık verdiği için tercih edilmiştir.</li>
+    <li><strong>İkincil metrikler:</strong> doğruluk, sınıf bazında F1 ve karışıklık matrisi. Sınıf bazında raporlama, etkinin belirli sınıflarda yoğunlaşıp yoğunlaşmadığını gösterir.</li>
+    <li>Her koşul tek eğitim olduğundan belirsizlik, test görüntüleri üzerinden <strong>bootstrap %95 güven aralığı</strong> ile verilir.</li>
+  </ul>
+  <h3>7.2 Kollar arası farkın anlamlılığı</h3>
+  <p>Her koşulda tek eğitim olduğundan karşılaştırma, test görüntüleri üzerinden eşleştirilmiş yöntemlerle yapılır. Her test görüntüsü iki koşulda da tahmin edildiği için bu yöntemler uygundur:</p>
+  <ul>
+    <li><strong>Eşleştirilmiş bootstrap:</strong> Test görüntüleri yeniden örneklenerek (ör. 10.000 tekrar) iki koşul arasındaki makro-F1 farkı için %95 güven aralığı hesaplanır. Aralık sıfırı içermiyorsa fark anlamlı kabul edilir.</li>
+    <li><strong>McNemar testi:</strong> Bir koşulun doğru, diğerinin yanlış sınıfladığı görüntü sayıları karşılaştırılır.</li>
+    <li>Birden fazla karşılaştırma yapıldığı için p-değerleri Holm yöntemiyle düzeltilir.</li>
+    <li>Bu analizler test örneklemesinden gelen belirsizliği ölçer; eğitimdeki rastgelelikten (başlatma, örnek sırası) gelen belirsizliği ölçmez (bkz. <a href="#kisitlar">Bölüm 8.5</a>).</li>
+  </ul>
+  <div class="box warn">Sonuç yorumunda "anlamlı fark bulunamadı" ile "fark yoktur" ifadeleri ayrılmalıdır. Güven aralığı verildiğinde, olası etkinin üst sınırı da söylenebilir: "Parlama giderme makro-F1'i en fazla X puan değiştirmektedir." Bu, fark çıkmasa bile bilgilendirici bir sonuçtur.</div>
+
+  <h3>7.3 Ek analiz (önerilir)</h3>
+  <p>İşlem kaydındaki parlama oranı kullanılarak test görüntüleri parlama miktarına göre gruplandırılabilir (ör. düşük / orta / yüksek). Etkinin yoğun parlamalı görüntülerde daha belirgin olup olmadığı incelenebilir.</p>
+</section>
+
+<!-- 8 -->
+<section id="kisitlar">
+  <h2><span class="no">8.</span>Kısıtlar</h2>
+  <h3>8.1 Yalnızca küçük ölçekli parlamalar ele alınmıştır</h3>
+  <p>Görüntü alanının yaklaşık %0,6'sından büyük parlak bölgeler işlem dışı bırakılmıştır. Bunun iki temel nedeni vardır:</p>
+  <ol>
+    <li><strong>Kaybolan bilgi geri getirilemez.</strong> Parlayan bölgelerde sensör doyuma ulaştığından alttaki doku kaydedilmemiştir. Veri seti tekil karelerden oluştuğu için, video tabanlı yöntemlerdeki gibi komşu karelerden gerçek doku bilgisi elde edilemez. Her doldurma gerçek dokunun geri kazanımı değil, bir tahmindir.</li>
+    <li><strong>Klasik doldurma yöntemleri küçük alanlarda güvenilirdir.</strong> Bu yöntemler boşluğu kenar bilgisini içeri yayarak doldurur. Doku küçük ölçekte görece düzgün olduğundan küçük boşluklarda tahmin isabetlidir; büyük boşluklarda ise doku deseni üretilemez ve bulanık bölgeler oluşur. Büyük alanları doldurabilen üretken modeller ise gerçekte bulunmayan yapılar üretebileceğinden bu çalışmada tercih edilmemiştir (bkz. <a href="#gerekce">Bölüm 5</a>).</li>
+  </ol>
+  <p>Bu nedenle bulgular, <strong>küçük ölçekli parlamaların</strong> giderilmesinin etkisini yansıtır. Geniş aşırı pozlanmış alanlar (özellikle özofajit, pilor ve z-çizgisi görüntülerinde) iki veri kolunda da aynen korunmuştur. Bu durum karşılaştırmayı taraflı kılmaz, ancak bu sınıflarda ölçülebilecek etkiyi sınırlayabilir.</p>
+
+  <h3>8.2 Parlama tespiti nitel olarak doğrulanmıştır</h3>
+  <p>Kvasir'de parlama işaretlemesi bulunmadığından tespitin doğruluğu sayısal olarak (ör. kesinlik ve duyarlılık) ölçülememiştir. Tespit ve onarım, her sınıftan örnekler üzerinde maske ve önce/sonra görselleriyle nitel olarak incelenmiştir. Eşik değerleri sistematik bir aramayla değil, bu incelemelerle belirlenmiştir.</p>
+
+  <h3>8.3 Beyaz renkli bulgular etkilenebilir</h3>
+  <p>Ülseratif kolitteki fibrin ve eksüda ya da özofajitteki beyaz erozyonlar gibi beyaz renkli patolojik bulgular parlama eşiklerini kısmen sağlayabilir ve yumuşatılabilir. İşlenmiş kolda bu sınıflarda görülebilecek performans değişimi yorumlanırken bu olasılık göz önünde bulundurulmalıdır.</p>
+
+  <h3>8.4 Girdi çözünürlüğü</h3>
+  <p>Modeller 224 piksellik girdi kullanır. Orijinal görüntüler küçültüldüğünde küçük parlamaların görünürlüğü de azalır. Bu nedenle ölçülen etkinin küçük çıkması beklenebilir.</p>
+
+  <h3>8.5 Hesaplama bütçesi ve tek bölme</h3>
+  <ul>
+    <li>Optuna araması her model için 30 deneme × 15 epoch ile sınırlıdır. Sonuçlar bu bütçe altında yorumlanmalıdır; bütçe tüm modellere eşit uygulanmıştır. Kısa denemelerin sıralaması 100 epoch'luk eğitimde değişebilir; bu nedenle en iyi 3 aday tam bütçede yeniden eğitilir.</li>
+    <li>Arama, aday seçimi ve en iyi epoch seçimi aynı doğrulama bölümüne bakar; doğrulama skorları bu yüzden iyimserdir. Tarafsız tahmin yalnızca test skorudur.</li>
+    <li>Değerlendirme tek bir sabit bölme üzerinde ve her koşulda tek eğitimle (tohum 0) yapılmıştır. Belirsizlik test görüntüleri üzerinden bootstrap ile raporlanır; eğitim rastgeleliğinden kaynaklanan varyans ölçülmemiştir. Küçük farklar bu nedenle temkinli yorumlanmalıdır.</li>
+    <li>Görüntü çözünürlüğü sınıflarla ilişkilidir (1280 × 1024 görüntülerin büyük çoğunluğu özofajit, pilor ve z-çizgisi sınıflarındadır). Yöntem parametreleri çözünürlüğe göre ölçeklenmiş olsa da sonuçların sınıf bazında da raporlanması önerilir.</li>
+  </ul>
+
+  <p class="draft">Makale için taslak: "Çalışmada yalnızca küçük ölçekli parlamaların giderilmesi hedeflenmiş, görüntü alanının yaklaşık %0,6'sından büyük parlak bölgeler işlem dışı bırakılmıştır. Parlayan bölgelerde sensör doyuma ulaştığından alttaki doku bilgisi kaydedilmemiştir ve veri seti tekil karelerden oluştuğu için bu bilginin komşu karelerden elde edilmesi mümkün değildir. Kullanılan klasik onarım yöntemleri küçük alanlarda güvenilir sonuç verirken büyük alanlarda doku desenini üretememektedir; büyük alanları doldurabilen üretken modeller ise gerçekte bulunmayan yapılar üretebileceğinden tercih edilmemiştir. Dolayısıyla bulgular küçük ölçekli parlamaların sınıflandırma performansına etkisini yansıtmaktadır. Ayrıca veri setinde parlama işaretlemesi bulunmadığından tespit doğruluğu nitel olarak değerlendirilmiş; beyaz renkli patolojik bulguların kısmen yumuşatılmış olabileceği göz önünde bulundurulmuştur."</p>
+</section>
+
+<!-- 9 -->
+<section id="tekrar">
+  <h2><span class="no">9.</span>Tekrarlanabilirlik</h2>
+  <ul>
+    <li><strong>Bölme:</strong> <code>split_manifest.csv</code> ve <code>split_info.json</code> (tohum, eşikler, SHA-256 özeti).</li>
+    <li><strong>Ön işleme:</strong> <code>parlama_giderme.py</code>. Tek komutla tüm veri setini işler, klasör yapısını korur ve her girdinin işlenmiş karşılığının oluştuğunu doğrular. Ekran yazısı koruma bölgelerinin nasıl belirlendiği <code>yazi_bolgesi_haritasi.py</code> ile yeniden üretilebilir.</li>
+    <li><strong>İşlem kaydı:</strong> <code>islem_kaydi.csv</code> dosyası her görüntü için ekran düzenini ve parlama oranını içerir.</li>
+    <li><strong>Eğitim:</strong> Sabit tohum (0), deterministik cuDNN ayarları, aynı dataloader ve aynı bölme. Bütün ayarlar her model klasöründeki tek <code>config.yaml</code> dosyasındadır; ortak ayarların SHA-256 özeti (<code>common_config_hash</code>) her çalışmaya ve sonuç dosyasına yazılır.</li>
+    <li><strong>Optuna:</strong> Study SQLite dosyasında saklanır; arama ayarlarının özeti (<code>search_settings_hash</code>) study'ye yazılır. Deneme tablosu (<code>results/optuna/trials.csv</code>) ve son eğitim seçimi (<code>final_selection.json</code>) ekte verilmelidir.</li>
+    <li><strong>Ortam:</strong> Python, PyTorch, timm, Optuna ve OpenCV sürümleri raporlanmalıdır.</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section id="makale">
+  <h2><span class="no">10.</span>Makaleye eklenebilecek diğer kısımlar</h2>
+
+  <h3>10.1 Önerilen bölüm yapısı</h3>
+  <ol>
+    <li><strong>Özet:</strong> problem, yöntem, veri, temel bulgu ve sonuç; en fazla 250 kelime.</li>
+    <li><strong>Giriş:</strong> parlamanın klinik kaynağı, yapay zekâ modelleri için olası etkisi ve araştırma soruları.</li>
+    <li><strong>İlgili çalışmalar:</strong> (a) klasik onarım yöntemleri (Telea, Navier–Stokes, Criminisi, normalize konvolüsyon); (b) endoskopik parlama tespiti ve giderme çalışmaları; (c) Kvasir üzerinde sınıflandırma; (d) CNN ve transformer'ların örtmelere dayanıklılığı.</li>
+    <li><strong>Materyal ve yöntem:</strong> veri seti, bölme, parlama giderme, modeller, eğitim, Optuna, değerlendirme (Bölüm 2–7).</li>
+    <li><strong>Bulgular:</strong> aşağıdaki tablo ve şekiller.</li>
+    <li><strong>Tartışma:</strong> bulguların yorumu, mimariler arası farklar, kısıtlar (Bölüm 8).</li>
+    <li><strong>Sonuç ve gelecek çalışmalar.</strong></li>
+  </ol>
+
+  <h3>10.2 Bulgular için tablo ve şekil önerileri</h3>
+  <ul>
+    <li><strong>Tablo 1:</strong> Model × koşul (A–E) için test makro-F1 ve doğruluk (%95 bootstrap güven aralığıyla).</li>
+    <li><strong>Tablo 2:</strong> Karşılaştırmalar (B−A, E−C, C−A, D−B, D−E) için makro-F1 farkı, %95 güven aralığı ve düzeltilmiş p-değeri.</li>
+    <li><strong>Tablo 3:</strong> Sınıf bazında F1 farkları (işlenmiş − işlenmemiş).</li>
+    <li><strong>Tablo 4:</strong> Optuna sonuçları: her model ve veri kolu için seçilen hiperparametreler, tamamlanan ve budanan deneme sayısı, en iyi 3 adayın 15 epoch'luk arama değeri ile 100 epoch'luk doğrulama değeri.</li>
+    <li><strong>Şekil 1:</strong> Yöntem akış şeması (tespit → hale → koruma → doldurma).</li>
+    <li><strong>Şekil 2:</strong> Her sınıftan örnek önce / maske / sonra görselleri. Ön işleme klasöründeki <code>ornek_ciktilar</code> bu amaçla hazırdır.</li>
+    <li><strong>Şekil 3:</strong> Telea, Navier–Stokes ve kullanılan yöntemin aynı görüntü üzerinde yakın plan karşılaştırması (nitel).</li>
+    <li><strong>Şekil 4:</strong> Seçilen bir model için işlenmemiş ve işlenmiş koldaki karışıklık matrisleri.</li>
+  </ul>
+
+  <h3>10.3 Tartışmada ele alınabilecek konular</h3>
+  <ul>
+    <li>Etkinin mimariye göre değişip değişmediği: CNN'lerin transformer'a göre parlamadan daha çok etkilenip etkilenmediği.</li>
+    <li>Etkinin sınıflara göre dağılımı: polip ve kolit gibi doku yüzeyi ağırlıklı sınıflar ile anatomik işaret sınıflarının karşılaştırılması.</li>
+    <li>Hiperparametre aramasının, veri etkisine göre ne kadar büyük bir fark yarattığı.</li>
+    <li>Fark bulunamazsa: modern ön eğitimli modellerin küçük parlamalara zaten dayanıklı olabileceği ve 224 piksele küçültmenin etkisi.</li>
+  </ul>
+
+  <h3>10.4 Gelecek çalışmalar</h3>
+  <ul>
+    <li>Bir görüntü alt kümesinde parlamaların elle işaretlenmesi ve tespit doğruluğunun sayısal olarak ölçülmesi.</li>
+    <li>Video tabanlı veri setlerinde, komşu kare bilgisini kullanan yöntemlerle büyük parlamaların ele alınması.</li>
+    <li>Parlamayı gidermek yerine, modeli parlamaya dayanıklı hâle getiren eğitim stratejilerinin (ör. yapay parlama ekleyen artırma) karşılaştırılması.</li>
+    <li>Segmentasyon gibi parlamaya daha duyarlı olabilecek görevlerde etkinin incelenmesi.</li>
+  </ul>
+
+  <h3>10.5 Etik ve veri kullanımı</h3>
+  <p>Kvasir v2 kamuya açık ve anonimleştirilmiş bir veri setidir; çalışmada hasta verisi toplanmamıştır. Veri setinin kullanım koşullarına uygun atıf yapılmalıdır.</p>
+</section>
+
+<!-- 11 -->
+<section id="sorular">
+  <h2><span class="no">11.</span>Sunumda gelebilecek sorular</h2>
+  <dl class="qa">
+    <dt>Neden derin öğrenme ile parlama gidermediniz?</dt>
+    <dd>Amacımız müdahalenin etkisini ölçmekti. Derin öğrenme tabanlı doldurma görüntüye dışarıdan öğrenilmiş bilgi ekler ve gerçekte olmayan doku üretebilir; bu, iki veri kolu arasındaki farkın kaynağını belirsizleştirirdi. Ayrıca eğitim için gereken eşleşmiş parlamalı/parlamasız veri mevcut değil.</dd>
+
+    <dt>Büyük parlamalar neden giderilmiyor?</dt>
+    <dd>Parlayan bölgenin altındaki bilgi kaydedilmemiştir ve tek karede bu bilgiyi geri getirecek bir kaynak yoktur. Büyük bir alanı doldurmak, dokuyu tahmin etmek hatta uydurmak anlamına gelir. Kapsamı bilinçli olarak, tahminin güvenilir olduğu küçük parlamalarla sınırladık ve bunu kısıtlarda belirttik.</dd>
+
+    <dt>Parlama tespitinin doğru çalıştığını nereden biliyorsunuz?</dt>
+    <dd>Veri setinde parlama işaretlemesi olmadığı için sayısal doğrulama yapılamadı. Her sınıftan örneklerde maske ve önce/sonra görsellerini inceledik; bunlar sunumda ve ekte mevcut. Sayısal doğrulamayı gelecek çalışma olarak belirttik.</dd>
+
+    <dt>Hiç fark çıkmazsa bu çalışma ne anlama gelir?</dt>
+    <dd>Bu da bir bulgudur. Güven aralığı sayesinde etkinin en fazla ne kadar olabileceğini söyleyebiliriz. Modern ön eğitimli modellerin küçük parlamalara zaten dayanıklı olduğu ve bu ön işlemenin gerekli olmayabileceği sonucu, uygulayıcılar için değerlidir.</dd>
+
+    <dt>Veri sızıntısı olmadığından emin misiniz?</dt>
+    <dd>Yakın kopyalar pHash ile gruplanıp aynı bölüme atandı. Hiçbir grup iki bölüme dağılmıyor. Ön işleme etiket kullanmıyor ve ayarları yalnızca eğitim görüntülerinden belirlendi. Test bölümü yalnızca son değerlendirmede kullanılıyor.</dd>
+
+    <dt>Neden çapraz doğrulama yerine sabit bölme kullandınız?</dt>
+    <dd>Üç model, iki veri kolu ve Optuna araması ile hesaplama bütçesi sınırlıydı; çapraz doğrulama bu maliyeti katlar. Belirsizliği test görüntüleri üzerinden bootstrap güven aralığı ile raporluyoruz. Sabit bölmenin bir avantajı da test bölümünün deney boyunca hiç kullanılmamasıdır.</dd>
+
+    <dt>30 Optuna denemesi yeterli mi?</dt>
+    <dd>Daha fazla deneme daha iyi sonuç verebilir. Ancak araştırma sorumuz, kısıtlı bir bütçe altında aramanın ne kazandırdığıdır ve bütçe tüm modellere eşit uygulanmıştır. İlk 10 deneme üç modelde aynı yapılandırmalardır; kısa denemelerin yanıltma riskine karşı en iyi 3 aday tam bütçede yeniden eğitilir. Ayrıca E koşulu, veri etkisini aramanın oynaklığından ayırmaktadır.</dd>
+
+    <dt>Neden veri artırma kullanmadınız?</dt>
+    <dd>Renk ve parlaklık artırmaları parlak bölgelerin görünümünü değiştirerek incelediğimiz etkiyi bulanıklaştırırdı. <span class="todo">Geometrik artırmanın (çevirme, döndürme) da kaldırılma gerekçenizi buraya ekleyin.</span></dd>
+
+    <dt>Neden tek tohum kullandınız?</dt>
+    <dd><span class="todo">Gerekçenizi buraya ekleyin (ör. hesaplama bütçesi).</span> Tek eğitim, eğitim rastgeleliğinden gelen varyansın ölçülemediği anlamına gelir; bu kısıtlarda belirtildi. Belirsizlik test görüntüleri üzerinden bootstrap güven aralığıyla raporlanıyor.</dd>
+
+    <dt>Neden 100 epoch ve erken durdurma yok?</dt>
+    <dd>Her model aynı tam bütçeyle eğitilir; doğrulama makro-F1'i en yüksek epoch'un ağırlıkları kullanıldığı için uzun eğitim aşırı öğrenmiş bir son modele yol açmaz. <span class="todo">Ek gerekçeniz varsa buraya ekleyin.</span></dd>
+
+    <dt>Görüntülerin çözünürlükleri farklı; bu sonuçları etkilemez mi?</dt>
+    <dd>Yöntem parametreleri çözünürlüğe göre ölçeklendi, böylece her görüntüye aynı göreli ölçüt uygulanıyor. Ayrıca iki veri kolunda görüntüler aynıdır; çözünürlük farkı karşılaştırmayı taraflı kılmaz. Yine de sonuçları sınıf bazında da raporluyoruz.</dd>
+
+    <dt>Başlangıçta dört model planlanmıştı; neden üçe indi?</dt>
+    <dd><span class="todo">Gerekçenizi buraya ekleyin (ör. hesaplama bütçesi ya da tasarım tercihi).</span></dd>
+  </dl>
+</section>
+
+<!-- 12 -->
+<section id="kaynaklar">
+  <h2><span class="no">12.</span>Temel kaynaklar</h2>
+  <p>Makalede kullanmadan önce künyeleri (sayfa, cilt, DOI) orijinal kaynaktan doğrulayın.</p>
+  <ul class="refs">
+    <li>Pogorelov, K. ve ark. (2017). KVASIR: A multi-class image dataset for computer aided gastrointestinal disease detection. <em>ACM Multimedia Systems Conference (MMSys)</em>.</li>
+    <li>Telea, A. (2004). An image inpainting technique based on the fast marching method. <em>Journal of Graphics Tools</em>.</li>
+    <li>Bertalmio, M., Bertozzi, A. L., Sapiro, G. (2001). Navier–Stokes, fluid dynamics, and image and video inpainting. <em>CVPR</em>.</li>
+    <li>Criminisi, A., Pérez, P., Toyama, K. (2004). Region filling and object removal by exemplar-based image inpainting. <em>IEEE Transactions on Image Processing</em>.</li>
+    <li>Knutsson, H., Westin, C.-F. (1993). Normalized and differential convolution. <em>CVPR</em>.</li>
+    <li>He, K. ve ark. (2016). Deep residual learning for image recognition. <em>CVPR</em>.</li>
+    <li>Wightman, R., Touvron, H., Jégou, H. (2021). ResNet strikes back: An improved training procedure in timm. <em>arXiv</em>.</li>
+    <li>Woo, S. ve ark. (2023). ConvNeXt V2: Co-designing and scaling ConvNets with masked autoencoders. <em>CVPR</em>.</li>
+    <li>Touvron, H., Cord, M., Jégou, H. (2022). DeiT III: Revenge of the ViT. <em>ECCV</em>.</li>
+    <li>Naseer, M. ve ark. (2021). Intriguing properties of vision transformers. <em>NeurIPS</em>.</li>
+    <li>Akiba, T. ve ark. (2019). Optuna: A next-generation hyperparameter optimization framework. <em>KDD</em>.</li>
+  </ul>
+  <p>Endoskopik parlama tespiti ve giderme üzerine yapılmış çalışmalar (İlgili Çalışmalar bölümü için) ayrıca taranmalıdır.</p>
+</section>
+
+<footer>Parlama giderme deneyi · makale hazırlık raporu</footer>
+</main>
+</body>
+</html>

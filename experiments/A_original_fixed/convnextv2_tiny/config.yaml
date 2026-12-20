@@ -1,0 +1,70 @@
+model:
+  key: convnextv2_tiny
+  timm_id: convnextv2_tiny.fcmae_ft_in22k_in1k
+  pretrained: true
+  create_kwargs: {}
+data:
+  train_path: /content/data/kvasir_split/train
+  val_path: /content/data/kvasir_split/val
+  test_path: /content/data/kvasir_split/test
+  processed:
+    train_path: <TRAIN_PATH_PROCESSED>
+    val_path: <VAL_PATH_PROCESSED>
+    test_path: <TEST_PATH_PROCESSED>
+  arms:
+  - original
+  fold_id: 0
+  layout: class_folders
+  num_workers: 2
+  leak_check:
+    enabled: true
+    phash_max_distance: 4
+input:
+  size: 224
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  resize_mode: squash
+augment:
+  hflip: false
+  vflip: false
+  rotation_deg: 0
+  color: false
+  mixup: 0.0
+  cutmix: 0.0
+train:
+  batch_size: 64
+  epochs: 100
+  optimizer: adamw
+  lr: 0.0001
+  weight_decay: 0.05
+  wd_exclude_bias_norm: true
+  scheduler: cosine
+  warmup_epochs: 3
+  label_smoothing: 0.1
+  drop_path_rate: 0.0
+  grad_clip_norm: 1.0
+  amp_dtype: fp16
+  finetune: full
+  early_stopping:
+    metric: val_macro_f1
+    patience: 0
+  seeds:
+  - 0
+smoke:
+  epochs: 2
+  max_train_batches: 5
+  max_val_batches: 2
+runtime:
+  device: cuda
+  deterministic: true
+output:
+  output_root: outputs
+  results_root: results
+  save_best: true
+  save_last: false

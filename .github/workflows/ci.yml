@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Compile sources and reproduce analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install analysis dependencies
+        # numpy/scipy are pinned so the seeded bootstrap reproduces the committed tables exactly.
+        run: pip install numpy==2.4.3 scipy==1.17.1 matplotlib
+
+      - name: Byte-compile all Python sources
+        run: python -m compileall -q models preprocessing data analysis
+
+      - name: Reproduce statistical analysis
+        # Also asserts that recomputed macro-F1/accuracy match every run's metrics.json.
+        run: python analysis/istatistiksel_analiz.py
+
+      - name: Committed analysis tables are up to date
+        run: git diff --exit-code -- analysis/sonuclar
