@@ -1,0 +1,194 @@
+{
+  "status": "completed",
+  "step": "final",
+  "model_key": "deit3_small",
+  "timm_id": "deit3_small_patch16_224.fb_in22k_ft_in1k",
+  "arm": "original",
+  "seed": 0,
+  "fold_id": 0,
+  "num_classes": 8,
+  "train_samples": 5599,
+  "val_samples": 1201,
+  "steps_per_epoch": 88,
+  "hyperparameters": {
+    "batch_size": 64,
+    "epochs": 100,
+    "optimizer": "adamw",
+    "lr": 1.4632521774330886e-05,
+    "weight_decay": 0.03645848248238139,
+    "wd_exclude_bias_norm": true,
+    "scheduler": "cosine",
+    "warmup_epochs": 3,
+    "label_smoothing": 0.12708743531198988,
+    "drop_path_rate": 0.1073374496072576,
+    "grad_clip_norm": 1.0,
+    "amp_dtype": "bf16",
+    "finetune": "full",
+    "early_stopping": {
+      "metric": "val_macro_f1",
+      "patience": 0
+    },
+    "seeds": [
+      0
+    ],
+    "input": {
+      "size": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "resize_mode": "squash"
+    },
+    "augment": {
+      "hflip": false,
+      "vflip": false,
+      "rotation_deg": 0.0,
+      "color": null,
+      "mixup": 0.0,
+      "cutmix": 0.0
+    }
+  },
+  "train_overrides": {
+    "lr": 1.4632521774330886e-05,
+    "weight_decay": 0.03645848248238139,
+    "label_smoothing": 0.12708743531198988,
+    "drop_path_rate": 0.1073374496072576
+  },
+  "param_groups": {
+    "weight_decay": 21531648,
+    "no_weight_decay": 145928
+  },
+  "epochs_requested": 100,
+  "epochs_run": 100,
+  "early_stopped": false,
+  "best_epoch": 32,
+  "val_macro_f1": 0.9399795141222435,
+  "val_accuracy_at_best": 0.9400499583680266,
+  "val_loss_at_best": 0.323364444058404,
+  "per_class_f1_at_best": [
+    0.9641693811074918,
+    0.9659863945578231,
+    0.8571428571428571,
+    0.9696969696969697,
+    0.9868421052631579,
+    0.8590604026845637,
+    0.9504950495049505,
+    0.9664429530201343
+  ],
+  "confusion_matrix_at_best": [
+    [
+      148,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      8,
+      142,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      129,
+      0,
+      1,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      144,
+      0,
+      0,
+      4,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      150,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      22,
+      0,
+      0,
+      128,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      144,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      4,
+      144
+    ]
+  ],
+  "last_epoch_val_macro_f1": 0.933291000132938,
+  "restore_check": {
+    "checked": true,
+    "checkpoint_epoch": 32,
+    "val_macro_f1_at_save": 0.9399795141222435,
+    "val_macro_f1_restored": 0.9399795141222435,
+    "val_loss_at_save": 0.323364444058404,
+    "val_loss_restored": 0.323364444058404,
+    "match": true
+  },
+  "flags": [],
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "run_dir": "/content/drive/MyDrive/Kvasir_Proje/DeiT III Small Optuna/outputs/fold0/original/final/rank1_trial021",
+  "checkpoints_saved": {
+    "best": true,
+    "last": false
+  },
+  "files": {
+    "train_log": "/content/drive/MyDrive/Kvasir_Proje/DeiT III Small Optuna/outputs/fold0/original/final/rank1_trial021/train_log.csv",
+    "best": "/content/drive/MyDrive/Kvasir_Proje/DeiT III Small Optuna/outputs/fold0/original/final/rank1_trial021/best.pt",
+    "last": null
+  },
+  "device": "cuda",
+  "amp_dtype": "torch.bfloat16",
+  "cuda_max_memory_allocated_gb": 2.88,
+  "total_seconds": 2425.8,
+  "finished_at": "2026-12-12T09:37:05+00:00"
+}
