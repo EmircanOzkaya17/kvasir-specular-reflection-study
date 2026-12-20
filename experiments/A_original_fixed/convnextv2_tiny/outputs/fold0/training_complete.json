@@ -1,0 +1,45 @@
+{
+  "fold_id": 0,
+  "model_key": "convnextv2_tiny",
+  "timm_id": "convnextv2_tiny.fcmae_ft_in22k_in1k",
+  "common_config_hash": "ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece",
+  "runs_planned": 1,
+  "runs_completed": 1,
+  "runs_skipped_existing": 0,
+  "per_arm": {
+    "original": {
+      "n": 1,
+      "seeds": [
+        0
+      ],
+      "val_macro_f1_per_seed": [
+        0.952410376118804
+      ],
+      "mean_val_macro_f1": 0.952410376118804,
+      "std_val_macro_f1": 0.0,
+      "mean_val_accuracy": 0.9525395503746877,
+      "best_epochs": [
+        53
+      ]
+    }
+  },
+  "early_stopped_runs": [],
+  "flagged_runs": {},
+  "cuda_max_memory_allocated_gb_max": 7.599,
+  "runs": [
+    {
+      "arm": "original",
+      "seed": 0,
+      "best_epoch": 53,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "val_macro_f1": 0.952410376118804,
+      "val_accuracy_at_best": 0.9525395503746877,
+      "val_loss_at_best": 0.2659338220618944,
+      "cuda_max_memory_allocated_gb": 7.599,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/outputs/fold0/original/seed0",
+      "total_seconds": 14910.7
+    }
+  ],
+  "finished_at": "2026-12-02T02:19:23+00:00"
+}

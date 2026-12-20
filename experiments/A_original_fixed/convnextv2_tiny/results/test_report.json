@@ -1,0 +1,18 @@
+{
+  "evaluated_now": 1,
+  "runs_csv_rows": 1,
+  "planned": 1,
+  "missing_runs": [],
+  "common_config_hash": "ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece",
+  "no_optuna_file": "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/convnextv2_tiny_no_optuna.json",
+  "figures": [
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/01_test_metrikleri_tohum.png",
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/02_karisiklik_matrisi.png",
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/03_sinif_basina_metrikler.png",
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/04_roc_egrileri.png",
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/05_pr_egrileri.png",
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/06_kalibrasyon.png",
+    "/content/drive/MyDrive/Kvasir_Proje/ConvNeXt/results/figures/original/07_egitim_egrileri.png"
+  ],
+  "finished_at": "2026-12-02T02:20:08+00:00"
+}

@@ -1,0 +1,190 @@
+{
+  "run_id": "deit3_small_fold0_original_seed0",
+  "model_key": "deit3_small",
+  "timm_id": "deit3_small_patch16_224.fb_in22k_ft_in1k",
+  "arm": "original",
+  "seed": 0,
+  "fold_id": 0,
+  "checkpoint_path": "/content/drive/MyDrive/Kvasir_Proje/DeiT III Small/outputs/fold0/original/seed0/best.pt",
+  "checkpoint_epoch": 14,
+  "best_epoch": 14,
+  "val_macro_f1": 0.9399787143110921,
+  "test_split_dir": "/content/data/kvasir_split/test",
+  "amp_dtype": "torch.float16",
+  "common_config_hash": "ff3679a3a8db15407b0952c7b1061681a143f4a12419730506b464ab65d6fece",
+  "evaluated_at": "2026-12-01T10:50:57+00:00",
+  "macro_f1": 0.9307836963800509,
+  "accuracy": 0.9308333333333333,
+  "balanced_accuracy": 0.9308333333333333,
+  "mcc": 0.9211680765090398,
+  "n": 1200,
+  "confusion_matrix": [
+    [
+      147,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      15,
+      135,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      127,
+      0,
+      0,
+      23,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      149,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      148,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      16,
+      0,
+      0,
+      134,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      3,
+      0,
+      143,
+      2
+    ],
+    [
+      1,
+      2,
+      3,
+      3,
+      1,
+      0,
+      6,
+      134
+    ]
+  ],
+  "macro_auc_ovr": 0.9942349206349207,
+  "macro_average_precision": 0.9685232583417676,
+  "log_loss": 0.29542139156806313,
+  "brier": 0.11693343632890162,
+  "ece": 0.055606086229284604,
+  "per_class": [
+    {
+      "class": "dyed-lifted-polyps",
+      "idx": 0,
+      "precision": 0.901840490797546,
+      "recall": 0.98,
+      "f1": 0.939297124600639,
+      "support": 150,
+      "auc": 0.9959174603174603,
+      "average_precision": 0.9765248366586776
+    },
+    {
+      "class": "dyed-resection-margins",
+      "idx": 1,
+      "precision": 0.9712230215827338,
+      "recall": 0.9,
+      "f1": 0.9342560553633218,
+      "support": 150,
+      "auc": 0.9947746031746032,
+      "average_precision": 0.9793799259388785
+    },
+    {
+      "class": "esophagitis",
+      "idx": 2,
+      "precision": 0.8698630136986302,
+      "recall": 0.8466666666666667,
+      "f1": 0.8581081081081081,
+      "support": 150,
+      "auc": 0.9880825396825397,
+      "average_precision": 0.9336701439968689
+    },
+    {
+      "class": "normal-cecum",
+      "idx": 3,
+      "precision": 0.9675324675324676,
+      "recall": 0.9933333333333333,
+      "f1": 0.9802631578947368,
+      "support": 150,
+      "auc": 0.9990476190476191,
+      "average_precision": 0.9829063279453263
+    },
+    {
+      "class": "normal-pylorus",
+      "idx": 4,
+      "precision": 0.9736842105263158,
+      "recall": 0.9866666666666667,
+      "f1": 0.9801324503311258,
+      "support": 150,
+      "auc": 0.9993904761904762,
+      "average_precision": 0.9948133313304544
+    },
+    {
+      "class": "normal-z-line",
+      "idx": 5,
+      "precision": 0.8481012658227848,
+      "recall": 0.8933333333333333,
+      "f1": 0.8701298701298701,
+      "support": 150,
+      "auc": 0.9875555555555555,
+      "average_precision": 0.9184699610560263
+    },
+    {
+      "class": "polyps",
+      "idx": 6,
+      "precision": 0.9407894736842105,
+      "recall": 0.9533333333333334,
+      "f1": 0.9470198675496688,
+      "support": 150,
+      "auc": 0.9963492063492063,
+      "average_precision": 0.9733666621487186
+    },
+    {
+      "class": "ulcerative-colitis",
+      "idx": 7,
+      "precision": 0.9852941176470589,
+      "recall": 0.8933333333333333,
+      "f1": 0.9370629370629371,
+      "support": 150,
+      "auc": 0.9927619047619048,
+      "average_precision": 0.9890548776591901
+    }
+  ]
+}
