@@ -1,0 +1,87 @@
+# =============================================================================
+# ResNet-18 (resnet18.a1_in1k) - Kvasir v2 · Aşama 2 (Optuna ile hiperparametre araması)
+# -----------------------------------------------------------------------------
+# Bütün ayarlar bu dosyadadır; kodda sabit değer yoktur. model bloğu dışındaki bütün
+# bloklar üç model klasöründe (Resnet-18 Optuna, ConvNeXt Optuna, DeiT III Small Optuna)
+# aynı şema ve aynı değerlerle tutulur; yalnızca model bloğu klasöre özgüdür.
+# train bloğundaki lr, weight_decay, label_smoothing ve drop_path_rate referans değerlerdir:
+# aramada ve son eğitimde yerlerine optuna.search_space'ten bulunan değerler geçer.
+#   [DOKÜMAN]  : proje dokümanından gelen değer
+#   [VARSAYIM] : dokümanda yok, ayarlanabilir (README.md -> "Varsayımlar")
+# Yol yazımı: eğik çizgi kullanın ("D:/Kvasir/split0/original/train"). Boşluk veya
+# Türkçe karakter içeren yolları tırnak içine alın. Göreli yollar bu klasöre göre çözülür.
+# =============================================================================
+
+model:                              # bu klasöre özgü tek blok
+  key: resnet18
+  timm_id: resnet18.a1_in1k
+  pretrained: true
+  create_kwargs: {}
+
+data:
+  train_path: <TRAIN_PATH>          # original kol
+  val_path: <VAL_PATH>
+  test_path: <TEST_PATH>
+  processed: {train_path: <TRAIN_PATH_PROCESSED>, val_path: <VAL_PATH_PROCESSED>, test_path: <TEST_PATH_PROCESSED>}
+  arms: [original]
+  fold_id: 0                        # hazır bölmenin etiketi
+  layout: class_folders             # [VARSAYIM] <yol>/<sınıf_adı>/<görüntü>
+  num_workers: 8
+  leak_check: {enabled: true, phash_max_distance: 4}   # eşik [VARSAYIM]
+
+input:
+  size: 224                         # [DOKÜMAN]
+  mean: [0.485, 0.456, 0.406]       # [DOKÜMAN] ImageNet
+  std: [0.229, 0.224, 0.225]
+  resize_mode: squash               # [VARSAYIM] kırpmasız 224x224, bicubic (seçenekler: squash | center_crop | pad)
+
+augment:                            # kullanıcı kararı: artırma kapalı (dokümanda hafif geometrik artırma vardı)
+  hflip: false
+  vflip: false
+  rotation_deg: 0
+  color: false                      # false | {brightness: 0.1, contrast: 0.1, saturation: 0.1, hue: 0.0}
+  mixup: 0.0
+  cutmix: 0.0
+
+train:
+  batch_size: 64                    # [DOKÜMAN]
+  epochs: 100                       # dokümanda 30; kullanıcı kararı: 100 (erken durdurma kapalı)
+  optimizer: adamw                  # [DOKÜMAN]
+  lr: 1.0e-4                        # [DOKÜMAN]
+  weight_decay: 0.05                # [DOKÜMAN]
+  wd_exclude_bias_norm: true        # [VARSAYIM]
+  scheduler: cosine                 # [DOKÜMAN]
+  warmup_epochs: 3                  # [DOKÜMAN]
+  label_smoothing: 0.1              # [DOKÜMAN]
+  drop_path_rate: 0.0               # [VARSAYIM]
+  grad_clip_norm: 1.0               # [DOKÜMAN]
+  amp_dtype: bf16                   # [DOKÜMAN]
+  finetune: full                    # bütün katmanlar eğitilir
+  early_stopping: {metric: val_macro_f1, patience: 0}   # 0 = kapalı; best.pt yine en iyi doğrulama macro-F1
+  seeds: [0]                        # kullanıcı kararı: model başına tek eğitim (tohum 0)
+
+optuna:                             # aşama 2 — üç model klasöründe birebir aynı (yorumlar dahil)
+  objective: val_macro_f1_best      # deneme içindeki en iyi epoch'un doğrulama macro-F1'i
+  direction: maximize
+  n_trials: 30                      # COMPLETE + PRUNED sayılır; FAIL sayılmaz, yeniden denenir
+  trial_epochs: 15                  # deneme başına epoch; kosinüs 15 epoch'a göre, ısınma train.warmup_epochs
+  trial_seed: 0                     # her denemede aynı tohum (aynı baş katman başlatması ve veri sırası)
+  sampler: {name: tpe, seed: 0, multivariate: true, n_startup_trials: 10}
+  pruner: {name: patient_median, n_startup_trials: 5, n_warmup_steps: 3, patience: 2}
+  search_space:                     # suggest sırası kodda sabit: lr, weight_decay, label_smoothing, drop_path_rate
+    lr:              {low: 1.0e-5, high: 1.0e-3, log: true}
+    weight_decay:    {low: 1.0e-6, high: 1.0e-1, log: true}
+    label_smoothing: {low: 0.0,    high: 0.2,    log: false}
+    drop_path_rate:  {low: 0.0,    high: 0.3,    log: false}
+  final_top_k: 3                    # en iyi 3 COMPLETE deneme train.epochs (100) ile yeniden eğitilir
+
+smoke: {epochs: 2, max_train_batches: 5, max_val_batches: 2, n_trials: 3}   # Optuna smoke testi
+runtime: {device: cuda, deterministic: true}
+output:
+  output_root: outputs
+  results_root: results
+  save_best: true
+  save_last: true
+  optuna_dir: outputs/optuna        # study depolaması ve deneme çıktıları (kalıcı konum)
+  optuna_work_dir: null             # null: çalışma dosyası doğrudan optuna_dir'de; Colab'da /content altında bir yol
+                                    # verilir ve her denemeden sonra optuna_dir'e yedeklenir
