@@ -1,0 +1,36 @@
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- İşletim sistemi / editör ------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Veri seti görüntüleri (Kvasir v2 repoya konmaz; bkz. data/README.md) -------
+data/kvasir-dataset-v2/
+data/kvasir_split/
+data/islenmis_split/
+*.zip
+
+# --- Model ağırlıkları (GitHub 100 MB dosya sınırı; bkz. README "Eğitilmiş ağırlıklar")
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+weights/
+
+# --- models/ altında yeni koşturmaların ürettiği çıktılar ----------------------
+# (experiments/ altındaki outputs/ ve results/ klasörleri BİLEREK repoda tutulur)
+models/**/outputs/
+models/**/results/
+models/**/*_optuna.json
+models/**/calisma_logu.txt
+
+# --- Ön işleme yan çıktıları --------------------------------------------------
+hatalar.txt

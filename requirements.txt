@@ -1,0 +1,32 @@
+# Tüm proje için birleşik bağımlılık listesi (eğitim + Optuna + parlama giderme + istatistiksel analiz).
+# Model klasörlerindeki requirements.txt dosyaları aynı sürümleri sabitler.
+#
+# Kurulum sırası:
+#   1) PyTorch'u CUDA sürümünüze uygun dizinden kurun (yerel doğrulama: 2.5.1 + cu121):
+#      pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+#   2) pip install -r requirements.txt
+#
+# Not: Raporlanan eğitimler Google Colab'da (NVIDIA L4, Python 3.13, torch 2.14.1+cu130,
+# timm 1.0.31, optuna 4.9.0) çalıştırıldı.
+
+# --- Eğitim / değerlendirme ---
+torch==2.5.1
+torchvision==0.20.1
+timm==1.0.31
+huggingface_hub==2.4.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.17.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+ImageHash==4.3.2
+PyWavelets==1.9.0
+numpy==2.4.3
+pillow==12.1.1
+
+# --- Hiperparametre araması ---
+optuna==4.9.0
+
+# --- Parlama giderme (preprocessing/) ---
+opencv-python>=4.8
+tqdm>=4.60
