@@ -1,0 +1,105 @@
+{
+  "schema": "kvasir_optuna_final_selection/v1",
+  "complete": true,
+  "model_key": "convnextv2_tiny",
+  "timm_id": "convnextv2_tiny.fcmae_ft_in22k_in1k",
+  "fold_id": 0,
+  "arm": "original",
+  "seed": 0,
+  "study_name": "convnextv2_tiny_59a58865",
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "train_epochs": 100,
+  "trial_epochs": 15,
+  "final_top_k": 3,
+  "n_candidates": 3,
+  "rule": "tam bütçede (train.epochs) en yüksek doğrulama macro-F1 (best.pt); eşitlikte daha yüksek arama değeri; o da eşitse küçük deneme no. Test setine bakılmaz.",
+  "test_set_used": false,
+  "selected": {
+    "rank": 1,
+    "trial": 12,
+    "params": {
+      "lr": 0.0001714531873732975,
+      "weight_decay": 0.0006276134189948879,
+      "label_smoothing": 0.12451508656670163,
+      "drop_path_rate": 0.2975141000048694
+    },
+    "search_value": 0.9549590329411204,
+    "search_best_epoch": 14,
+    "full_val_macro_f1": 0.9541317584917008,
+    "best_epoch": 90,
+    "epochs_run": 100,
+    "early_stopped": false,
+    "seconds": 6120.9,
+    "restore_match": true,
+    "flags": [],
+    "resumed": false,
+    "run_dir": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank1_trial012"
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "trial": 12,
+      "params": {
+        "lr": 0.0001714531873732975,
+        "weight_decay": 0.0006276134189948879,
+        "label_smoothing": 0.12451508656670163,
+        "drop_path_rate": 0.2975141000048694
+      },
+      "search_value": 0.9549590329411204,
+      "search_best_epoch": 14,
+      "full_val_macro_f1": 0.9541317584917008,
+      "best_epoch": 90,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "seconds": 6120.9,
+      "restore_match": true,
+      "flags": [],
+      "resumed": false,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank1_trial012"
+    },
+    {
+      "rank": 2,
+      "trial": 21,
+      "params": {
+        "lr": 7.806471427814653e-05,
+        "weight_decay": 0.0027766491492007294,
+        "label_smoothing": 0.09282156096164089,
+        "drop_path_rate": 0.26576313840944127
+      },
+      "search_value": 0.9532990490108031,
+      "search_best_epoch": 12,
+      "full_val_macro_f1": 0.9507727125399068,
+      "best_epoch": 80,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "seconds": 6101.7,
+      "restore_match": true,
+      "flags": [],
+      "resumed": false,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank2_trial021"
+    },
+    {
+      "rank": 3,
+      "trial": 22,
+      "params": {
+        "lr": 0.00019247049891464704,
+        "weight_decay": 0.0005077780167725577,
+        "label_smoothing": 0.0704905098356218,
+        "drop_path_rate": 0.27367613346371333
+      },
+      "search_value": 0.9524488215400339,
+      "search_best_epoch": 15,
+      "full_val_macro_f1": 0.9474555902766547,
+      "best_epoch": 84,
+      "epochs_run": 100,
+      "early_stopped": false,
+      "seconds": 6134.9,
+      "restore_match": true,
+      "flags": [],
+      "resumed": false,
+      "run_dir": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/ConvNeXt Optuna/outputs/fold0/original/final/rank3_trial022"
+    }
+  ],
+  "finished_at": "2026-12-14T19:53:14+00:00"
+}

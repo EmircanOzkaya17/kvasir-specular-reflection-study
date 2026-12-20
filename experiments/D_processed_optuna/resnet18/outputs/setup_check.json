@@ -1,0 +1,1004 @@
+{
+  "started_at": "2026-12-13T06:29:37+00:00",
+  "ok": true,
+  "project_root": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna",
+  "config_path": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna/config.yaml",
+  "model_key": "resnet18",
+  "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+  "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+  "run_dir_layout": "outputs/fold0/original/seed0",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 12,
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "timm": "1.0.31",
+    "sklearn": "1.6.1",
+    "imagehash": "4.3.2",
+    "yaml": "6.0.4",
+    "optuna": "4.9.0",
+    "numpy": "2.4.6",
+    "cuda_available": true,
+    "cuda_runtime": "13.0",
+    "cudnn": 92900,
+    "gpu_names": [
+      "NVIDIA L4"
+    ],
+    "timm_id": "resnet18.a1_in1k",
+    "timm_id_in_list_models_pretrained": true,
+    "device": {
+      "device": "cuda",
+      "type": "cuda",
+      "name": "NVIDIA L4",
+      "total_memory_gb": 23.66,
+      "capability": "8.9",
+      "bf16_supported": true,
+      "cuda_runtime": "13.0",
+      "cudnn": 92900
+    },
+    "amp_dtype": "torch.bfloat16",
+    "deterministic": true,
+    "ok": true
+  },
+  "resolved_config_path": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna/outputs/resolved_config.yaml",
+  "data": {
+    "layout": "class_folders",
+    "arms": [
+      "original"
+    ],
+    "warnings": [],
+    "problems": [],
+    "label_map": {
+      "path": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna/outputs/label_map.json",
+      "created_now": true,
+      "num_classes": 8,
+      "classes": [
+        "dyed-lifted-polyps",
+        "dyed-resection-margins",
+        "esophagitis",
+        "normal-cecum",
+        "normal-pylorus",
+        "normal-z-line",
+        "polyps",
+        "ulcerative-colitis"
+      ],
+      "source_train_dir": "/content/data/islenmis_split/train"
+    },
+    "counts": {
+      "original": {
+        "train": {
+          "path": "/content/data/islenmis_split/train",
+          "total": 5599,
+          "per_class": {
+            "dyed-lifted-polyps": 699,
+            "dyed-resection-margins": 700,
+            "esophagitis": 700,
+            "normal-cecum": 700,
+            "normal-pylorus": 700,
+            "normal-z-line": 700,
+            "polyps": 700,
+            "ulcerative-colitis": 700
+          },
+          "missing_classes": [],
+          "skipped_non_image_files": 0,
+          "skipped_examples": []
+        },
+        "val": {
+          "path": "/content/data/islenmis_split/val",
+          "total": 1201,
+          "per_class": {
+            "dyed-lifted-polyps": 151,
+            "dyed-resection-margins": 150,
+            "esophagitis": 150,
+            "normal-cecum": 150,
+            "normal-pylorus": 150,
+            "normal-z-line": 150,
+            "polyps": 150,
+            "ulcerative-colitis": 150
+          },
+          "missing_classes": [],
+          "skipped_non_image_files": 0,
+          "skipped_examples": []
+        },
+        "test": {
+          "path": "/content/data/islenmis_split/test",
+          "total": 1200,
+          "per_class": {
+            "dyed-lifted-polyps": 150,
+            "dyed-resection-margins": 150,
+            "esophagitis": 150,
+            "normal-cecum": 150,
+            "normal-pylorus": 150,
+            "normal-z-line": 150,
+            "polyps": 150,
+            "ulcerative-colitis": 150
+          },
+          "missing_classes": [],
+          "skipped_non_image_files": 0,
+          "skipped_examples": []
+        }
+      }
+    },
+    "ok": true
+  },
+  "model": {
+    "timm_id": "resnet18.a1_in1k",
+    "pretrained": true,
+    "create_kwargs": {},
+    "num_classes": 8,
+    "build_seconds": 3.26,
+    "model_class": "ResNet",
+    "parameters": {
+      "total": 11180616,
+      "trainable": 11180616,
+      "frozen": 0
+    },
+    "classifier_layer": "fc",
+    "classifier_module": "Linear(in=512, out=8)",
+    "finetune": "full",
+    "all_parameters_trainable": true,
+    "frozen_parameter_names": [],
+    "pretrained_transfer": {
+      "classifier_layer": "fc",
+      "reference_num_classes": 1000,
+      "task_num_classes": 8,
+      "body_tensors_compared": 120,
+      "body_tensors_mismatched": [],
+      "body_tensors_missing_in_reference": [],
+      "body_tensors_extra_in_reference": [],
+      "body_identical_to_pretrained": true,
+      "head_tensors": {
+        "fc.weight": {
+          "model": [
+            8,
+            512
+          ],
+          "pretrained_cfg": [
+            1000,
+            512
+          ]
+        },
+        "fc.bias": {
+          "model": [
+            8
+          ],
+          "pretrained_cfg": [
+            1000
+          ]
+        }
+      },
+      "head_init_stats": {
+        "weight_shape": [
+          8,
+          512
+        ],
+        "weight_mean": -8.1e-05,
+        "weight_std": 0.025717,
+        "weight_abs_max": 0.044189,
+        "bias_all_zero": false,
+        "default_linear_init_bound": 0.044194
+      },
+      "head_reinitialized": true,
+      "notes": [],
+      "problems": [],
+      "ok": true,
+      "seconds": 0.46
+    },
+    "weights_loaded": true,
+    "drop_path": {
+      "accepted": true,
+      "model_class": "ResNet",
+      "constructor_accepts_drop_path_rate": true,
+      "probe_rate": 0.1,
+      "drop_path_modules_active_in_probe": 7,
+      "max_drop_prob_in_probe": 0.1,
+      "max_drop_prob_matches_probe_rate": true,
+      "blocks_total": 8,
+      "configured_rate": 0.0
+    },
+    "pretrained_cfg_vs_config": {
+      "differences": {
+        "test_input_size": {
+          "pretrained_cfg": [
+            3,
+            288,
+            288
+          ],
+          "config": [
+            3,
+            224,
+            224
+          ]
+        },
+        "crop_pct": {
+          "pretrained_cfg": 0.95,
+          "config": 1.0,
+          "config_resize_mode": "squash"
+        }
+      },
+      "notes": [
+        "Ağırlık kartı test çözünürlüğü olarak (288, 288) öneriyor; girdi 224 px kalır (proje kararı).",
+        "Ağırlık kartı num_classes=1000; görev başlığı yeni sınıf sayısıyla yeniden kuruldu."
+      ],
+      "pretrained_cfg": {
+        "architecture": "resnet18",
+        "tag": "a1_in1k",
+        "hf_hub_id": "timm/resnet18.a1_in1k",
+        "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet18_a1_0-d63eafa0.pth",
+        "num_classes": 1000,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "test_input_size": [
+          3,
+          288,
+          288
+        ],
+        "crop_pct": 0.95,
+        "test_crop_pct": 1.0,
+        "crop_mode": "center",
+        "interpolation": "bicubic",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "conv1",
+        "classifier": "fc",
+        "origin_url": "https://github.com/huggingface/pytorch-image-models",
+        "paper_ids": "arXiv:2110.00476",
+        "license": "apache-2.0"
+      }
+    },
+    "problems": [],
+    "ok": true
+  },
+  "forward": {
+    "seed": 0,
+    "amp_dtype": "torch.bfloat16",
+    "split_used": "train",
+    "arms": {
+      "original": {
+        "input_shape": [
+          64,
+          3,
+          224,
+          224
+        ],
+        "input_dtype": "torch.float32",
+        "expected_input_shape": [
+          64,
+          3,
+          224,
+          224
+        ],
+        "output_shape": [
+          64,
+          8
+        ],
+        "output_dtype": "torch.bfloat16",
+        "expected_output_shape": [
+          64,
+          8
+        ],
+        "input_stats": {
+          "min": -2.1179,
+          "max": 2.64,
+          "mean": -0.3925,
+          "finite": true
+        },
+        "output_stats": {
+          "min": -0.6641,
+          "max": 0.7461,
+          "mean": 0.0865,
+          "finite": true
+        },
+        "loss_one_batch": 2.0743,
+        "grad_tensors_present": 62,
+        "grad_tensors_expected": 62,
+        "grads_finite": true,
+        "batch_label_histogram": [
+          4,
+          13,
+          9,
+          10,
+          4,
+          9,
+          7,
+          8
+        ],
+        "batch_first_paths": [
+          "normal-cecum/e8a4ffdc-4d9d-4aef-80c0-a599615ac53d.png",
+          "dyed-lifted-polyps/a4fc9093-b709-4c46-9bc1-55407d60911d.png",
+          "dyed-resection-margins/fcaf1976-bca8-4840-806c-5e358fd7cc88.png",
+          "ulcerative-colitis/d29aaf86-a454-42c6-a7dc-9af3661538a3.png",
+          "dyed-resection-margins/ac6ec267-f5a2-406f-8084-fe7a0d3d4624.png"
+        ],
+        "batch_load_seconds": 5.82
+      }
+    },
+    "problems": [],
+    "cuda_max_memory_allocated_gb": 0.958,
+    "ok": true
+  },
+  "leak_check": {
+    "method": "imagehash.phash (64 bit), Hamming uzaklığı",
+    "max_distance": 4,
+    "images_hashed": {
+      "train": 5599,
+      "val": 1201,
+      "test": 1200
+    },
+    "pairs_total": 67,
+    "pairs_exact_or_identical_hash": 0,
+    "pairs_cross_class": 40,
+    "pairs_by_splits": {
+      "train-val": 34,
+      "train-test": 24,
+      "val-test": 9
+    },
+    "enabled": true,
+    "arm": "original",
+    "seconds": 58.5,
+    "pairs_csv": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna/outputs/leak_check_pairs.csv",
+    "pairs_in_json": [
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/7fdcd68e-e2cb-4bae-abbc-566823763118.png",
+        "split_b": "test",
+        "path_b": "normal-cecum/ad10bc5d-53e0-4583-9e8a-c1f0348f76b1.png",
+        "distance": 2,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/0a8570b0-405c-4880-8800-a1e2a310a03c.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/698f130b-41ff-414d-908c-8d8c0f82d4a8_00000923.png",
+        "distance": 2,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/698f130b-41ff-414d-908c-8d8c0f82d4a8_00001997.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/698f130b-41ff-414d-908c-8d8c0f82d4a8_00001979.png",
+        "distance": 2,
+        "same_class": true
+      },
+      {
+        "split_a": "val",
+        "path_a": "dyed-resection-margins/94171044-34df-40a3-8afc-0fcea9f3632d.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/47882781-a8ab-4ffd-ab30-6bb295b1d925.png",
+        "distance": 2,
+        "same_class": true
+      },
+      {
+        "split_a": "val",
+        "path_a": "ulcerative-colitis/409bb2f1-c48b-4452-8e49-efa2ec19d52f.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/fad11dc4-72bc-4053-a329-4330e402c72b.png",
+        "distance": 2,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/1f501658-08bb-4765-87c9-5e1fc6f4f5d6.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/009bd044-4a5a-4c81-b481-d20fb223cd81.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/28f36cd1-7011-49a2-9f95-2797326e8e54.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/43384f36-7782-4f32-ad47-ad2f7fd6d46e.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/29ca1acc-7c31-4cbf-91b7-d4aa54152b41.png",
+        "split_b": "test",
+        "path_b": "dyed-lifted-polyps/6a59a7fc-22cd-40a2-8ded-306d666e983f.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/29ca1acc-7c31-4cbf-91b7-d4aa54152b41.png",
+        "split_b": "test",
+        "path_b": "polyps/bc568dc8-16b9-4b33-b75d-00c926c67b65.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/29ca1acc-7c31-4cbf-91b7-d4aa54152b41.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/698f130b-41ff-414d-908c-8d8c0f82d4a8_00000923.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/80650162-1ee1-49e9-847f-b4fcd523fcfe.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/458f60c1-14c3-411c-8cd1-e24e61c4653a.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-resection-margins/6844aaf9-4e26-4efa-b293-add5e487b87f.png",
+        "split_b": "test",
+        "path_b": "normal-z-line/a65c165d-016d-49f5-ab61-5f4637e8e91e.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/156c45ad-dd1a-450c-aec2-f7c90b3ed98a.png",
+        "split_b": "test",
+        "path_b": "normal-cecum/ad10bc5d-53e0-4583-9e8a-c1f0348f76b1.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/b2f78f3a-8216-4f9e-8412-545fcb4900c1.png",
+        "split_b": "test",
+        "path_b": "polyps/8ba96c52-3dab-479b-aff2-05e3d46b196f.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-z-line/162338dc-41e6-49ee-a8cf-3d7b09baaafe.png",
+        "split_b": "test",
+        "path_b": "esophagitis/30663285-6b97-435f-9e72-3062f72b9f56.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-z-line/ba76b6d6-293c-48e6-a326-7317e4e19fc2.png",
+        "split_b": "test",
+        "path_b": "esophagitis/18373b9c-6ba7-40d9-85be-3eef546664e6.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/0a8570b0-405c-4880-8800-a1e2a310a03c.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/b0831ef5-3a80-4f36-815e-121bda5f7137.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/45540758-8954-400f-be32-f0733183c69b.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/ccea2828-eeb7-476a-9d47-277efcfec2a8.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/c396273b-d6c5-4f31-b80f-35b22f4c692c.png",
+        "split_b": "test",
+        "path_b": "polyps/1a71959b-7a92-422e-bbf9-5a91cd128ffd.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/dd63dc14-7ae3-4bfa-9763-c54932beb7f4.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/ccea2828-eeb7-476a-9d47-277efcfec2a8.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/3bc00ca5-de83-453a-a03f-af036dfec795.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/2752c87f-1c52-4f7c-bbe6-dceabc5031af.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/8085db7c-43c6-44d4-a9ce-01c725288a30.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/1fee06c4-5310-4908-940a-677b95eb0b04.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/8085db7c-43c6-44d4-a9ce-01c725288a30.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/698f130b-41ff-414d-908c-8d8c0f82d4a8_00000923.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/928360b5-dff3-4e4d-bb40-3a4b7a77d16b.png",
+        "split_b": "test",
+        "path_b": "normal-cecum/a50ad7c4-9138-4ae5-9805-bf173bcd1d9f.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/c8295d72-bc73-4c07-9ccc-ca5adf321713.png",
+        "split_b": "test",
+        "path_b": "polyps/cf27dbea-dced-46c9-b4ca-992e6b1ebdd2.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/e0b8bb4d-f42e-4eb6-a61e-9913e7cad48d.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/ccea2828-eeb7-476a-9d47-277efcfec2a8.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/0c2ecef0-333b-44ce-97cc-b7780bfc5848.png",
+        "split_b": "val",
+        "path_b": "dyed-resection-margins/814929ff-5151-40fd-a226-b51e636f688c.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/80650162-1ee1-49e9-847f-b4fcd523fcfe.png",
+        "split_b": "val",
+        "path_b": "polyps/fd49618e-96fc-45ec-a917-9d04421faa3f.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-lifted-polyps/d962685e-7742-449b-b607-f5dd1e2b0868.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/2e122e62-d4a2-4096-a0b6-f4f72fb1af70.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-resection-margins/51ed42b6-3fab-4bf7-aa8d-bcea89b271b6.png",
+        "split_b": "val",
+        "path_b": "ulcerative-colitis/0f97b3c0-1770-4a28-8502-c283a7a9e176.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-resection-margins/cbdd3046-107b-44d7-b8a0-6333757fb855.png",
+        "split_b": "val",
+        "path_b": "dyed-lifted-polyps/9a4115fd-c56b-4298-b517-46ef0fdfbffd.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-resection-margins/d77d059e-a1a0-4e5b-83c0-6f157de53ab3.png",
+        "split_b": "val",
+        "path_b": "dyed-resection-margins/6a15d7fc-cdaa-4e50-a97d-974e645697e2.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "dyed-resection-margins/ed189e80-bfe4-48b2-bbe3-3ee42ab7d680.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/054e55fd-2656-4b60-92f2-e8d3f6885e69.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "esophagitis/66e5ad03-0b59-4584-a035-0654b7cbbb83.png",
+        "split_b": "val",
+        "path_b": "normal-z-line/dcdaddbc-4f63-4c48-b7c9-ecf254a7edf7.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "esophagitis/a8295f9a-bbf4-4323-afdc-41b9ab509757.png",
+        "split_b": "val",
+        "path_b": "normal-z-line/cc9bab4c-57a5-4e37-a66a-a6180175860e.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/5776d73c-f69e-4982-a91a-630bf3697ba0.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/7da9b247-04d4-4b2a-abc4-1e18ba5e250a.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/69f450f5-a778-4c71-935a-6450199be399.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/054e55fd-2656-4b60-92f2-e8d3f6885e69.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/7f725c7b-8e5d-4711-be9d-37d878467a56.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/5be105e5-7939-47cc-b201-aadb81d10312.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/a672d9ad-7172-432a-a767-c3d3f4e895ee.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/054e55fd-2656-4b60-92f2-e8d3f6885e69.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/cf93c292-3240-4491-82bb-d29949d61995.png",
+        "split_b": "val",
+        "path_b": "ulcerative-colitis/edd7db36-b7e4-415a-a0c9-681ab4f43ad6.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-cecum/edbd834e-7b20-4495-bb73-fcce15383d30.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/c2f6ff08-59fa-41f2-a16c-2c1ae63c15a3.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-pylorus/6bea4679-88d3-4a4c-b4ea-9fa5e62f730f.png",
+        "split_b": "val",
+        "path_b": "normal-pylorus/026715f1-d01e-47c7-ae95-93b46695a7e8.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "normal-pylorus/d6df0145-3273-4889-a110-37d7243b95f5.png",
+        "split_b": "val",
+        "path_b": "normal-pylorus/026715f1-d01e-47c7-ae95-93b46695a7e8.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/1e15c2d6-b6b3-4804-9b84-f8047356e9cb.png",
+        "split_b": "val",
+        "path_b": "polyps/fd49618e-96fc-45ec-a917-9d04421faa3f.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/44011fa3-7954-4c63-a8c9-57134776a717.png",
+        "split_b": "val",
+        "path_b": "ulcerative-colitis/e64558ff-2675-4385-b03b-0b38d5104c2e.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/445dd4f8-9fc7-4144-a8c7-be8cdb1a3113.png",
+        "split_b": "val",
+        "path_b": "polyps/a80abd57-829c-486e-9573-a4365e35b6e7.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/45540758-8954-400f-be32-f0733183c69b.png",
+        "split_b": "val",
+        "path_b": "dyed-resection-margins/386c1e54-286f-46e0-80a2-c9c5d1fd7d70.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/45540758-8954-400f-be32-f0733183c69b.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/2e122e62-d4a2-4096-a0b6-f4f72fb1af70.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/88a3bc25-37e3-4aef-81fb-e2b3710157eb.png",
+        "split_b": "val",
+        "path_b": "polyps/2fde83de-6dc9-43ee-b597-e2e87c4e28ea.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/af47c508-b9e2-4870-9430-64cedf30cce2.png",
+        "split_b": "val",
+        "path_b": "polyps/fa5a482c-6e84-4371-8624-e27e2a178e8b.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "polyps/dd63dc14-7ae3-4bfa-9763-c54932beb7f4.png",
+        "split_b": "val",
+        "path_b": "polyps/fa5a482c-6e84-4371-8624-e27e2a178e8b.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/2053bb5e-29cd-4e3e-a5ab-2787fe8a7db2.png",
+        "split_b": "val",
+        "path_b": "dyed-resection-margins/386c1e54-286f-46e0-80a2-c9c5d1fd7d70.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/2053bb5e-29cd-4e3e-a5ab-2787fe8a7db2.png",
+        "split_b": "val",
+        "path_b": "normal-cecum/2e122e62-d4a2-4096-a0b6-f4f72fb1af70.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/2053bb5e-29cd-4e3e-a5ab-2787fe8a7db2.png",
+        "split_b": "val",
+        "path_b": "polyps/fa5a482c-6e84-4371-8624-e27e2a178e8b.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/8a30fcf0-d436-414e-a407-622790d8ddb4.png",
+        "split_b": "val",
+        "path_b": "polyps/35675d55-bdfc-42c9-8e53-93bb9298834b.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/ad3a0a7e-e972-418b-9441-f2dfefb61173.png",
+        "split_b": "val",
+        "path_b": "polyps/08d9831c-4c02-4deb-931d-ee90dc42101f.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/ae68bef5-8ca4-42fd-a275-d34ee4ea8c14_00001096.png",
+        "split_b": "val",
+        "path_b": "polyps/c6e6f996-90ea-4973-9a9e-9bf1af5db09e.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/ae68bef5-8ca4-42fd-a275-d34ee4ea8c14_00001096.png",
+        "split_b": "val",
+        "path_b": "ulcerative-colitis/ae68bef5-8ca4-42fd-a275-d34ee4ea8c14_00001098.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/bf16beb2-a1d7-4dc9-a107-50bbccb8bedc.png",
+        "split_b": "val",
+        "path_b": "ulcerative-colitis/409bb2f1-c48b-4452-8e49-efa2ec19d52f.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "train",
+        "path_a": "ulcerative-colitis/e0b8bb4d-f42e-4eb6-a61e-9913e7cad48d.png",
+        "split_b": "val",
+        "path_b": "polyps/08d9831c-4c02-4deb-931d-ee90dc42101f.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "val",
+        "path_a": "dyed-resection-margins/386c1e54-286f-46e0-80a2-c9c5d1fd7d70.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/ccea2828-eeb7-476a-9d47-277efcfec2a8.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "val",
+        "path_a": "normal-cecum/2d73486e-9d3a-4c8f-bb51-5e1df14a52e5.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/b5efb2cc-2e53-4ec7-87f7-fb08b47f34e3.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "val",
+        "path_a": "normal-cecum/2e122e62-d4a2-4096-a0b6-f4f72fb1af70.png",
+        "split_b": "test",
+        "path_b": "dyed-resection-margins/ccea2828-eeb7-476a-9d47-277efcfec2a8.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "val",
+        "path_a": "normal-pylorus/fc8c2f8d-9761-4577-88b0-d19f415220c3.png",
+        "split_b": "test",
+        "path_b": "normal-pylorus/a42d3d9e-63f0-4079-ab4e-f33737da57aa.png",
+        "distance": 4,
+        "same_class": true
+      },
+      {
+        "split_a": "val",
+        "path_a": "polyps/fd49618e-96fc-45ec-a917-9d04421faa3f.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/458f60c1-14c3-411c-8cd1-e24e61c4653a.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "val",
+        "path_a": "polyps/fd49618e-96fc-45ec-a917-9d04421faa3f.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/698f130b-41ff-414d-908c-8d8c0f82d4a8_00000923.png",
+        "distance": 4,
+        "same_class": false
+      },
+      {
+        "split_a": "val",
+        "path_a": "polyps/fd49618e-96fc-45ec-a917-9d04421faa3f.png",
+        "split_b": "test",
+        "path_b": "ulcerative-colitis/fad11dc4-72bc-4053-a329-4330e402c72b.png",
+        "distance": 4,
+        "same_class": false
+      }
+    ],
+    "pairs_truncated_in_json": false,
+    "ok": true,
+    "has_findings": true
+  },
+  "search": {
+    "optuna_version": "4.9.0",
+    "search_settings_hash": "59a58865771f6d8f999a33efd280744cb2627de4c04e51a233cc8c14514a952c",
+    "common_config_hash": "08eac5e40ecd3705d3117df87d0fa94562393afb186151a641d8cc407e6eb5f4",
+    "objective": "val_macro_f1_best",
+    "direction": "maximize",
+    "n_trials": 30,
+    "trial_epochs": 15,
+    "trial_seed": 0,
+    "final_top_k": 3,
+    "final_epochs": 100,
+    "sampler": {
+      "name": "tpe",
+      "seed": 0,
+      "multivariate": true,
+      "n_startup_trials": 10
+    },
+    "pruner": {
+      "name": "patient_median",
+      "n_startup_trials": 5,
+      "n_warmup_steps": 3,
+      "patience": 2
+    },
+    "problems": [],
+    "search_space": [
+      {
+        "order": 1,
+        "name": "lr",
+        "low": 1e-05,
+        "high": 0.001,
+        "scale": "log"
+      },
+      {
+        "order": 2,
+        "name": "weight_decay",
+        "low": 1e-06,
+        "high": 0.1,
+        "scale": "log"
+      },
+      {
+        "order": 3,
+        "name": "label_smoothing",
+        "low": 0.0,
+        "high": 0.2,
+        "scale": "linear"
+      },
+      {
+        "order": 4,
+        "name": "drop_path_rate",
+        "low": 0.0,
+        "high": 0.3,
+        "scale": "linear"
+      }
+    ],
+    "startup_configs_first": [
+      {
+        "lr": 0.00012520653814999459,
+        "weight_decay": 0.0037665768415992965,
+        "label_smoothing": 0.12055267521432877,
+        "drop_path_rate": 0.16346495489906906
+      },
+      {
+        "lr": 7.035737028722141e-05,
+        "weight_decay": 0.0016961746387291002,
+        "label_smoothing": 0.0875174422525385,
+        "drop_path_rate": 0.2675319002346239
+      },
+      {
+        "lr": 0.0008459126528049375,
+        "weight_decay": 8.264328927007736e-05,
+        "label_smoothing": 0.15834500761653292,
+        "drop_path_rate": 0.15866847592587133
+      }
+    ],
+    "startup_configs_reproducible": true,
+    "drop_path_upper_bound": {
+      "drop_path_rate": 0.3,
+      "built": true,
+      "build_seconds": 0.42,
+      "drop_path_modules": 7,
+      "drop_path_modules_active": 7,
+      "max_drop_prob": 0.3,
+      "blocks_total": 8,
+      "max_drop_prob_matches_rate": true
+    },
+    "writable": {
+      "optuna_dir": {
+        "path": "/content/drive/MyDrive/Kvasir_Proje_Islenmis/Resnet-18 Optuna/outputs/optuna",
+        "writable": true
+      },
+      "optuna_work_dir": {
+        "path": "/content/optuna_work",
+        "writable": true
+      }
+    },
+    "ok": true
+  },
+  "section_ok": {
+    "environment": true,
+    "data": true,
+    "model": true,
+    "forward": true,
+    "leak_check": true,
+    "search": true
+  },
+  "finished_at": "2026-12-13T06:30:50+00:00"
+}
